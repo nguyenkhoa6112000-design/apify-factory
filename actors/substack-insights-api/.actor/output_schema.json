@@ -1,0 +1,20 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.ide.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Substack Leaderboards & Newsletter Posts API Output",
+  "description": "Structured Substack leaderboard publications and newsletter post engagement metrics.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Substack Insights Dataset",
+      "description": "Structured Substack leaderboard publications and newsletter post engagement metrics.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of counts and completion status stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

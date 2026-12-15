@@ -1,0 +1,236 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "title": "Polymarket Live Markets",
+  "description": "Normalized Polymarket prediction market probabilities, orderbook bid/ask, spread, volume, and liquidity.",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "type": "string",
+        "title": "Platform"
+      },
+      "marketId": {
+        "type": "string",
+        "title": "Market ID"
+      },
+      "conditionId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Condition ID"
+      },
+      "eventId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Event ID"
+      },
+      "eventSlug": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Event Slug"
+      },
+      "eventTitle": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Event Title"
+      },
+      "question": {
+        "type": "string",
+        "title": "Question"
+      },
+      "slug": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Market Slug"
+      },
+      "category": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Category"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Tags"
+      },
+      "active": {
+        "type": "boolean",
+        "title": "Active"
+      },
+      "closed": {
+        "type": "boolean",
+        "title": "Closed"
+      },
+      "outcomes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Outcomes"
+      },
+      "yesPrice": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "YES Price ($)"
+      },
+      "noPrice": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "NO Price ($)"
+      },
+      "impliedProbabilityPct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Implied Probability (%)"
+      },
+      "bestBid": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Best Bid ($)"
+      },
+      "bestAsk": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Best Ask ($)"
+      },
+      "spread": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Spread ($)"
+      },
+      "volume": {
+        "type": "number",
+        "title": "Total Volume ($)"
+      },
+      "volume24h": {
+        "type": "number",
+        "title": "24h Volume ($)"
+      },
+      "liquidity": {
+        "type": "number",
+        "title": "Liquidity ($)"
+      },
+      "endDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "End Date"
+      },
+      "resolutionSource": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Resolution Source"
+      },
+      "marketUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Market URL"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At"
+      }
+    },
+    "required": [
+      "platform",
+      "marketId",
+      "question",
+      "scrapedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Polymarket Live Markets Overview",
+      "transformation": {
+        "fields": [
+          "category",
+          "question",
+          "impliedProbabilityPct",
+          "bestBid",
+          "bestAsk",
+          "spread",
+          "volume24h",
+          "liquidity",
+          "endDate",
+          "marketUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "category": {
+            "label": "Category",
+            "format": "text"
+          },
+          "question": {
+            "label": "Question",
+            "format": "text"
+          },
+          "impliedProbabilityPct": {
+            "label": "YES %",
+            "format": "number"
+          },
+          "bestBid": {
+            "label": "Bid",
+            "format": "number"
+          },
+          "bestAsk": {
+            "label": "Ask",
+            "format": "number"
+          },
+          "spread": {
+            "label": "Spread",
+            "format": "number"
+          },
+          "volume24h": {
+            "label": "24h Vol ($)",
+            "format": "number"
+          },
+          "liquidity": {
+            "label": "Liquidity ($)",
+            "format": "number"
+          },
+          "endDate": {
+            "label": "Closes",
+            "format": "date"
+          },
+          "marketUrl": {
+            "label": "URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

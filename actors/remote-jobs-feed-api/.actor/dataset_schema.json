@@ -1,0 +1,174 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "title": "Unified Remote Jobs Feed",
+  "description": "Deduplicated live remote job openings aggregated across RemoteOK, Remotive, Arbeitnow, Himalayas, and Jobicy.",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "source": {
+        "type": "string",
+        "title": "Source Board"
+      },
+      "jobId": {
+        "type": "string",
+        "title": "Job ID"
+      },
+      "title": {
+        "type": "string",
+        "title": "Job Title"
+      },
+      "companyName": {
+        "type": "string",
+        "title": "Company"
+      },
+      "category": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Category"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Tags"
+      },
+      "location": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Location / Geo"
+      },
+      "salaryMin": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Min Salary"
+      },
+      "salaryMax": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Max Salary"
+      },
+      "salaryCurrency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Salary Currency"
+      },
+      "employmentType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Employment Type"
+      },
+      "publishedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Published At"
+      },
+      "jobUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Job URL"
+      },
+      "applyUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Apply URL"
+      },
+      "descriptionText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Description Text"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At"
+      }
+    },
+    "required": [
+      "source",
+      "jobId",
+      "title",
+      "companyName",
+      "scrapedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Unified Remote Jobs Feed Overview",
+      "transformation": {
+        "fields": [
+          "source",
+          "companyName",
+          "title",
+          "category",
+          "location",
+          "salaryMin",
+          "salaryMax",
+          "publishedAt",
+          "jobUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "companyName": {
+            "label": "Company",
+            "format": "text"
+          },
+          "title": {
+            "label": "Job Title",
+            "format": "text"
+          },
+          "category": {
+            "label": "Category",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "salaryMin": {
+            "label": "Min Salary",
+            "format": "number"
+          },
+          "salaryMax": {
+            "label": "Max Salary",
+            "format": "number"
+          },
+          "publishedAt": {
+            "label": "Published",
+            "format": "date"
+          },
+          "jobUrl": {
+            "label": "URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

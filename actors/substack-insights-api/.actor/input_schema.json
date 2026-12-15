@@ -1,0 +1,93 @@
+{
+  "title": "Substack Leaderboards & Posts API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Extraction Mode",
+      "type": "string",
+      "description": "leaderboard = top paid or trending publications by category; posts = recent or top posts from specific Substack newsletters.",
+      "enum": [
+        "leaderboard",
+        "posts"
+      ],
+      "default": "leaderboard",
+      "prefill": "leaderboard"
+    },
+    "categories": {
+      "title": "Leaderboard Categories (leaderboard mode)",
+      "type": "array",
+      "description": "Substack category slugs (e.g., technology, business, finance, culture, politics, news, science, crypto).",
+      "editor": "stringList",
+      "prefill": [
+        "technology",
+        "business"
+      ],
+      "default": [
+        "technology",
+        "business"
+      ]
+    },
+    "ranking": {
+      "title": "Leaderboard Ranking Type",
+      "type": "string",
+      "description": "Paid bestsellers or trending rising publications.",
+      "enum": [
+        "paid",
+        "trending"
+      ],
+      "default": "paid"
+    },
+    "maxPagesPerCategory": {
+      "title": "Pages per Category",
+      "type": "integer",
+      "description": "Number of leaderboard pages per category (25 publications per page).",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "publications": {
+      "title": "Publication URLs or Subdomains (posts mode)",
+      "type": "array",
+      "description": "Substack domains or subdomains (e.g., lennysnewsletter.com, oneusefulthing.org, pragmaticengineer).",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.lennysnewsletter.com",
+        "https://www.oneusefulthing.org"
+      ]
+    },
+    "sort": {
+      "title": "Post Sort (posts mode)",
+      "type": "string",
+      "description": "Fetch newest or top-performing posts.",
+      "enum": [
+        "new",
+        "top"
+      ],
+      "default": "new"
+    },
+    "maxPerPublication": {
+      "title": "Max Posts per Publication",
+      "type": "integer",
+      "description": "Maximum posts to pull from each publication.",
+      "default": 25,
+      "minimum": 5,
+      "maximum": 200
+    },
+    "search": {
+      "title": "Keyword Filter",
+      "type": "string",
+      "description": "Optional keyword filter across publication names, descriptions, or post titles.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Max Items",
+      "type": "integer",
+      "description": "Maximum total publications or posts to return.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 2000,
+      "prefill": 100
+    }
+  }
+}

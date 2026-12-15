@@ -1,0 +1,102 @@
+{
+  "title": "Y Combinator Companies & Jobs API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Extraction Mode",
+      "type": "string",
+      "description": "companies = full YC directory (6,400+ startups); jobs = live curated YC job postings; both = combined feed.",
+      "enum": [
+        "companies",
+        "jobs",
+        "both"
+      ],
+      "default": "companies",
+      "prefill": "companies"
+    },
+    "batches": {
+      "title": "YC Batches (companies mode)",
+      "type": "array",
+      "description": "Optional YC batch codes (e.g., W26, S25, W25, F24, S24). Leave empty for all batches.",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "industries": {
+      "title": "Industries",
+      "type": "array",
+      "description": "Filter by industry/subindustry (e.g., B2B, Artificial Intelligence, Fintech, Healthcare, Developer Tools).",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "tags": {
+      "title": "Tags",
+      "type": "array",
+      "description": "Filter by YC tags (e.g., AI, SaaS, Open Source, Generative AI, Robotics).",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "status": {
+      "title": "Company Status",
+      "type": "string",
+      "description": "Optional status filter (Active, Public, Acquired, Inactive).",
+      "enum": [
+        "",
+        "Active",
+        "Public",
+        "Acquired",
+        "Inactive"
+      ],
+      "default": ""
+    },
+    "hiringOnly": {
+      "title": "Currently Hiring Only",
+      "type": "boolean",
+      "description": "Only include YC companies actively hiring.",
+      "default": true,
+      "prefill": true
+    },
+    "topCompaniesOnly": {
+      "title": "YC Top Companies Only",
+      "type": "boolean",
+      "description": "Only include YC Top Companies.",
+      "default": false
+    },
+    "minTeamSize": {
+      "title": "Minimum Team Size",
+      "type": "integer",
+      "description": "Minimum reported headcount.",
+      "default": 0,
+      "minimum": 0
+    },
+    "jobRoles": {
+      "title": "Job Role Slugs (jobs mode)",
+      "type": "array",
+      "description": "Optional YC job roles (e.g., software-engineer, product-manager, designer, sales, operations).",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "locations": {
+      "title": "Location Filter",
+      "type": "array",
+      "description": "Filter companies or jobs by location (e.g., San Francisco, New York, Remote, London).",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "search": {
+      "title": "Keyword Search",
+      "type": "string",
+      "description": "Search company names, one-liners, descriptions, or job titles.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Max Records",
+      "type": "integer",
+      "description": "Maximum companies and/or jobs to return.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 7000,
+      "prefill": 100
+    }
+  }
+}

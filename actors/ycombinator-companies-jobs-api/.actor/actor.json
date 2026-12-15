@@ -1,0 +1,17 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "ycombinator-companies-jobs-api",
+  "title": "Y Combinator Companies & Startup Jobs API",
+  "description": "Extract 6,400+ Y Combinator companies (batches, industries, team size, hiring flags, websites) and live YC startup job openings with salary & equity ranges via fast JSON API.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultMemoryMbytes": 256,
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

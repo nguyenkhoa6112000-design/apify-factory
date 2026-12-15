@@ -1,18 +1,27 @@
-# Apify Factory — Batch #1 (6 Production Actors)
+# Apify Factory — Batch #1 & Batch #2 (12 Production Actors)
 
-Monorepo sản xuất và bảo trì Actor chuẩn **Apify Store (Pay-Per-Event + MCP-ready, RAM 128 MB, thuần HTTP/JSON)**.
+Monorepo sản xuất và bảo trì Actor chuẩn **Apify Store 2026 (Pay-Per-Event + MCP-ready + `output_schema.json`, RAM 256 MB, thuần HTTP/JSON)**.
 
 ## Cấu trúc thư mục
-- `shared/`: Lõi dùng chung (`runtime.mjs`, `http.mjs`, `ats-adapters.mjs`, `kalshi-adapter.mjs`).
+- `shared/`: Lõi dùng chung (`runtime.mjs`, `http.mjs`, `ats-adapters.mjs`, `kalshi-adapter.mjs`, `polymarket-adapter.mjs`, `odds-diff-adapter.mjs`, `luma-adapter.mjs`, `substack-adapter.mjs`, `yc-adapter.mjs`, `remote-jobs-adapter.mjs`).
 - `scripts/sync-shared.mjs`: Đồng bộ lõi `shared/` vào từng Actor (`npm run sync`).
-- `scripts/smoke-test.mjs`: Chạy test dữ liệu thật cả 6 Actor cùng lúc (`npm run test:live`).
-- `actors/`: 6 Actor độc lập, mỗi thư mục sẵn sàng build trực tiếp trên Apify Cloud:
-  1. `greenhouse-jobs-api`
-  2. `ashby-jobs-api`
-  3. `lever-jobs-api`
-  4. `smartrecruiters-jobs-api`
-  5. `multi-ats-jobs-aggregator`
-  6. `kalshi-prediction-markets-api`
+- `scripts/smoke-test.mjs`: Chạy test dữ liệu thật cả 12 Actor (13 test cases) cùng lúc (`npm run test:live`).
+- `actors/`: 12 Actor độc lập, mỗi thư mục sẵn sàng build trực tiếp trên Apify Cloud.
+
+| # | Batch | Tên Actor | Folder (`#main:...`) | Giá PPE (`apify-default-dataset-item`) |
+|---|---|---|---|---|
+| 1 | B1 | Greenhouse Jobs API Scraper | `actors/greenhouse-jobs-api` | `$0.0015` (`$1.50 / 1,000`) |
+| 2 | B1 | Ashby Jobs & Compensation API Scraper | `actors/ashby-jobs-api` | `$0.0015` (`$1.50 / 1,000`) |
+| 3 | B1 | Lever Jobs API Scraper | `actors/lever-jobs-api` | `$0.0015` (`$1.50 / 1,000`) |
+| 4 | B1 | SmartRecruiters Jobs API Scraper | `actors/smartrecruiters-jobs-api` | `$0.0015` (`$1.50 / 1,000`) |
+| 5 | B1 | Multi-ATS Jobs Aggregator API | `actors/multi-ats-jobs-aggregator` | `$0.0020` (`$2.00 / 1,000`) |
+| 6 | B1 | Kalshi Prediction Markets & Live Odds API | `actors/kalshi-prediction-markets-api` | `$0.0020` (`$2.00 / 1,000`) |
+| 7 | B2 | Polymarket Prediction Markets & Live Odds API | `actors/polymarket-markets-api` | `$0.0020` (`$2.00 / 1,000`) |
+| 8 | B2 | Kalshi vs Polymarket Odds Diff & Arbitrage API | `actors/prediction-markets-odds-diff` | `$0.0030` (`$3.00 / 1,000`) |
+| 9 | B2 | Luma Events & Meetups API Scraper | `actors/luma-events-api` | `$0.0025` (`$2.50 / 1,000`) |
+| 10 | B2 | Substack Leaderboards & Newsletter Posts API | `actors/substack-insights-api` | `$0.0020` (`$2.00 / 1,000`) |
+| 11 | B2 | Y Combinator Companies & Startup Jobs API | `actors/ycombinator-companies-jobs-api` | `$0.0020` (`$2.00 / 1,000`) |
+| 12 | B2 | Remote Jobs Feed API (5 Sources Unified) | `actors/remote-jobs-feed-api` | `$0.0015` (`$1.50 / 1,000`) |
 
 ---
 

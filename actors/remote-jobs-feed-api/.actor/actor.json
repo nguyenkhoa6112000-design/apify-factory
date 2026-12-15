@@ -1,0 +1,17 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "remote-jobs-feed-api",
+  "title": "Remote Jobs Feed API (5 Sources Unified)",
+  "description": "Aggregate live remote job postings across 5 top remote boards (RemoteOK, Remotive, Arbeitnow, Himalayas, Jobicy) in one deduplicated JSON feed with salary, tags & keyword filters.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultMemoryMbytes": 256,
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

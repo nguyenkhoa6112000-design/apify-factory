@@ -1,0 +1,252 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "title": "Luma Live Events",
+  "description": "Structured public events from Luma across cities with host, venue, geo-coordinates, guest count, and ticket pricing.",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "type": "string",
+        "title": "Platform"
+      },
+      "eventId": {
+        "type": "string",
+        "title": "Event ID"
+      },
+      "citySlug": {
+        "type": "string",
+        "title": "City Slug"
+      },
+      "name": {
+        "type": "string",
+        "title": "Event Name"
+      },
+      "startAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Start Time"
+      },
+      "endAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "End Time"
+      },
+      "timezone": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Timezone"
+      },
+      "locationType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Location Type"
+      },
+      "city": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "City"
+      },
+      "region": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Region"
+      },
+      "country": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Country"
+      },
+      "countryCode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Country Code"
+      },
+      "fullAddress": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Address"
+      },
+      "latitude": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Latitude"
+      },
+      "longitude": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Longitude"
+      },
+      "calendarName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Calendar Name"
+      },
+      "calendarSlug": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Calendar Slug"
+      },
+      "hostNames": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Hosts"
+      },
+      "guestCount": {
+        "type": "number",
+        "title": "Guest Count"
+      },
+      "ticketCount": {
+        "type": "number",
+        "title": "Ticket Count"
+      },
+      "isFree": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "title": "Is Free"
+      },
+      "priceCents": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Price (Cents)"
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Currency"
+      },
+      "isSoldOut": {
+        "type": "boolean",
+        "title": "Sold Out"
+      },
+      "spotsRemaining": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Spots Remaining"
+      },
+      "waitlistActive": {
+        "type": "boolean",
+        "title": "Waitlist Active"
+      },
+      "coverUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Cover URL"
+      },
+      "eventUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Event URL"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At"
+      }
+    },
+    "required": [
+      "platform",
+      "eventId",
+      "name",
+      "scrapedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Luma Live Events Overview",
+      "transformation": {
+        "fields": [
+          "city",
+          "name",
+          "startAt",
+          "locationType",
+          "calendarName",
+          "guestCount",
+          "isFree",
+          "isSoldOut",
+          "eventUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "name": {
+            "label": "Event",
+            "format": "text"
+          },
+          "startAt": {
+            "label": "Starts",
+            "format": "date"
+          },
+          "locationType": {
+            "label": "Type",
+            "format": "text"
+          },
+          "calendarName": {
+            "label": "Calendar",
+            "format": "text"
+          },
+          "guestCount": {
+            "label": "Guests",
+            "format": "number"
+          },
+          "isFree": {
+            "label": "Free",
+            "format": "boolean"
+          },
+          "isSoldOut": {
+            "label": "Sold Out",
+            "format": "boolean"
+          },
+          "eventUrl": {
+            "label": "URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

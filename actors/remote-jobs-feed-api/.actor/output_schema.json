@@ -1,0 +1,20 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.ide.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Remote Jobs Feed API (5 Sources Unified) Output",
+  "description": "Deduplicated live remote job openings aggregated across RemoteOK, Remotive, Arbeitnow, Himalayas, and Jobicy.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Remote Jobs Dataset",
+      "description": "Deduplicated live remote job openings aggregated across RemoteOK, Remotive, Arbeitnow, Himalayas, and Jobicy.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of counts and completion status stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const CASES = [
+    // Batch #1
     {
         actor: 'greenhouse-jobs-api',
         input: { companies: ['stripe', 'anthropic'], keywords: ['engineer'], maxItems: 10, includeDescription: true },
@@ -42,6 +43,42 @@ const CASES = [
         input: { status: 'open', excludeMultivariate: true, maxItems: 10, maxPages: 2 },
         requiredKeys: ['platform', 'ticker', 'eventTicker', 'title', 'status', 'scrapedAt'],
     },
+    // Batch #2
+    {
+        actor: 'polymarket-markets-api',
+        input: { activeOnly: true, orderBy: 'volume24hr', maxItems: 10, maxPages: 2 },
+        requiredKeys: ['platform', 'marketId', 'question', 'impliedProbabilityPct', 'volume24h', 'marketUrl', 'scrapedAt'],
+    },
+    {
+        actor: 'prediction-markets-odds-diff',
+        input: { mode: 'matched', minMatchScore: 0.45, maxMarketsPerVenue: 500, maxItems: 15 },
+        requiredKeys: ['recordType', 'matchScore', 'kalshiTicker', 'polymarketId', 'absDiffPct', 'scrapedAt'],
+    },
+    {
+        actor: 'luma-events-api',
+        input: { cities: ['sf', 'singapore'], maxPerCity: 10, maxItems: 15 },
+        requiredKeys: ['platform', 'eventId', 'citySlug', 'name', 'startAt', 'eventUrl', 'scrapedAt'],
+    },
+    {
+        actor: 'substack-insights-api',
+        input: { mode: 'leaderboard', categories: ['technology'], ranking: 'paid', maxPagesPerCategory: 1, maxItems: 15 },
+        requiredKeys: ['recordType', 'category', 'rank', 'name', 'publicationUrl', 'scrapedAt'],
+    },
+    {
+        actor: 'substack-insights-api',
+        input: { mode: 'posts', publications: ['https://www.lennysnewsletter.com', 'https://www.oneusefulthing.org'], maxPerPublication: 5, maxItems: 10 },
+        requiredKeys: ['recordType', 'postId', 'title', 'postDate', 'reactionCount', 'postUrl', 'scrapedAt'],
+    },
+    {
+        actor: 'ycombinator-companies-jobs-api',
+        input: { mode: 'both', hiringOnly: true, maxItems: 20 },
+        requiredKeys: ['recordType', 'scrapedAt'],
+    },
+    {
+        actor: 'remote-jobs-feed-api',
+        input: { sources: ['remoteok', 'remotive', 'arbeitnow', 'himalayas', 'jobicy'], maxItems: 25 },
+        requiredKeys: ['source', 'jobId', 'title', 'companyName', 'jobUrl', 'scrapedAt'],
+    },
 ];
 
 function runActor(testCase) {
@@ -75,8 +112,8 @@ function runActor(testCase) {
                 ok,
                 count: parsed.count,
                 missing,
-                sampleTitle: sample.title || sample.ticker || '',
-                atsList: parsed.atsList || null,
+                sampleTitle: sample.title || sample.question || sample.name || sample.kalshiTitle || sample.ticker || '',
+                extra: parsed.stats || parsed.bySource || parsed.byCity || (parsed.companiesCount !== undefined ? { companiesCount: parsed.companiesCount, jobsCount: parsed.jobsCount } : undefined),
             });
         });
     });

@@ -7,12 +7,20 @@ const sharedDir = path.join(root, 'shared');
 const actorsDir = path.join(root, 'actors');
 
 const ACTOR_LIBS = {
+    // Batch #1
     'greenhouse-jobs-api': ['runtime.mjs', 'http.mjs', 'ats-adapters.mjs'],
     'ashby-jobs-api': ['runtime.mjs', 'http.mjs', 'ats-adapters.mjs'],
     'lever-jobs-api': ['runtime.mjs', 'http.mjs', 'ats-adapters.mjs'],
     'smartrecruiters-jobs-api': ['runtime.mjs', 'http.mjs', 'ats-adapters.mjs'],
     'multi-ats-jobs-aggregator': ['runtime.mjs', 'http.mjs', 'ats-adapters.mjs'],
     'kalshi-prediction-markets-api': ['runtime.mjs', 'http.mjs', 'kalshi-adapter.mjs'],
+    // Batch #2
+    'polymarket-markets-api': ['runtime.mjs', 'http.mjs', 'polymarket-adapter.mjs'],
+    'prediction-markets-odds-diff': ['runtime.mjs', 'http.mjs', 'kalshi-adapter.mjs', 'polymarket-adapter.mjs', 'odds-diff-adapter.mjs'],
+    'luma-events-api': ['runtime.mjs', 'http.mjs', 'luma-adapter.mjs'],
+    'substack-insights-api': ['runtime.mjs', 'http.mjs', 'substack-adapter.mjs'],
+    'ycombinator-companies-jobs-api': ['runtime.mjs', 'http.mjs', 'yc-adapter.mjs'],
+    'remote-jobs-feed-api': ['runtime.mjs', 'http.mjs', 'remote-jobs-adapter.mjs'],
 };
 
 for (const [actor, files] of Object.entries(ACTOR_LIBS)) {

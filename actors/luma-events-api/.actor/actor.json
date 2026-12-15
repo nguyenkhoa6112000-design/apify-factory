@@ -1,0 +1,17 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "luma-events-api",
+  "title": "Luma Events & Meetups API Scraper",
+  "description": "Extract live Luma (lu.ma) tech, AI, startup & community events across global cities via fast public JSON API: dates, venues, coordinates, hosts, guest counts, ticket prices & direct URLs.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultMemoryMbytes": 256,
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

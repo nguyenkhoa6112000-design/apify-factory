@@ -1,0 +1,20 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.ide.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Kalshi vs Polymarket Odds Diff & Arbitrage API Output",
+  "description": "Matched cross-exchange prediction market pairs with implied probability spread and gross arbitrage edge.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Cross-Venue Odds Diff Dataset",
+      "description": "Matched cross-exchange prediction market pairs with implied probability spread and gross arbitrage edge.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of counts and completion status stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

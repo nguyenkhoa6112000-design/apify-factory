@@ -1,0 +1,17 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "polymarket-markets-api",
+  "title": "Polymarket Prediction Markets & Live Odds API",
+  "description": "Extract live Polymarket prediction markets via official Gamma REST API: YES/NO probabilities, best bid/ask, spread, 24h volume, liquidity, tags, and resolution rules. Fast, browser-free, MCP-ready.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultMemoryMbytes": 256,
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

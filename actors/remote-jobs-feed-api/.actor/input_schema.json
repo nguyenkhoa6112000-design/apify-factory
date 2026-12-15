@@ -1,0 +1,88 @@
+{
+  "title": "Remote Jobs Feed API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Remote Job Boards",
+      "type": "array",
+      "description": "Select which public remote job boards to aggregate.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "remoteok",
+          "remotive",
+          "arbeitnow",
+          "himalayas",
+          "jobicy"
+        ]
+      },
+      "default": [
+        "remoteok",
+        "remotive",
+        "arbeitnow",
+        "himalayas",
+        "jobicy"
+      ],
+      "prefill": [
+        "remoteok",
+        "remotive",
+        "arbeitnow",
+        "himalayas",
+        "jobicy"
+      ]
+    },
+    "keywords": {
+      "title": "Include Keywords",
+      "type": "array",
+      "description": "Match any keyword in title, company, category, or tags (e.g., engineer, python, ai, product).",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "excludeKeywords": {
+      "title": "Exclude Keywords (Title)",
+      "type": "array",
+      "description": "Skip roles whose title contains any of these words.",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "categories": {
+      "title": "Category / Tag Filter",
+      "type": "array",
+      "description": "Filter by category or skill tag (e.g., engineering, marketing, design, devops, data).",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "locations": {
+      "title": "Location / Timezone Filter",
+      "type": "array",
+      "description": "Filter by allowed geo/timezone (e.g., Worldwide, US, Europe, EMEA, Anywhere).",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "postedWithinDays": {
+      "title": "Posted Within (Days)",
+      "type": "integer",
+      "description": "Only return jobs posted in the last N days (0 = no date limit).",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 365
+    },
+    "includeDescription": {
+      "title": "Include Plain-Text Description",
+      "type": "boolean",
+      "description": "Strip HTML and include full plain-text job description.",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Max Jobs",
+      "type": "integer",
+      "description": "Maximum deduplicated remote jobs to return.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 2000,
+      "prefill": 100
+    }
+  }
+}

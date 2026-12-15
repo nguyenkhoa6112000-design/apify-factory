@@ -1,0 +1,17 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "substack-insights-api",
+  "title": "Substack Leaderboards & Newsletter Posts API",
+  "description": "Extract Substack top paid & trending category leaderboards or structured newsletter post archives (likes, comments, restacks, audience, wordcount) via fast public JSON API. No browser needed.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultMemoryMbytes": 256,
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

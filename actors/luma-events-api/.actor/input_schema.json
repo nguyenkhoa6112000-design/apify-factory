@@ -1,0 +1,67 @@
+{
+  "title": "Luma Events API Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "cities": {
+      "title": "Cities (Slugs, Names, or lu.ma URLs)",
+      "type": "array",
+      "description": "City slugs or names (e.g., sf, nyc, london, singapore, tokyo, austin, berlin, bangkok, ho-chi-minh-city, dubai).",
+      "editor": "stringList",
+      "prefill": [
+        "sf",
+        "nyc",
+        "london",
+        "singapore"
+      ],
+      "default": [
+        "sf",
+        "nyc",
+        "london",
+        "singapore"
+      ]
+    },
+    "keywords": {
+      "title": "Keyword Filter",
+      "type": "array",
+      "description": "Keep events matching any keyword in title, calendar, or host names (e.g., AI, Founder, Demo Day, Web3).",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "freeOnly": {
+      "title": "Free Events Only",
+      "type": "boolean",
+      "description": "Only return events with free admission.",
+      "default": false
+    },
+    "onlineOnly": {
+      "title": "Online Events Only",
+      "type": "boolean",
+      "description": "Only return virtual/online events.",
+      "default": false
+    },
+    "offlineOnly": {
+      "title": "In-Person Events Only",
+      "type": "boolean",
+      "description": "Only return offline in-person events.",
+      "default": false
+    },
+    "maxPerCity": {
+      "title": "Max Events per City",
+      "type": "integer",
+      "description": "Maximum paginated events fetched per city.",
+      "default": 100,
+      "minimum": 10,
+      "maximum": 500
+    },
+    "maxItems": {
+      "title": "Max Total Events",
+      "type": "integer",
+      "description": "Maximum total deduplicated events to return.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 5000,
+      "prefill": 100
+    }
+  }
+}

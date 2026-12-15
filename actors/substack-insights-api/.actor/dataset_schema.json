@@ -1,0 +1,243 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "title": "Substack Publications & Posts",
+  "description": "Structured Substack leaderboard publications and newsletter post engagement metrics.",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": "string",
+        "title": "Record Type"
+      },
+      "category": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Category"
+      },
+      "categorySlug": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Category Slug"
+      },
+      "rankingType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Ranking Type"
+      },
+      "rank": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Rank"
+      },
+      "publicationId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Publication ID"
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Publication Name"
+      },
+      "subdomain": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Subdomain"
+      },
+      "customDomain": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Custom Domain"
+      },
+      "authorName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Author"
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Description"
+      },
+      "rankingDetail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Ranking Detail"
+      },
+      "freeSubscriberCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Free Subscribers"
+      },
+      "publicationUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Publication URL"
+      },
+      "postId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Post ID"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Post Title"
+      },
+      "subtitle": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Post Subtitle"
+      },
+      "audience": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Audience"
+      },
+      "postDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Post Date"
+      },
+      "reactionCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Likes"
+      },
+      "commentCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Comments"
+      },
+      "restacks": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Restacks"
+      },
+      "wordcount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Wordcount"
+      },
+      "postUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Post URL"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At"
+      }
+    },
+    "required": [
+      "recordType",
+      "scrapedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Substack Publications & Posts Overview",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "category",
+          "rank",
+          "name",
+          "title",
+          "authorName",
+          "reactionCount",
+          "publicationUrl",
+          "postUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": {
+            "label": "Type",
+            "format": "text"
+          },
+          "category": {
+            "label": "Category",
+            "format": "text"
+          },
+          "rank": {
+            "label": "Rank",
+            "format": "number"
+          },
+          "name": {
+            "label": "Publication",
+            "format": "text"
+          },
+          "title": {
+            "label": "Post Title",
+            "format": "text"
+          },
+          "authorName": {
+            "label": "Author",
+            "format": "text"
+          },
+          "reactionCount": {
+            "label": "Likes",
+            "format": "number"
+          },
+          "publicationUrl": {
+            "label": "Publication",
+            "format": "link"
+          },
+          "postUrl": {
+            "label": "Post URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

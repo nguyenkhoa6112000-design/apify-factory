@@ -1,0 +1,213 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "title": "Kalshi vs Polymarket Odds Diff",
+  "description": "Matched cross-exchange prediction market pairs with implied probability spread and gross arbitrage edge.",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": "string",
+        "title": "Record Type"
+      },
+      "matchScore": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Match Score"
+      },
+      "category": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Category"
+      },
+      "kalshiTicker": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Kalshi Ticker"
+      },
+      "kalshiTitle": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Kalshi Market"
+      },
+      "kalshiProbPct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Kalshi YES %"
+      },
+      "kalshiVolume24h": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Kalshi 24h Vol"
+      },
+      "kalshiUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Kalshi URL"
+      },
+      "polymarketId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Polymarket ID"
+      },
+      "polymarketQuestion": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Polymarket Question"
+      },
+      "polymarketProbPct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Polymarket YES %"
+      },
+      "polymarketVolume24h": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Polymarket 24h Vol"
+      },
+      "polymarketLiquidity": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Polymarket Liquidity"
+      },
+      "polymarketUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Polymarket URL"
+      },
+      "signedDiffPct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Kalshi - Poly Diff (%)"
+      },
+      "absDiffPct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Abs Spread (%)"
+      },
+      "grossArbEdgePct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Gross Arb Edge (%)"
+      },
+      "recommendedStrategy": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Signal Strategy"
+      },
+      "combinedVolume24h": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Combined 24h Vol"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At"
+      }
+    },
+    "required": [
+      "recordType",
+      "scrapedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Kalshi vs Polymarket Odds Diff Overview",
+      "transformation": {
+        "fields": [
+          "matchScore",
+          "kalshiTitle",
+          "kalshiProbPct",
+          "polymarketQuestion",
+          "polymarketProbPct",
+          "absDiffPct",
+          "grossArbEdgePct",
+          "recommendedStrategy",
+          "kalshiUrl",
+          "polymarketUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "matchScore": {
+            "label": "Match",
+            "format": "number"
+          },
+          "kalshiTitle": {
+            "label": "Kalshi Market",
+            "format": "text"
+          },
+          "kalshiProbPct": {
+            "label": "Kalshi %",
+            "format": "number"
+          },
+          "polymarketQuestion": {
+            "label": "Polymarket Question",
+            "format": "text"
+          },
+          "polymarketProbPct": {
+            "label": "Poly %",
+            "format": "number"
+          },
+          "absDiffPct": {
+            "label": "Spread %",
+            "format": "number"
+          },
+          "grossArbEdgePct": {
+            "label": "Arb Edge %",
+            "format": "number"
+          },
+          "recommendedStrategy": {
+            "label": "Signal",
+            "format": "text"
+          },
+          "kalshiUrl": {
+            "label": "Kalshi",
+            "format": "link"
+          },
+          "polymarketUrl": {
+            "label": "Polymarket",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

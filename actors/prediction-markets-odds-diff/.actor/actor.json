@@ -1,0 +1,17 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "prediction-markets-odds-diff",
+  "title": "Kalshi vs Polymarket Odds Diff & Arbitrage API",
+  "description": "Compare live Kalshi and Polymarket prediction markets side-by-side: cross-venue probability discrepancies, executable arbitrage edge %, combined 24h volume, and unified live odds feed (MCP-ready).",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultMemoryMbytes": 256,
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

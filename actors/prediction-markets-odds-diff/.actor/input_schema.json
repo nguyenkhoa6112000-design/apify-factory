@@ -1,0 +1,58 @@
+{
+  "title": "Kalshi vs Polymarket Odds Diff Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Output Mode",
+      "type": "string",
+      "description": "matched = automatically paired Kalshi vs Polymarket contracts ranked by probability spread; unified = normalized combined market feed from both venues.",
+      "enum": [
+        "matched",
+        "unified"
+      ],
+      "default": "matched",
+      "prefill": "matched"
+    },
+    "search": {
+      "title": "Topic / Keyword Filter",
+      "type": "string",
+      "description": "Optional topic filter applied to both venues (e.g., Fed, Bitcoin, Recession, Trump, NBA). Leave blank to scan broad active markets.",
+      "editor": "textfield"
+    },
+    "minMatchScore": {
+      "title": "Minimum Match Confidence (0-1)",
+      "type": "number",
+      "description": "Similarity threshold for pairing equivalent Kalshi and Polymarket contracts.",
+      "default": 0.45,
+      "minimum": 0.1,
+      "maximum": 0.95
+    },
+    "minAbsDiffPct": {
+      "title": "Minimum Odds Spread (%)",
+      "type": "number",
+      "description": "Only return pairs where |Kalshi % - Polymarket %| is at least this percentage.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100
+    },
+    "maxMarketsPerVenue": {
+      "title": "Max Markets Scanned per Venue",
+      "type": "integer",
+      "description": "How many top active markets to fetch from Kalshi and Polymarket for matching.",
+      "default": 500,
+      "minimum": 50,
+      "maximum": 1000,
+      "prefill": 500
+    },
+    "maxItems": {
+      "title": "Max Output Records",
+      "type": "integer",
+      "description": "Maximum pairs or unified markets to return.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 2000,
+      "prefill": 50
+    }
+  }
+}

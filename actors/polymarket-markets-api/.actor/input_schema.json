@@ -1,0 +1,70 @@
+{
+  "title": "Polymarket Prediction Markets API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "activeOnly": {
+      "title": "Active Open Markets Only",
+      "type": "boolean",
+      "description": "Return only currently open, active markets.",
+      "default": true
+    },
+    "orderBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Sort events by highest 24h volume, total volume, liquidity, or end date.",
+      "enum": [
+        "volume24hr",
+        "volume",
+        "liquidity",
+        "endDate",
+        "startDate"
+      ],
+      "default": "volume24hr"
+    },
+    "tags": {
+      "title": "Category / Tag Filter",
+      "type": "array",
+      "description": "Optional Polymarket tags or categories (e.g., Crypto, Politics, Fed, Sports, AI).",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "search": {
+      "title": "Keyword Search",
+      "type": "string",
+      "description": "Filter markets whose question, event title, or tags contain this text.",
+      "editor": "textfield"
+    },
+    "minVolume24h": {
+      "title": "Minimum 24h Volume ($)",
+      "type": "number",
+      "description": "Only include markets with at least this 24-hour trading volume in USD.",
+      "default": 0,
+      "minimum": 0
+    },
+    "minLiquidity": {
+      "title": "Minimum Liquidity ($)",
+      "type": "number",
+      "description": "Only include markets with at least this liquidity in USD.",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxItems": {
+      "title": "Max Markets",
+      "type": "integer",
+      "description": "Maximum number of market snapshots to return.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 5000,
+      "prefill": 100
+    },
+    "maxPages": {
+      "title": "Max Event Pages",
+      "type": "integer",
+      "description": "Maximum paginated Gamma API calls (100 events per page).",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 30
+    }
+  }
+}
