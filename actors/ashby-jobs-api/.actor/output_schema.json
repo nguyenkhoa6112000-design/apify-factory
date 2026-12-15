@@ -1,0 +1,20 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.ide.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Ashby Jobs & Compensation API Scraper Output",
+  "description": "Structured dataset of live job postings and JSON run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Job Listings Dataset",
+      "description": "All extracted job postings in the default dataset.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of counts and completion status stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

@@ -1,6 +1,143 @@
 {
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
   "actorSpecification": 1,
-  "fields": {},
+  "title": "Ashby Jobs & Compensation API Scraper Dataset",
+  "description": "Normalized live job listings extracted from public ATS career boards.",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "ats": {
+        "type": "string",
+        "title": "ATS Platform",
+        "description": "Source ATS identifier (greenhouse, ashby, lever, smartrecruiters)."
+      },
+      "companySlug": {
+        "type": "string",
+        "title": "Company Slug",
+        "description": "Board slug identifier."
+      },
+      "companyName": {
+        "type": "string",
+        "title": "Company Name",
+        "description": "Employer display name."
+      },
+      "jobId": {
+        "type": "string",
+        "title": "Job ID",
+        "description": "Unique job identifier on the ATS."
+      },
+      "title": {
+        "type": "string",
+        "title": "Job Title",
+        "description": "Role title."
+      },
+      "department": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Department",
+        "description": "Primary department if provided."
+      },
+      "team": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Team",
+        "description": "Team or sub-department if provided."
+      },
+      "location": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Location",
+        "description": "Job location string."
+      },
+      "country": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Country",
+        "description": "Country code or name if provided."
+      },
+      "workplaceType": {
+        "type": "string",
+        "title": "Workplace Type",
+        "description": "Normalized workplace type: remote, hybrid, onsite, or unspecified."
+      },
+      "employmentType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Employment Type",
+        "description": "Full-time, part-time, contract, intern, etc."
+      },
+      "compensation": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Compensation",
+        "description": "Salary or compensation summary when published by the board."
+      },
+      "publishedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Published At",
+        "description": "ISO-8601 publication timestamp."
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Updated At",
+        "description": "ISO-8601 last updated timestamp."
+      },
+      "jobUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Job URL",
+        "description": "Public job listing URL."
+      },
+      "applyUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Apply URL",
+        "description": "Direct application URL."
+      },
+      "descriptionText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Description Text",
+        "description": "Plain-text job description when includeDescription is enabled."
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At",
+        "description": "ISO-8601 extraction timestamp."
+      }
+    },
+    "required": [
+      "ats",
+      "companySlug",
+      "jobId",
+      "title",
+      "scrapedAt"
+    ]
+  },
   "views": {
     "overview": {
       "title": "Jobs Overview",

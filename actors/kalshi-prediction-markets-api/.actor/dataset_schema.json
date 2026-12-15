@@ -1,6 +1,227 @@
 {
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
   "actorSpecification": 1,
-  "fields": {},
+  "title": "Kalshi Prediction Markets",
+  "description": "Normalized Kalshi prediction market pricing, odds, volume, and settlement metadata.",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "type": "string",
+        "title": "Platform",
+        "description": "Prediction market platform (kalshi)."
+      },
+      "ticker": {
+        "type": "string",
+        "title": "Market Ticker",
+        "description": "Unique Kalshi market ticker."
+      },
+      "eventTicker": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Event Ticker",
+        "description": "Parent event ticker."
+      },
+      "seriesTicker": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Series Ticker",
+        "description": "Parent series ticker."
+      },
+      "category": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Category",
+        "description": "Market category."
+      },
+      "eventTitle": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Event Title",
+        "description": "Parent event title."
+      },
+      "title": {
+        "type": "string",
+        "title": "Market Title",
+        "description": "Market question or outcome title."
+      },
+      "yesSubTitle": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "YES Subtitle",
+        "description": "YES side label."
+      },
+      "noSubTitle": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "NO Subtitle",
+        "description": "NO side label."
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Status",
+        "description": "Market status (open, closed, settled)."
+      },
+      "yesBid": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "YES Bid ($)",
+        "description": "Best YES bid price in USD (0-1)."
+      },
+      "yesAsk": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "YES Ask ($)",
+        "description": "Best YES ask price in USD (0-1)."
+      },
+      "noBid": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "NO Bid ($)",
+        "description": "Best NO bid price in USD (0-1)."
+      },
+      "noAsk": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "NO Ask ($)",
+        "description": "Best NO ask price in USD (0-1)."
+      },
+      "lastPrice": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Last Price ($)",
+        "description": "Last traded price in USD."
+      },
+      "midPrice": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Mid Price ($)",
+        "description": "Midpoint between YES bid and YES ask."
+      },
+      "impliedProbabilityPct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Implied Probability (%)",
+        "description": "Midpoint implied probability percentage (0-100)."
+      },
+      "spread": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Bid-Ask Spread ($)",
+        "description": "YES ask minus YES bid."
+      },
+      "volume": {
+        "type": "number",
+        "title": "Total Volume",
+        "description": "Cumulative contracts traded."
+      },
+      "volume24h": {
+        "type": "number",
+        "title": "24h Volume",
+        "description": "Contracts traded in the last 24 hours."
+      },
+      "openInterest": {
+        "type": "number",
+        "title": "Open Interest",
+        "description": "Active open contracts."
+      },
+      "openTime": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Open Time",
+        "description": "ISO-8601 market open timestamp."
+      },
+      "closeTime": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Close Time",
+        "description": "ISO-8601 market close timestamp."
+      },
+      "expirationTime": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Expiration Time",
+        "description": "ISO-8601 expected settlement/expiration timestamp."
+      },
+      "result": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Result",
+        "description": "Settlement result if settled."
+      },
+      "rulesPrimary": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Settlement Rules",
+        "description": "Primary market resolution rules."
+      },
+      "marketUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Market URL",
+        "description": "Public Kalshi market URL."
+      },
+      "isMultivariate": {
+        "type": "boolean",
+        "title": "Is Multivariate",
+        "description": "Whether the contract is a multi-leg combo market."
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At",
+        "description": "ISO-8601 extraction timestamp."
+      }
+    },
+    "required": [
+      "platform",
+      "ticker",
+      "title",
+      "scrapedAt"
+    ]
+  },
   "views": {
     "overview": {
       "title": "Kalshi Markets Overview",
