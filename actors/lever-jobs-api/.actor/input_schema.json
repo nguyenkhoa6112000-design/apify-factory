@@ -1,0 +1,74 @@
+{
+  "title": "Lever Jobs API Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companies": {
+      "title": "Lever Company Slugs or Board URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "List of Lever company board slugs or full career board URLs. Leave empty to scan the built-in curated list of active top companies.",
+      "prefill": [
+        "palantir",
+        "veeva",
+        "zoox",
+        "coupa"
+      ]
+    },
+    "keywords": {
+      "title": "Include Keywords",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Keep only jobs whose title, department, or description contains at least one keyword (case-insensitive).",
+      "prefill": []
+    },
+    "excludeKeywords": {
+      "title": "Exclude Keywords (Title)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Skip jobs whose title contains any of these terms (e.g. \"Intern\", \"Manager\").",
+      "prefill": []
+    },
+    "locations": {
+      "title": "Location Filter",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Keep only jobs matching any of these location substrings (e.g. \"United States\", \"London\", \"Remote\").",
+      "prefill": []
+    },
+    "departments": {
+      "title": "Department / Team Filter",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Filter by department or team name (e.g. \"Engineering\", \"Sales\", \"Product\").",
+      "prefill": []
+    },
+    "remoteOnly": {
+      "title": "Remote Jobs Only",
+      "type": "boolean",
+      "description": "Return only roles identified as remote.",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted Within Last N Days",
+      "type": "integer",
+      "description": "Filter to jobs published within the last N days (0 = all open jobs).",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxItems": {
+      "title": "Maximum Jobs to Return",
+      "type": "integer",
+      "description": "Hard cap on total output records to keep runs fast and predictable.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 20000
+    },
+    "includeDescription": {
+      "title": "Include Full Plain-Text Job Description",
+      "type": "boolean",
+      "description": "Include cleaned plain-text job description (ideal for LLM/RAG/MCP pipelines). Disable for smaller payloads.",
+      "default": false
+    }
+  }
+}

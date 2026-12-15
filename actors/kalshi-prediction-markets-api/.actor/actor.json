@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "kalshi-prediction-markets-api",
+  "title": "Kalshi Prediction Markets & Live Odds API",
+  "description": "Fast, lightweight Kalshi prediction markets extractor via official public REST API: live YES/NO bids & asks, implied probabilities, spread, 24h volume, open interest, categories, and settlement rules (MCP-ready).",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

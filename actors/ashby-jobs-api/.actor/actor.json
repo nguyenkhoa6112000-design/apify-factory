@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "ashby-jobs-api",
+  "title": "Ashby Jobs & Compensation API Scraper",
+  "description": "Scrape live job listings, salary/compensation ranges, remote flags, and descriptions from Ashby job boards (OpenAI, Linear, Notion, Ramp, Perplexity, Cohere & more) via public JSON API.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

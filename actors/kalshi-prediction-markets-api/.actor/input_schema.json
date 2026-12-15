@@ -1,0 +1,84 @@
+{
+  "title": "Kalshi Prediction Markets API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "status": {
+      "title": "Market Status",
+      "type": "string",
+      "description": "Filter markets by lifecycle status.",
+      "enum": [
+        "open",
+        "closed",
+        "settled",
+        "all"
+      ],
+      "default": "open",
+      "editor": "select"
+    },
+    "categories": {
+      "title": "Categories Filter (Optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Filter events by Kalshi category (e.g. \"Politics\", \"Economics\", \"Crypto\", \"Financials\", \"Climate and Weather\", \"Tech and Science\"). Leave empty for all categories.",
+      "prefill": []
+    },
+    "seriesTicker": {
+      "title": "Series Ticker (Optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Restrict to a specific Kalshi series ticker (e.g. \"KXFED\", \"KXBTC\").",
+      "prefill": ""
+    },
+    "eventTicker": {
+      "title": "Specific Event Ticker (Optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Fetch all markets under one specific event ticker.",
+      "prefill": ""
+    },
+    "search": {
+      "title": "Search Keyword (Optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Case-insensitive substring match across event title, market title, ticker, and category.",
+      "prefill": ""
+    },
+    "minVolume": {
+      "title": "Minimum Total Volume",
+      "type": "number",
+      "description": "Skip low-liquidity markets below this total volume.",
+      "default": 0,
+      "minimum": 0
+    },
+    "minVolume24h": {
+      "title": "Minimum 24h Volume",
+      "type": "number",
+      "description": "Skip markets below this 24-hour trading volume.",
+      "default": 0,
+      "minimum": 0
+    },
+    "excludeMultivariate": {
+      "title": "Exclude Multi-Leg Parlays / Combos",
+      "type": "boolean",
+      "description": "Filter out multivariate combo parlays to keep clean single-outcome prediction markets.",
+      "default": true
+    },
+    "maxItems": {
+      "title": "Maximum Markets to Return",
+      "type": "integer",
+      "description": "Maximum number of market records to output.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "maxPages": {
+      "title": "Maximum API Pages to Scan",
+      "type": "integer",
+      "description": "Safety cap on paginated event API calls (100 events/page).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100
+    }
+  }
+}

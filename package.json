@@ -1,0 +1,10 @@
+{
+  "name": "apify-factory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-shared.mjs",
+    "test:live": "node scripts/smoke-test.mjs"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "title": "Multi-ATS Jobs Aggregator Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "ATS Platforms to Query",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Choose any combination of: greenhouse, ashby, lever, smartrecruiters.",
+      "prefill": [
+        "greenhouse",
+        "ashby",
+        "lever",
+        "smartrecruiters"
+      ]
+    },
+    "greenhouseCompanies": {
+      "title": "Greenhouse Slugs (Optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Custom Greenhouse slugs/URLs. Leave empty to use built-in curated list (23 verified boards).",
+      "prefill": [
+        "stripe",
+        "anthropic",
+        "databricks"
+      ]
+    },
+    "ashbyCompanies": {
+      "title": "Ashby Slugs (Optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Custom Ashby slugs/URLs. Leave empty to use built-in curated list (19 verified boards).",
+      "prefill": [
+        "openai",
+        "linear",
+        "perplexity"
+      ]
+    },
+    "leverCompanies": {
+      "title": "Lever Slugs (Optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Custom Lever slugs/URLs. Leave empty to use built-in curated list (11 verified boards).",
+      "prefill": [
+        "palantir",
+        "veeva"
+      ]
+    },
+    "smartrecruitersCompanies": {
+      "title": "SmartRecruiters Slugs (Optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Custom SmartRecruiters identifiers. Leave empty to use built-in curated list (12 verified boards).",
+      "prefill": [
+        "Wise",
+        "Canva"
+      ]
+    },
+    "keywords": {
+      "title": "Include Keywords",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Match jobs containing at least one keyword in title, department, or description.",
+      "prefill": []
+    },
+    "excludeKeywords": {
+      "title": "Exclude Keywords (Title)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Skip jobs whose title contains any excluded term.",
+      "prefill": []
+    },
+    "locations": {
+      "title": "Location Filter",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Match jobs by city, country, or region substring.",
+      "prefill": []
+    },
+    "departments": {
+      "title": "Department / Team Filter",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Filter by department or team name.",
+      "prefill": []
+    },
+    "remoteOnly": {
+      "title": "Remote Jobs Only",
+      "type": "boolean",
+      "description": "Keep only remote roles across all selected ATS platforms.",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted Within Last N Days",
+      "type": "integer",
+      "description": "Keep jobs posted within the last N days (0 = all open jobs).",
+      "default": 0,
+      "minimum": 0
+    },
+    "includeDescription": {
+      "title": "Include Full Job Description (where supported)",
+      "type": "boolean",
+      "description": "Include clean plain-text job description for Greenhouse, Ashby, and Lever.",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Maximum Total Jobs to Return",
+      "type": "integer",
+      "description": "Hard cap on total output records across all selected ATS sources.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 50000
+    }
+  }
+}

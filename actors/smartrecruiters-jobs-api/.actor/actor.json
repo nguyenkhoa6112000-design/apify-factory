@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "smartrecruiters-jobs-api",
+  "title": "SmartRecruiters Jobs API Scraper",
+  "description": "Extract global enterprise job openings from SmartRecruiters career sites (Bosch, Eurofins, Wise, Canva, Ubisoft, Western Digital & more) via official public JSON API.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

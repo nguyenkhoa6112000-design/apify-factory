@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "multi-ats-jobs-aggregator",
+  "title": "Multi-ATS Jobs Aggregator API (Greenhouse, Ashby, Lever, SmartRecruiters)",
+  "description": "Unified high-speed job feed across Greenhouse, Ashby, Lever, and SmartRecruiters with 60+ preloaded top tech/AI/enterprise boards, normalized JSON schema, remote & keyword filters, and MCP support.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

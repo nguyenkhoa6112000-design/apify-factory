@@ -1,0 +1,73 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Kalshi Markets Overview",
+      "transformation": {
+        "fields": [
+          "category",
+          "ticker",
+          "title",
+          "impliedProbabilityPct",
+          "yesBid",
+          "yesAsk",
+          "spread",
+          "volume24h",
+          "openInterest",
+          "closeTime",
+          "marketUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "category": {
+            "label": "Category",
+            "format": "text"
+          },
+          "ticker": {
+            "label": "Ticker",
+            "format": "text"
+          },
+          "title": {
+            "label": "Market",
+            "format": "text"
+          },
+          "impliedProbabilityPct": {
+            "label": "Prob %",
+            "format": "number"
+          },
+          "yesBid": {
+            "label": "YES Bid ($)",
+            "format": "number"
+          },
+          "yesAsk": {
+            "label": "YES Ask ($)",
+            "format": "number"
+          },
+          "spread": {
+            "label": "Spread",
+            "format": "number"
+          },
+          "volume24h": {
+            "label": "24h Vol",
+            "format": "number"
+          },
+          "openInterest": {
+            "label": "Open Int",
+            "format": "number"
+          },
+          "closeTime": {
+            "label": "Closes",
+            "format": "date"
+          },
+          "marketUrl": {
+            "label": "URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

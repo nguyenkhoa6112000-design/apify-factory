@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "greenhouse-jobs-api",
+  "title": "Greenhouse Jobs API Scraper",
+  "description": "Extract live job postings from any Greenhouse career board (Stripe, Anthropic, Databricks, Cloudflare, Coinbase & more) via public JSON API with keyword, location, remote & date filters.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

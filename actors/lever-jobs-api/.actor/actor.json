@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "lever-jobs-api",
+  "title": "Lever Jobs API Scraper",
+  "description": "Extract real-time job openings, teams, commitments, workplace types, and descriptions from any Lever job board (Palantir, Veeva, Zoox, Coupa & more) via public JSON API.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
