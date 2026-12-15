@@ -1,0 +1,140 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "domain": {
+        "type": "string"
+      },
+      "url": {
+        "type": "string"
+      },
+      "companyTitle": {
+        "type": "string"
+      },
+      "primaryEmail": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "emails": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "emailCount": {
+        "type": "integer"
+      },
+      "phones": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "phoneCount": {
+        "type": "integer"
+      },
+      "linkedin": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "twitter": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "github": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "youtube": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "instagram": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "facebook": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pagesScannedCount": {
+        "type": "integer"
+      },
+      "scrapedAt": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "domain",
+      "url",
+      "emails",
+      "phones"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "primaryEmail",
+          "emailCount",
+          "phoneCount",
+          "linkedin",
+          "twitter",
+          "github"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "label": "Domain",
+            "format": "text"
+          },
+          "primaryEmail": {
+            "label": "Primary Email",
+            "format": "text"
+          },
+          "emailCount": {
+            "label": "Emails",
+            "format": "number"
+          },
+          "phoneCount": {
+            "label": "Phones",
+            "format": "number"
+          },
+          "linkedin": {
+            "label": "LinkedIn",
+            "format": "link"
+          },
+          "twitter": {
+            "label": "X / Twitter",
+            "format": "link"
+          },
+          "github": {
+            "label": "GitHub",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

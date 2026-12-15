@@ -1,0 +1,20 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.ide.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Website Email, Phone & Social Contact API Output",
+  "description": "Public business emails, phone numbers, social media URLs, and detected tech stack signals extracted from company websites.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Website Contacts Dataset",
+      "description": "Public business emails, phone numbers, social media URLs, and detected tech stack signals extracted from company websites.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of counts and completion status stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

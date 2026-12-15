@@ -1,0 +1,20 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.ide.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Google News Real-Time Headlines API Output",
+  "description": "Real-time Google News headlines with publisher source names, source URLs, publication timestamps, and summaries.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Google News Articles Dataset",
+      "description": "Real-time Google News headlines with publisher source names, source URLs, publication timestamps, and summaries.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of counts and completion status stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

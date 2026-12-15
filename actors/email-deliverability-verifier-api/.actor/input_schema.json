@@ -1,0 +1,23 @@
+{
+  "title": "Bulk Email & Domain Deliverability Verifier Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "emails": {
+      "title": "Emails to Verify",
+      "type": "array",
+      "description": "List of email addresses to validate and enrich with DNS MX, SPF, DMARC, and deliverability scores.",
+      "editor": "stringList",
+      "prefill": [
+        "alex@stripe.com",
+        "info@anthropic.com",
+        "test@mailinator.com",
+        "typo@gmial.com",
+        "nobody@nonexistent-domain-998877.xyz"
+      ]
+    }
+  },
+  "required": [
+    "emails"
+  ]
+}

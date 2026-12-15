@@ -1,0 +1,143 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": "string"
+      },
+      "podcastId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "showTitle": {
+        "type": "string"
+      },
+      "artistName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "hostEmail": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "websiteUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "primaryGenre": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "episodeCount": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "latestEpisodeTitle": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "episodeTitle": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "audioUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "duration": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "publishedAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "feedUrl": {
+        "type": "string"
+      },
+      "applePodcastUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scrapedAt": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "recordType",
+      "showTitle",
+      "feedUrl"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "showTitle",
+          "artistName",
+          "hostEmail",
+          "primaryGenre",
+          "episodeCount",
+          "feedUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "showTitle": {
+            "label": "Podcast",
+            "format": "text"
+          },
+          "artistName": {
+            "label": "Host / Network",
+            "format": "text"
+          },
+          "hostEmail": {
+            "label": "Host Email",
+            "format": "text"
+          },
+          "primaryGenre": {
+            "label": "Genre",
+            "format": "text"
+          },
+          "episodeCount": {
+            "label": "Episodes",
+            "format": "number"
+          },
+          "feedUrl": {
+            "label": "RSS Feed",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

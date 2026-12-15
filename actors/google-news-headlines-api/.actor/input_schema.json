@@ -1,0 +1,86 @@
+{
+  "title": "Google News Real-Time Headlines Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Fetch Mode",
+      "type": "string",
+      "description": "Search custom keywords or pull top headlines from an official Google News topic.",
+      "enum": [
+        "search",
+        "topic"
+      ],
+      "default": "search"
+    },
+    "queries": {
+      "title": "Search Queries (search mode)",
+      "type": "array",
+      "description": "Keywords or company names to monitor on Google News.",
+      "editor": "stringList",
+      "prefill": [
+        "artificial intelligence",
+        "semiconductors"
+      ]
+    },
+    "topic": {
+      "title": "News Topic (topic mode)",
+      "type": "string",
+      "description": "Official Google News section when mode = \"topic\".",
+      "enum": [
+        "TOP",
+        "WORLD",
+        "NATION",
+        "BUSINESS",
+        "TECHNOLOGY",
+        "ENTERTAINMENT",
+        "SPORTS",
+        "SCIENCE",
+        "HEALTH"
+      ],
+      "default": "TECHNOLOGY"
+    },
+    "when": {
+      "title": "Recency Window (search mode)",
+      "type": "string",
+      "description": "Filter articles by age (e.g. 1h, 1d, 7d, 30d, or empty for all time).",
+      "enum": [
+        "",
+        "1h",
+        "1d",
+        "7d",
+        "30d"
+      ],
+      "default": "7d"
+    },
+    "language": {
+      "title": "Language Code",
+      "type": "string",
+      "description": "ISO 639-1 language code (e.g. en, vi, de, fr, es, ja).",
+      "default": "en",
+      "editor": "textfield"
+    },
+    "country": {
+      "title": "Country Code",
+      "type": "string",
+      "description": "ISO 3166-1 country edition (e.g. US, GB, VN, DE, SG, JP).",
+      "default": "US",
+      "editor": "textfield"
+    },
+    "excludeKeywords": {
+      "title": "Exclude Keywords",
+      "type": "array",
+      "description": "Skip articles whose headline or summary contains any of these terms.",
+      "editor": "stringList",
+      "default": []
+    },
+    "maxItems": {
+      "title": "Max Articles",
+      "type": "integer",
+      "description": "Maximum deduplicated news headlines to return.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "website-contact-extractor-api",
+  "title": "Website Email, Phone & Social Contact API",
+  "description": "Extract public business emails, phone numbers, LinkedIn, X/Twitter, GitHub, YouTube, Instagram & tech stack hints from company websites and contact pages. Fast B2B lead enrichment.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultMemoryMbytes": 256,
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

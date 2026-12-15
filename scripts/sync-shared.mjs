@@ -21,6 +21,13 @@ const ACTOR_LIBS = {
     'substack-insights-api': ['runtime.mjs', 'http.mjs', 'substack-adapter.mjs'],
     'ycombinator-companies-jobs-api': ['runtime.mjs', 'http.mjs', 'yc-adapter.mjs'],
     'remote-jobs-feed-api': ['runtime.mjs', 'http.mjs', 'remote-jobs-adapter.mjs'],
+    // Batch #3
+    'web-to-markdown-ai-api': ['runtime.mjs', 'http.mjs', 'web-markdown-adapter.mjs'],
+    'website-contact-extractor-api': ['runtime.mjs', 'http.mjs', 'web-markdown-adapter.mjs', 'contact-extractor-adapter.mjs'],
+    'email-deliverability-verifier-api': ['runtime.mjs', 'http.mjs', 'email-verifier-adapter.mjs'],
+    'google-news-headlines-api': ['runtime.mjs', 'http.mjs', 'google-news-adapter.mjs'],
+    'shopify-store-products-api': ['runtime.mjs', 'http.mjs', 'web-markdown-adapter.mjs', 'shopify-adapter.mjs'],
+    'podcast-directory-episodes-api': ['runtime.mjs', 'http.mjs', 'web-markdown-adapter.mjs', 'podcast-adapter.mjs'],
 };
 
 for (const [actor, files] of Object.entries(ACTOR_LIBS)) {

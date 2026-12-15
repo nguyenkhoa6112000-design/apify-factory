@@ -1,0 +1,17 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "email-deliverability-verifier-api",
+  "title": "Bulk Email & Domain Deliverability Verifier",
+  "description": "Verify bulk B2B email lists via RFC syntax, live DNS MX, SPF, DMARC, disposable domain detection, typo suggestions & mail provider classification (Google Workspace, M365, Proofpoint).",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultMemoryMbytes": 256,
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

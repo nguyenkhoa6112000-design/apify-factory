@@ -1,0 +1,56 @@
+{
+  "title": "Web-to-Markdown & AI Reader Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "URLs to Convert",
+      "type": "array",
+      "description": "List of public web page URLs to fetch and convert to clean AI-ready Markdown.",
+      "editor": "stringList",
+      "prefill": [
+        "https://docs.anthropic.com/en/docs/welcome",
+        "https://modelcontextprotocol.io/introduction"
+      ]
+    },
+    "crawlSubpages": {
+      "title": "Also Crawl Same-Origin Subpages (Depth 1)",
+      "type": "boolean",
+      "description": "If enabled, also fetches linked same-domain pages up to maxSubpagesPerUrl.",
+      "default": false
+    },
+    "maxSubpagesPerUrl": {
+      "title": "Max Subpages per Start URL",
+      "type": "integer",
+      "description": "Maximum same-origin subpages to follow per start URL when crawlSubpages is enabled.",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "maxCharsPerPage": {
+      "title": "Max Characters per Page",
+      "type": "integer",
+      "description": "Truncate Markdown output at this character count (0 = unlimited) to fit LLM context windows.",
+      "default": 25000,
+      "minimum": 0,
+      "maximum": 200000
+    },
+    "includeLinks": {
+      "title": "Include Extracted Links Array",
+      "type": "boolean",
+      "description": "Include deduplicated absolute URLs found on each page.",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Max Pages to Return",
+      "type": "integer",
+      "description": "Hard cap on total Markdown documents returned.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 500
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}

@@ -50,9 +50,9 @@ export async function fetchText(url, { timeoutMs = 15000, retries = 2, headers =
                 lastError = new Error(`HTTP ${res.status} for ${url}`);
                 continue;
             }
-            if (!res.ok) return { ok: false, status: res.status, text: '' };
+            if (!res.ok) return { ok: false, status: res.status, text: '', finalUrl: res.url || url, contentType: res.headers.get('content-type') || '' };
             const text = await res.text();
-            return { ok: true, status: res.status, text };
+            return { ok: true, status: res.status, text, finalUrl: res.url || url, contentType: res.headers.get('content-type') || '' };
         } catch (err) {
             lastError = err;
             if (attempt < retries) {

@@ -1,0 +1,35 @@
+{
+  "title": "Website Contact Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Company Websites / Domains",
+      "type": "array",
+      "description": "List of company websites or domains (e.g. \"anthropic.com\" or \"https://linear.app\").",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.anthropic.com",
+        "https://www.ycombinator.com/contact",
+        "https://linear.app"
+      ]
+    },
+    "maxPagesPerDomain": {
+      "title": "Max Pages Scanned per Domain",
+      "type": "integer",
+      "description": "Scans homepage plus automatically discovered /contact, /about, /press, and /team pages.",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "includeTechStack": {
+      "title": "Detect Public Tech Stack Signals",
+      "type": "boolean",
+      "description": "Detect Shopify, WordPress, Next.js, Webflow, Stripe, HubSpot, Intercom, Cloudflare, and GA.",
+      "default": true
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}

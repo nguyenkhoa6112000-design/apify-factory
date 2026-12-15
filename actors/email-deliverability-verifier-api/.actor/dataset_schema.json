@@ -1,0 +1,136 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "email": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "deliverabilityScore": {
+        "type": "integer"
+      },
+      "syntaxValid": {
+        "type": "boolean"
+      },
+      "domain": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "hasMx": {
+        "type": "boolean"
+      },
+      "primaryMx": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "mailProvider": {
+        "type": "string"
+      },
+      "hasSpf": {
+        "type": "boolean"
+      },
+      "hasDmarc": {
+        "type": "boolean"
+      },
+      "dmarcPolicy": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "isDisposable": {
+        "type": "boolean"
+      },
+      "isFreeProvider": {
+        "type": "boolean"
+      },
+      "isRoleBased": {
+        "type": "boolean"
+      },
+      "didYouMean": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reasons": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "verifiedAt": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "email",
+      "status",
+      "deliverabilityScore",
+      "hasMx"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "email",
+          "status",
+          "deliverabilityScore",
+          "mailProvider",
+          "hasMx",
+          "hasSpf",
+          "isDisposable",
+          "didYouMean"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "email": {
+            "label": "Email",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "deliverabilityScore": {
+            "label": "Score",
+            "format": "number"
+          },
+          "mailProvider": {
+            "label": "Provider",
+            "format": "text"
+          },
+          "hasMx": {
+            "label": "MX",
+            "format": "boolean"
+          },
+          "hasSpf": {
+            "label": "SPF",
+            "format": "boolean"
+          },
+          "isDisposable": {
+            "label": "Disposable",
+            "format": "boolean"
+          },
+          "didYouMean": {
+            "label": "Typo Fix",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

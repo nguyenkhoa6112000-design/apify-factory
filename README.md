@@ -1,12 +1,13 @@
-# Apify Factory — Batch #1 & Batch #2 (12 Production Actors)
+# Apify Factory — Batch #1, #2 & #3 (18 Production Actors)
 
 Monorepo sản xuất và bảo trì Actor chuẩn **Apify Store 2026 (Pay-Per-Event + MCP-ready + `output_schema.json`, RAM 256 MB, thuần HTTP/JSON)**.
 
 ## Cấu trúc thư mục
-- `shared/`: Lõi dùng chung (`runtime.mjs`, `http.mjs`, `ats-adapters.mjs`, `kalshi-adapter.mjs`, `polymarket-adapter.mjs`, `odds-diff-adapter.mjs`, `luma-adapter.mjs`, `substack-adapter.mjs`, `yc-adapter.mjs`, `remote-jobs-adapter.mjs`).
+- `shared/`: Lõi dùng chung (`runtime.mjs`, `http.mjs`, và 14 production adapters).
 - `scripts/sync-shared.mjs`: Đồng bộ lõi `shared/` vào từng Actor (`npm run sync`).
-- `scripts/smoke-test.mjs`: Chạy test dữ liệu thật cả 12 Actor (13 test cases) cùng lúc (`npm run test:live`).
-- `actors/`: 12 Actor độc lập, mỗi thư mục sẵn sàng build trực tiếp trên Apify Cloud.
+- `scripts/smoke-test.mjs`: Chạy test dữ liệu thật cả 18 Actor (20 test cases) cùng lúc (`npm run test:live`).
+- `scripts/generate-icons.mjs`: Sinh bộ icon `256×256` PNG 24-bit đồng bộ trong `assets/icons/`.
+- `actors/`: 18 Actor độc lập, mỗi thư mục sẵn sàng build trực tiếp trên Apify Cloud.
 
 | # | Batch | Tên Actor | Folder (`#main:...`) | Giá PPE (`apify-default-dataset-item`) |
 |---|---|---|---|---|
@@ -19,9 +20,15 @@ Monorepo sản xuất và bảo trì Actor chuẩn **Apify Store 2026 (Pay-Per-E
 | 7 | B2 | Polymarket Prediction Markets & Live Odds API | `actors/polymarket-markets-api` | `$0.0020` (`$2.00 / 1,000`) |
 | 8 | B2 | Kalshi vs Polymarket Odds Diff & Arbitrage API | `actors/prediction-markets-odds-diff` | `$0.0030` (`$3.00 / 1,000`) |
 | 9 | B2 | Luma Events & Meetups API Scraper | `actors/luma-events-api` | `$0.0025` (`$2.50 / 1,000`) |
-| 10 | B2 | Substack Leaderboards & Newsletter Posts API | `actors/substack-insights-api` | `$0.0020` (`$2.00 / 1,000`) |
+| 10 | B2 | Substack Leaderboards & Newsletter Posts API | `actors/substack-insights-api` | `$0.0010` (`$1.00 / 1,000`) |
 | 11 | B2 | Y Combinator Companies & Startup Jobs API | `actors/ycombinator-companies-jobs-api` | `$0.0020` (`$2.00 / 1,000`) |
 | 12 | B2 | Remote Jobs Feed API (5 Sources Unified) | `actors/remote-jobs-feed-api` | `$0.0015` (`$1.50 / 1,000`) |
+| 13 | B3 | Web-to-Markdown & AI Reader API | `actors/web-to-markdown-ai-api` | `$0.0010` (`$1.00 / 1,000`) |
+| 14 | B3 | Website Email, Phone & Social Contact API | `actors/website-contact-extractor-api` | `$0.0020` (`$2.00 / 1,000`) |
+| 15 | B3 | Bulk Email & Domain Deliverability Verifier | `actors/email-deliverability-verifier-api` | `$0.0008` (`$0.80 / 1,000`) |
+| 16 | B3 | Google News Real-Time Headlines API | `actors/google-news-headlines-api` | `$0.0010` (`$1.00 / 1,000`) |
+| 17 | B3 | Shopify Store Products & Pricing API | `actors/shopify-store-products-api` | `$0.0015` (`$1.50 / 1,000`) |
+| 18 | B3 | Podcast Directory, Episodes & Host Email API | `actors/podcast-directory-episodes-api` | `$0.0020` (`$2.00 / 1,000`) |
 
 ---
 

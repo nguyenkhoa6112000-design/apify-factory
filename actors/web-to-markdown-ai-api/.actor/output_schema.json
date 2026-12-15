@@ -1,0 +1,20 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.ide.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Web-to-Markdown & AI Reader API Output",
+  "description": "Clean LLM-ready Markdown documents with titles, metadata, headings, word counts, and token estimates.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Markdown Pages Dataset",
+      "description": "Clean LLM-ready Markdown documents with titles, metadata, headings, word counts, and token estimates.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of counts and completion status stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "store": {
+        "type": "string"
+      },
+      "productId": {
+        "type": "string"
+      },
+      "handle": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "vendor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "productType": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "priceMin": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "priceMax": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "compareAtPriceMax": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "discountPct": {
+        "type": "integer"
+      },
+      "onSale": {
+        "type": "boolean"
+      },
+      "inStock": {
+        "type": "boolean"
+      },
+      "availableVariants": {
+        "type": "integer"
+      },
+      "totalVariants": {
+        "type": "integer"
+      },
+      "imageUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "productUrl": {
+        "type": "string"
+      },
+      "scrapedAt": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "store",
+      "productId",
+      "title",
+      "productUrl"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "store",
+          "title",
+          "priceMin",
+          "discountPct",
+          "inStock",
+          "availableVariants",
+          "productUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "store": {
+            "label": "Store",
+            "format": "text"
+          },
+          "title": {
+            "label": "Product",
+            "format": "text"
+          },
+          "priceMin": {
+            "label": "Min Price",
+            "format": "number"
+          },
+          "discountPct": {
+            "label": "Discount %",
+            "format": "number"
+          },
+          "inStock": {
+            "label": "In Stock",
+            "format": "boolean"
+          },
+          "availableVariants": {
+            "label": "Avail. Vars",
+            "format": "number"
+          },
+          "productUrl": {
+            "label": "URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

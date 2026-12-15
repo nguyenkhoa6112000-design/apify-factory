@@ -1,0 +1,20 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.ide.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Podcast Directory, Episodes & Host Email API Output",
+  "description": "Enriched Apple Podcasts show directory records with RSS host emails, websites, and individual episode audio feeds.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Podcasts & Episodes Dataset",
+      "description": "Enriched Apple Podcasts show directory records with RSS host emails, websites, and individual episode audio feeds.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of counts and completion status stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

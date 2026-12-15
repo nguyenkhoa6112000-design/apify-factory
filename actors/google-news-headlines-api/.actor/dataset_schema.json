@@ -1,0 +1,99 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "sourceName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "sourceUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "articleUrl": {
+        "type": "string"
+      },
+      "publishedAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "summary": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "queryOrTopic": {
+        "type": "string"
+      },
+      "language": {
+        "type": "string"
+      },
+      "country": {
+        "type": "string"
+      },
+      "scrapedAt": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "articleUrl",
+      "queryOrTopic"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "sourceName",
+          "publishedAt",
+          "queryOrTopic",
+          "articleUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Headline",
+            "format": "text"
+          },
+          "sourceName": {
+            "label": "Source",
+            "format": "text"
+          },
+          "publishedAt": {
+            "label": "Published",
+            "format": "date"
+          },
+          "queryOrTopic": {
+            "label": "Query / Topic",
+            "format": "text"
+          },
+          "articleUrl": {
+            "label": "Article",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

@@ -79,6 +79,42 @@ const CASES = [
         input: { sources: ['remoteok', 'remotive', 'arbeitnow', 'himalayas', 'jobicy'], maxItems: 25 },
         requiredKeys: ['source', 'jobId', 'title', 'companyName', 'jobUrl', 'scrapedAt'],
     },
+    // Batch #3
+    {
+        actor: 'web-to-markdown-ai-api',
+        input: { urls: ['https://docs.anthropic.com/en/docs/welcome', 'https://modelcontextprotocol.io/introduction'], maxCharsPerPage: 10000, maxItems: 5 },
+        requiredKeys: ['url', 'title', 'wordCount', 'estimatedTokens', 'mdPreview'],
+    },
+    {
+        actor: 'website-contact-extractor-api',
+        input: { urls: ['https://www.anthropic.com', 'https://www.ycombinator.com/contact'], maxPagesPerDomain: 2 },
+        requiredKeys: ['domain', 'url', 'emails', 'emailCount', 'phones', 'scrapedAt'],
+    },
+    {
+        actor: 'email-deliverability-verifier-api',
+        input: { emails: ['alex@stripe.com', 'info@anthropic.com', 'test@mailinator.com', 'typo@gmial.com', 'nobody@nonexistent-domain-998877.xyz'] },
+        requiredKeys: ['email', 'status', 'deliverabilityScore', 'hasMx', 'mailProvider', 'verifiedAt'],
+    },
+    {
+        actor: 'google-news-headlines-api',
+        input: { mode: 'search', queries: ['artificial intelligence'], when: '7d', language: 'en', country: 'US', maxItems: 15 },
+        requiredKeys: ['id', 'title', 'sourceName', 'articleUrl', 'publishedAt', 'scrapedAt'],
+    },
+    {
+        actor: 'shopify-store-products-api',
+        input: { stores: ['www.allbirds.com', 'colourpop.com'], maxPagesPerStore: 1, maxItems: 20 },
+        requiredKeys: ['store', 'productId', 'title', 'priceMin', 'inStock', 'productUrl', 'scrapedAt'],
+    },
+    {
+        actor: 'podcast-directory-episodes-api',
+        input: { mode: 'shows', searchTerm: 'artificial intelligence', maxShows: 6, maxItems: 10 },
+        requiredKeys: ['recordType', 'showTitle', 'feedUrl', 'episodeCount', 'scrapedAt'],
+    },
+    {
+        actor: 'podcast-directory-episodes-api',
+        input: { mode: 'episodes', searchTerm: 'artificial intelligence', maxShows: 3, maxEpisodesPerShow: 3, maxItems: 9 },
+        requiredKeys: ['recordType', 'showTitle', 'episodeTitle', 'audioUrl', 'feedUrl', 'scrapedAt'],
+    },
 ];
 
 function runActor(testCase) {
@@ -98,7 +134,7 @@ function runActor(testCase) {
         child.stdout.on('data', (d) => { stdout += d.toString(); });
         child.stderr.on('data', (d) => { stderr += d.toString(); });
         child.on('close', (code) => {
-            const match = stdout.match(/__TEST_RESULT__:(\{[\s\S]*\})/);
+            const match = stdout.match(/__TEST_RESULT__:(\{[^\r\n]*\})/);
             if (code !== 0 || !match) {
                 resolve({ actor: testCase.actor, ok: false, code, stderr: stderr.trim(), stdout: stdout.slice(-400) });
                 return;
@@ -112,8 +148,8 @@ function runActor(testCase) {
                 ok,
                 count: parsed.count,
                 missing,
-                sampleTitle: sample.title || sample.question || sample.name || sample.kalshiTitle || sample.ticker || '',
-                extra: parsed.stats || parsed.bySource || parsed.byCity || (parsed.companiesCount !== undefined ? { companiesCount: parsed.companiesCount, jobsCount: parsed.jobsCount } : undefined),
+                sampleTitle: sample.title || sample.question || sample.name || sample.kalshiTitle || sample.episodeTitle || sample.showTitle || sample.email || sample.domain || sample.ticker || '',
+                extra: parsed.stats || parsed.bySource || parsed.byCity || parsed.byStatus || (parsed.withHostEmail !== undefined ? { withHostEmail: parsed.withHostEmail } : undefined) || (parsed.companiesCount !== undefined ? { companiesCount: parsed.companiesCount, jobsCount: parsed.jobsCount } : undefined),
             });
         });
     });

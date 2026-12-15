@@ -1,0 +1,68 @@
+{
+  "title": "Shopify Store Products & Pricing Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "stores": {
+      "title": "Shopify Store Domains / URLs",
+      "type": "array",
+      "description": "List of public Shopify store domains (e.g. \"www.allbirds.com\", \"colourpop.com\").",
+      "editor": "stringList",
+      "prefill": [
+        "www.allbirds.com",
+        "colourpop.com"
+      ]
+    },
+    "collectionHandle": {
+      "title": "Collection Handle (optional)",
+      "type": "string",
+      "description": "Optional collection slug to scrape only one collection (e.g. \"best-sellers\", \"mens-runners\").",
+      "default": "",
+      "editor": "textfield"
+    },
+    "keywords": {
+      "title": "Filter Keywords",
+      "type": "array",
+      "description": "Keep products matching any of these keywords in title, vendor, type, or tags.",
+      "editor": "stringList",
+      "default": []
+    },
+    "inStockOnly": {
+      "title": "In-Stock Products Only",
+      "type": "boolean",
+      "description": "Exclude sold-out products where all variants are unavailable.",
+      "default": false
+    },
+    "onSaleOnly": {
+      "title": "On-Sale / Discounted Only",
+      "type": "boolean",
+      "description": "Keep only products with an active compare-at discount.",
+      "default": false
+    },
+    "includeDescription": {
+      "title": "Include Cleaned Product Description",
+      "type": "boolean",
+      "description": "Include plain-text product description stripped of HTML.",
+      "default": false
+    },
+    "maxPagesPerStore": {
+      "title": "Max Pages per Store",
+      "type": "integer",
+      "description": "Maximum JSON catalog pages to paginate per store (up to 250 products/page).",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "maxItems": {
+      "title": "Max Products to Return",
+      "type": "integer",
+      "description": "Hard cap on total products returned across all stores.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 5000
+    }
+  },
+  "required": [
+    "stores"
+  ]
+}

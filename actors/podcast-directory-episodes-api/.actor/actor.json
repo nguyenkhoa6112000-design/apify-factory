@@ -1,0 +1,17 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "podcast-directory-episodes-api",
+  "title": "Podcast Directory, Episodes & Host Email API",
+  "description": "Search Apple Podcasts shows and parse live RSS feeds to extract verified host/business emails, websites, episode audio URLs, durations & show notes. Ideal for PR & sponsorship outreach.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultMemoryMbytes": 256,
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

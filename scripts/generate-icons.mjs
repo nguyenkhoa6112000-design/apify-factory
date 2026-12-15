@@ -1259,10 +1259,366 @@ const ICONS = [
       return col;
     },
   },
+
+  // 13 — Web-to-Markdown & AI Reader API (Electric Violet-Cyan Markdown Card + AI Spark)
+  {
+    file: '13-web-to-markdown-ai-api.png',
+    label: '13 Web-to-Markdown',
+    bgTop: '#191038',
+    bgBot: '#070816',
+    glowA: '#8B5CF6',
+    glowB: '#22D3EE',
+    rim: '#C4B5FD',
+    draw(x, y, col, aa) {
+      // Crisp frosted glass document card
+      const dCard = sdRoundRect(x, y, -0.04, 0.04, 0.40, 0.47, 0.11);
+      const dCardSh = sdRoundRect(x, y - 0.055, -0.04, 0.04, 0.40, 0.47, 0.11);
+      col = paintShape(col, dCard, {
+        fill: lerpRgb(hex('#4C1D95'), hex('#1E1B4B'), clamp((y + 0.5) / 1.0, 0, 1)),
+        shadowD: dCardSh,
+        shadowAlpha: 0.5,
+        glowCol: hex('#8B5CF6'),
+        glowRad: 0.2,
+        glowAlpha: 0.36,
+        rimAlpha: 0.34,
+      }, aa);
+
+      // Luminous Markdown '#' heading lines + clean text rows inside card
+      const rows = [
+        [-0.27, -0.20, 0.12, -0.20, 0.048, '#FFFFFF', '#A5F3FC'],
+        [-0.27, -0.01, 0.20, -0.01, 0.036, '#E0E7FF', '#A78BFA'],
+        [-0.27, 0.16, 0.14, 0.16, 0.036, '#C4B5FD', '#8B5CF6'],
+        [-0.27, 0.32, 0.04, 0.32, 0.036, '#A78BFA', '#6366F1'],
+      ];
+      for (const [ax, ay, bx, by, r, c1, c2] of rows) {
+        const dLine = sdCapsule(x, y, ax, ay, bx, by, r);
+        col = paintShape(col, dLine, {
+          fill: lerpRgb(hex(c1), hex(c2), clamp((x + 0.3) / 0.6, 0, 1)),
+          shadowD: sdCapsule(x, y - 0.025, ax, ay, bx, by, r),
+          shadowAlpha: 0.25,
+          glowCol: hex(c1),
+          glowRad: 0.08,
+          glowAlpha: 0.22,
+          rimAlpha: 0.2,
+        }, aa);
+      }
+
+      // Radiant Cyan AI 4-point star badge perched on top-right corner
+      const dSpark = sdFourStar(x, y, 0.33, -0.34, 0.24, 0.08);
+      col = paintShape(col, dSpark, {
+        fill: lerpRgb(hex('#FFFFFF'), hex('#22D3EE'), clamp(Math.hypot(x - 0.33, y + 0.34) / 0.22, 0, 1)),
+        shadowD: sdFourStar(x, y - 0.04, 0.33, -0.34, 0.24, 0.08),
+        glowCol: hex('#22D3EE'),
+        glowRad: 0.18,
+        glowAlpha: 0.55,
+        rimAlpha: 0.2,
+      }, aa);
+
+      return col;
+    },
+  },
+
+  // 14 — Website Email, Phone & Social Contact API (Sapphire Envelope + Connected Lead Nodes)
+  {
+    file: '14-website-contact-extractor-api.png',
+    label: '14 Contact API',
+    bgTop: '#0B1E3B',
+    bgBot: '#050A16',
+    glowA: '#3B82F6',
+    glowB: '#2DD4BF',
+    rim: '#93C5FD',
+    draw(x, y, col, aa) {
+      // Sleek beveled business mail envelope
+      const dEnv = sdRoundRect(x, y, 0, 0.08, 0.49, 0.34, 0.09);
+      const dEnvSh = sdRoundRect(x, y - 0.055, 0, 0.08, 0.49, 0.34, 0.09);
+      col = paintShape(col, dEnv, {
+        fill: lerpRgb(hex('#60A5FA'), hex('#1D4ED8'), clamp((y + 0.3) / 0.72, 0, 1)),
+        shadowD: dEnvSh,
+        shadowAlpha: 0.52,
+        glowCol: hex('#3B82F6'),
+        glowRad: 0.2,
+        glowAlpha: 0.38,
+        rimAlpha: 0.34,
+      }, aa);
+
+      // Crisp white luminous envelope V-flap chevron
+      const dFlapL = sdCapsule(x, y, -0.40, -0.15, 0.0, 0.13, 0.042);
+      const dFlapR = sdCapsule(x, y, 0.40, -0.15, 0.0, 0.13, 0.042);
+      const dFlap = smin(dFlapL, dFlapR, 0.02);
+      col = paintShape(col, dFlap, {
+        fill: lerpRgb(hex('#FFFFFF'), hex('#BAE6FD'), clamp((y + 0.16) / 0.35, 0, 1)),
+        shadowD: smin(
+          sdCapsule(x, y - 0.03, -0.40, -0.15, 0.0, 0.13, 0.042),
+          sdCapsule(x, y - 0.03, 0.40, -0.15, 0.0, 0.13, 0.042),
+          0.02
+        ),
+        shadowAlpha: 0.3,
+        glowCol: hex('#BAE6FD'),
+        glowRad: 0.09,
+        glowAlpha: 0.25,
+        rimAlpha: 0.15,
+      }, aa);
+
+      // 3 glowing connected contact satellite nodes above envelope (Email · Phone · Social)
+      for (const [nx, ny, c1, c2] of [
+        [-0.30, -0.40, '#6EE7B7', '#10B981'],
+        [0.0, -0.46, '#FFFFFF', '#38BDF8'],
+        [0.30, -0.40, '#FDE68A', '#F59E0B'],
+      ]) {
+        const dN = sdCircle(x, y, nx, ny, 0.092);
+        col = paintShape(col, dN, {
+          fill: lerpRgb(hex(c1), hex(c2), clamp((y - (ny - 0.09)) / 0.18, 0, 1)),
+          shadowD: sdCircle(x, y - 0.035, nx, ny, 0.092),
+          glowCol: hex(c2),
+          glowRad: 0.12,
+          glowAlpha: 0.42,
+          rimAlpha: 0.25,
+        }, aa);
+      }
+      return col;
+    },
+  },
+
+  // 15 — Bulk Email & Domain Deliverability Verifier (Emerald Security Shield + White Check)
+  {
+    file: '15-email-deliverability-verifier-api.png',
+    label: '15 Email Verifier',
+    bgTop: '#062319',
+    bgBot: '#040C10',
+    glowA: '#10B981',
+    glowB: '#34D399',
+    rim: '#6EE7B7',
+    draw(x, y, col, aa) {
+      // Sculpted verification shield polygon with rounded corners
+      const shieldPts = [
+        [0.0, -0.50],
+        [0.44, -0.34],
+        [0.40, 0.12],
+        [0.0, 0.50],
+        [-0.40, 0.12],
+        [-0.44, -0.34],
+      ];
+      const dShield = sdPolygon(x, y, shieldPts) - 0.045;
+      const dShieldSh = sdPolygon(x, y - 0.055, shieldPts) - 0.045;
+      col = paintShape(col, dShield, {
+        fill: lerpRgb(hex('#34D399'), hex('#047857'), clamp((y + 0.52) / 1.05, 0, 1)),
+        shadowD: dShieldSh,
+        shadowAlpha: 0.52,
+        glowCol: hex('#10B981'),
+        glowRad: 0.22,
+        glowAlpha: 0.42,
+        rimAlpha: 0.36,
+      }, aa);
+
+      // Bold razor-sharp luminous white checkmark (✓) inside shield
+      const dChk1 = sdCapsule(x, y, -0.21, 0.02, -0.04, 0.19, 0.068);
+      const dChk2 = sdCapsule(x, y, -0.04, 0.19, 0.24, -0.15, 0.068);
+      const dChk = smin(dChk1, dChk2, 0.02);
+      const dChkSh = smin(
+        sdCapsule(x, y - 0.035, -0.21, 0.02, -0.04, 0.19, 0.068),
+        sdCapsule(x, y - 0.035, -0.04, 0.19, 0.24, -0.15, 0.068),
+        0.02
+      );
+      col = paintShape(col, dChk, {
+        fill: hex('#FFFFFF'),
+        shadowD: dChkSh,
+        shadowAlpha: 0.34,
+        glowCol: hex('#A7F3D0'),
+        glowRad: 0.12,
+        glowAlpha: 0.34,
+        rimAlpha: 0.12,
+      }, aa);
+
+      return col;
+    },
+  },
+
+  // 16 — Google News Real-Time Headlines API (Crimson Broadcast Card + Live Red Signal)
+  {
+    file: '16-google-news-headlines-api.png',
+    label: '16 Google News',
+    bgTop: '#2B0D14',
+    bgBot: '#0B060D',
+    glowA: '#EF4444',
+    glowB: '#FB7185',
+    rim: '#FCA5A5',
+    draw(x, y, col, aa) {
+      // Sleek editorial news card
+      const dCard = sdRoundRect(x, y, -0.02, 0.04, 0.46, 0.42, 0.10);
+      const dCardSh = sdRoundRect(x, y - 0.055, -0.02, 0.04, 0.46, 0.42, 0.10);
+      col = paintShape(col, dCard, {
+        fill: lerpRgb(hex('#331520'), hex('#1A0B14'), clamp((y + 0.42) / 0.88, 0, 1)),
+        shadowD: dCardSh,
+        shadowAlpha: 0.52,
+        glowCol: hex('#EF4444'),
+        glowRad: 0.2,
+        glowAlpha: 0.34,
+        rimAlpha: 0.32,
+      }, aa);
+
+      // Glowing crimson breaking-news banner across top of card
+      const dBanner = sdRoundRect(x, y, -0.02, -0.20, 0.35, 0.09, 0.045);
+      col = paintShape(col, dBanner, {
+        fill: lerpRgb(hex('#FB7185'), hex('#DC2626'), clamp((x + 0.38) / 0.76, 0, 1)),
+        shadowD: sdRoundRect(x, y - 0.03, -0.02, -0.20, 0.35, 0.09, 0.045),
+        glowCol: hex('#EF4444'),
+        glowRad: 0.14,
+        glowAlpha: 0.4,
+        rimAlpha: 0.3,
+      }, aa);
+
+      // Clean white headline text lines + thumbnail square
+      const dThumb = sdRoundRect(x, y, -0.23, 0.14, 0.13, 0.15, 0.045);
+      col = paintShape(col, dThumb, {
+        fill: lerpRgb(hex('#FECDD3'), hex('#F43F5E'), clamp((y - 0.0) / 0.32, 0, 1)),
+        rimAlpha: 0.25,
+      }, aa);
+
+      for (const [ay, len] of [[0.04, 0.33], [0.16, 0.33], [0.28, 0.22]]) {
+        const dRow = sdCapsule(x, y, -0.02, ay, -0.02 + len, ay, 0.03);
+        col = paintShape(col, dRow, {
+          fill: hex('#FFF1F2'),
+          shadowAlpha: 0.2,
+          rimAlpha: 0.1,
+        }, aa);
+      }
+
+      // Live pulsing red broadcast dot + outer ring at top-right corner
+      const dRing = sdRing(x, y, 0.39, -0.35, 0.155, 0.022);
+      col = paintShape(col, dRing, {
+        fill: hex('#FCA5A5'),
+        glowCol: hex('#EF4444'),
+        glowRad: 0.1,
+        glowAlpha: 0.42,
+        rimAlpha: 0,
+      }, aa);
+      const dDot = sdCircle(x, y, 0.39, -0.35, 0.088);
+      col = paintShape(col, dDot, {
+        fill: hex('#FFFFFF'),
+        glowCol: hex('#EF4444'),
+        glowRad: 0.16,
+        glowAlpha: 0.6,
+        rimAlpha: 0.1,
+      }, aa);
+
+      return col;
+    },
+  },
+
+  // 17 — Shopify Store Products & Pricing API (Emerald-Lime Shopping Bag + Gold Price Tag)
+  {
+    file: '17-shopify-store-products-api.png',
+    label: '17 Shopify API',
+    bgTop: '#0E240E',
+    bgBot: '#050C09',
+    glowA: '#22C55E',
+    glowB: '#84CC16',
+    rim: '#86EFAC',
+    draw(x, y, col, aa) {
+      // Arched top shopping bag handle
+      const dHandle = sdArc(x, y, 0, -0.22, 0.20, Math.PI, Math.PI * 2, 0.048);
+      col = paintShape(col, dHandle, {
+        fill: lerpRgb(hex('#DCFCE7'), hex('#4ADE80'), clamp((y + 0.44) / 0.26, 0, 1)),
+        shadowD: sdArc(x, y - 0.035, 0, -0.22, 0.20, Math.PI, Math.PI * 2, 0.048),
+        glowCol: hex('#4ADE80'),
+        glowAlpha: 0.28,
+        rimAlpha: 0.25,
+      }, aa);
+
+      // Sculpted trapezoidal Shopify-style shopping bag body
+      const bagPts = [
+        [-0.36, -0.22],
+        [0.36, -0.22],
+        [0.44, 0.46],
+        [-0.44, 0.46],
+      ];
+      const dBag = sdPolygon(x, y, bagPts) - 0.05;
+      const dBagSh = sdPolygon(x, y - 0.055, bagPts) - 0.05;
+      col = paintShape(col, dBag, {
+        fill: lerpRgb(hex('#84CC16'), hex('#15803D'), clamp((y + 0.24) / 0.74, 0, 1)),
+        shadowD: dBagSh,
+        shadowAlpha: 0.52,
+        glowCol: hex('#22C55E'),
+        glowRad: 0.22,
+        glowAlpha: 0.42,
+        rimAlpha: 0.36,
+      }, aa);
+
+      // Bright gold-white price tag diamond emblem centered on bag
+      const dTag = sdRoundRect(x, y, 0, 0.13, 0.16, 0.16, 0.04, Math.PI / 4);
+      col = paintShape(col, dTag, {
+        fill: lerpRgb(hex('#FEF9C3'), hex('#FACC15'), clamp((y - 0.02) / 0.3, 0, 1)),
+        shadowD: sdRoundRect(x, y - 0.035, 0, 0.13, 0.16, 0.16, 0.04, Math.PI / 4),
+        shadowAlpha: 0.32,
+        glowCol: hex('#FDE047'),
+        glowRad: 0.14,
+        glowAlpha: 0.38,
+        rimAlpha: 0.2,
+      }, aa);
+
+      // Inner crisp dark eyelet dot inside tag
+      const dHole = sdCircle(x, y, 0, 0.13, 0.045);
+      col = blendOver(col, hex('#14532D'), smoothstep(aa, -aa, dHole));
+
+      return col;
+    },
+  },
+
+  // 18 — Podcast Directory, Episodes & Host Email API (Purple-Fuchsia Studio Mic + Waves)
+  {
+    file: '18-podcast-directory-episodes-api.png',
+    label: '18 Podcasts API',
+    bgTop: '#240E38',
+    bgBot: '#090615',
+    glowA: '#A855F7',
+    glowB: '#EC4899',
+    rim: '#D8B4FE',
+    draw(x, y, col, aa) {
+      // Symmetrical radio broadcast wave arcs on left & right
+      const dWaveL = sdArc(x, y, -0.02, -0.10, 0.44, Math.PI * 0.76, Math.PI * 1.24, 0.034);
+      const dWaveR = sdArc(x, y, 0.02, -0.10, 0.44, -Math.PI * 0.24, Math.PI * 0.24, 0.034);
+      const dWaves = Math.min(dWaveL, dWaveR);
+      col = paintShape(col, dWaves, {
+        fill: lerpRgb(hex('#F9A8D4'), hex('#A855F7'), clamp((y + 0.42) / 0.65, 0, 1)),
+        glowCol: hex('#EC4899'),
+        glowRad: 0.14,
+        glowAlpha: 0.34,
+        rimAlpha: 0.2,
+      }, aa);
+
+      // U-shaped studio microphone cradle arc + stand + base
+      const dCradle = sdArc(x, y, 0, -0.04, 0.27, 0, Math.PI, 0.038);
+      const dStand = sdCapsule(x, y, 0, 0.23, 0, 0.42, 0.038);
+      const dFoot = sdCapsule(x, y, -0.18, 0.43, 0.18, 0.43, 0.038);
+      const dRig = Math.min(dCradle, Math.min(dStand, dFoot));
+      col = paintShape(col, dRig, {
+        fill: lerpRgb(hex('#E9D5FF'), hex('#9333EA'), clamp((y + 0.05) / 0.52, 0, 1)),
+        shadowD: sdArc(x, y - 0.04, 0, -0.04, 0.27, 0, Math.PI, 0.038),
+        glowCol: hex('#A855F7'),
+        glowAlpha: 0.3,
+        rimAlpha: 0.25,
+      }, aa);
+
+      // Luminous rounded microphone capsule core
+      const dMic = sdRoundRect(x, y, 0, -0.15, 0.155, 0.26, 0.15);
+      const dMicSh = sdRoundRect(x, y - 0.05, 0, -0.15, 0.155, 0.26, 0.15);
+      col = paintShape(col, dMic, {
+        fill: lerpRgb(hex('#FFFFFF'), hex('#D946EF'), clamp((y + 0.42) / 0.56, 0, 1)),
+        shadowD: dMicSh,
+        shadowAlpha: 0.5,
+        glowCol: hex('#E879F9'),
+        glowRad: 0.18,
+        glowAlpha: 0.45,
+        rimAlpha: 0.3,
+      }, aa);
+
+      return col;
+    },
+  },
 ];
 
 // ---------------------------------------------------------------------------
-// Main: Render all 13 icons + optional contact sheet if --preview <path>
+// Main: Render all icons + optional contact sheet if --preview <path>
 // ---------------------------------------------------------------------------
 const t0 = Date.now();
 const rendered = [];
@@ -1273,7 +1629,7 @@ for (const spec of ICONS) {
   const outPath = path.join(OUT_DIR, spec.file);
   fs.writeFileSync(outPath, png);
   rendered.push({ spec, rgb, bytes: png.length });
-  console.log(`OK  ${spec.file.padEnd(38)} 256x256  ${(png.length / 1024).toFixed(1)} KB`);
+  console.log(`OK  ${spec.file.padEnd(42)} 256x256  ${(png.length / 1024).toFixed(1)} KB`);
 }
 
 // Optional visual audit contact sheet (--preview <file>)
@@ -1281,22 +1637,22 @@ const previewIdx = process.argv.indexOf('--preview');
 if (previewIdx !== -1 && process.argv[previewIdx + 1]) {
   const previewPath = path.resolve(process.argv[previewIdx + 1]);
   fs.mkdirSync(path.dirname(previewPath), { recursive: true });
-  const cols = 5;
-  const rows = 3;
+  const batchOnly = process.argv.includes('--batch3');
+  const shown = batchOnly ? rendered.slice(13) : rendered;
+  const cols = batchOnly ? 3 : 5;
+  const rows = Math.ceil(shown.length / cols);
   const tile = 160;
   const pad = 24;
   const sheetW = cols * tile + (cols + 1) * pad;
-  const sheetH = rows * tile + (rows + 1) * pad + 110; // bottom strip: 48x48 Store-size preview on dark & light!
+  const sheetH = rows * tile + (rows + 1) * pad + 110;
   const sheet = new Uint8Array(sheetW * sheetH * 3);
 
-  // Dark Apify Store background (#111318)
   for (let i = 0; i < sheetW * sheetH; i++) {
     sheet[i * 3] = 17;
     sheet[i * 3 + 1] = 19;
     sheet[i * 3 + 2] = 24;
   }
 
-  // Light Apify Store strip at very bottom (last 55px)
   const lightStartY = sheetH - 55;
   for (let y = lightStartY; y < sheetH; y++) {
     for (let x = 0; x < sheetW; x++) {
@@ -1311,14 +1667,12 @@ if (previewIdx !== -1 && process.argv[previewIdx + 1]) {
     const scale = srcSize / dstSize;
     for (let y = 0; y < dstSize; y++) {
       for (let x = 0; x < dstSize; x++) {
-        // Rounded square corner alpha
         const rx = Math.abs(x + 0.5 - dstSize / 2) - (dstSize / 2 - radius);
         const ry = Math.abs(y + 0.5 - dstSize / 2) - (dstSize / 2 - radius);
         const d = Math.hypot(Math.max(rx, 0), Math.max(ry, 0)) + Math.min(Math.max(rx, ry), 0) - radius;
         const a = smoothstep(0.7, -0.7, d);
         if (a <= 0) continue;
 
-        // Box average downscale
         const sx0 = Math.floor(x * scale);
         const sy0 = Math.floor(y * scale);
         const sx1 = Math.min(srcSize, Math.max(sx0 + 1, Math.ceil((x + 1) * scale)));
@@ -1341,19 +1695,19 @@ if (previewIdx !== -1 && process.argv[previewIdx + 1]) {
     }
   }
 
-  rendered.forEach((item, i) => {
+  const thumbStep = Math.min(68, Math.floor((sheetW - pad * 2) / Math.max(1, shown.length)));
+  shown.forEach((item, i) => {
     const colIdx = i % cols;
     const rowIdx = Math.floor(i / cols);
     const ox = pad + colIdx * (tile + pad);
     const oy = pad + rowIdx * (tile + pad);
-    const rad = i === 0 ? tile / 2 : Math.round(tile * 0.22); // Studio avatar circular preview!
+    const isAvatar = item.spec.file.startsWith('00-');
+    const rad = isAvatar ? tile / 2 : Math.round(tile * 0.22);
     blitRounded(item.rgb, 256, ox, oy, tile, rad);
 
-    // 40x40 Apify Store dark-mode thumbnail strip
-    const tx = pad + i * 68;
-    const tRad = i === 0 ? 20 : 9;
+    const tx = pad + i * thumbStep;
+    const tRad = isAvatar ? 20 : 9;
     blitRounded(item.rgb, 256, tx, sheetH - 102, 40, tRad);
-    // 40x40 Apify Store light-mode thumbnail strip
     blitRounded(item.rgb, 256, tx, sheetH - 47, 40, tRad);
   });
 

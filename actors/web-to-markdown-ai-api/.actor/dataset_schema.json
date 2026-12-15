@@ -1,0 +1,95 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string"
+      },
+      "domain": {
+        "type": "string"
+      },
+      "httpStatus": {
+        "type": "integer"
+      },
+      "title": {
+        "type": "string"
+      },
+      "metaDescription": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wordCount": {
+        "type": "integer"
+      },
+      "charCount": {
+        "type": "integer"
+      },
+      "estimatedTokens": {
+        "type": "integer"
+      },
+      "headingsCount": {
+        "type": "integer"
+      },
+      "markdown": {
+        "type": "string"
+      },
+      "scrapedAt": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "url",
+      "title",
+      "markdown"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "domain",
+          "wordCount",
+          "estimatedTokens",
+          "headingsCount",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "domain": {
+            "label": "Domain",
+            "format": "text"
+          },
+          "wordCount": {
+            "label": "Words",
+            "format": "number"
+          },
+          "estimatedTokens": {
+            "label": "Est. Tokens",
+            "format": "number"
+          },
+          "headingsCount": {
+            "label": "Headings",
+            "format": "number"
+          },
+          "url": {
+            "label": "URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

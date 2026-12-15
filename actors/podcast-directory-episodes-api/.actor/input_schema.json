@@ -1,0 +1,68 @@
+{
+  "title": "Podcast Directory, Episodes & Host Email Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Extraction Mode",
+      "type": "string",
+      "description": "\"shows\" returns 1 enriched row per podcast (with host email & latest episode); \"episodes\" expands individual episodes with MP3/audio URLs.",
+      "enum": [
+        "shows",
+        "episodes"
+      ],
+      "default": "shows"
+    },
+    "searchTerm": {
+      "title": "Search Keyword / Niche",
+      "type": "string",
+      "description": "Topic or keyword to search on Apple Podcasts (e.g. \"artificial intelligence\", \"saas marketing\", \"crypto\").",
+      "default": "artificial intelligence",
+      "editor": "textfield"
+    },
+    "country": {
+      "title": "Store Country Code",
+      "type": "string",
+      "description": "2-letter Apple Podcasts store country (us, gb, ca, au, de, etc.).",
+      "default": "us",
+      "editor": "textfield"
+    },
+    "feedUrls": {
+      "title": "Direct RSS Feed URLs (optional)",
+      "type": "array",
+      "description": "Optional direct podcast RSS URLs to parse alongside or instead of search.",
+      "editor": "stringList",
+      "default": []
+    },
+    "onlyWithEmail": {
+      "title": "Only Shows with Public Host Email",
+      "type": "boolean",
+      "description": "Filter results to podcasts that publish an official public <itunes:email> in their RSS feed.",
+      "default": false
+    },
+    "maxShows": {
+      "title": "Max Podcast Shows",
+      "type": "integer",
+      "description": "Maximum podcast shows to enrich from RSS feeds.",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxEpisodesPerShow": {
+      "title": "Max Episodes per Show (episodes mode)",
+      "type": "integer",
+      "description": "Number of latest episodes to extract per show when mode = \"episodes\".",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "maxItems": {
+      "title": "Max Total Records",
+      "type": "integer",
+      "description": "Hard cap on output items.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}
