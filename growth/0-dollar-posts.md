@@ -9,17 +9,28 @@
 > **Why here first:** 100% of readers already have Apify accounts (many on Starter/Scale paid plans). Goal: get 3–5 builders to test and give feedback.
 
 ```text
-Hey builders — just shipped v1.1 of a pure-HTTP Multi-ATS Jobs Aggregator API (Greenhouse, Ashby, Lever, SmartRecruiters) after getting frustrated paying $7–$12/1k + browser/proxy overhead for job board scrapers.
+Hey builders — just shipped v1.1 of a pure-HTTP Multi-ATS Jobs Aggregator API (Greenhouse, Ashby, Lever, SmartRecruiters) built for recruiting, B2B hiring-signal alerts, and n8n/Make/Clay workflows.
 
-What's inside:
-- Direct public JSON APIs only (256 MB RAM, ~3–8s runtime, zero headless browser)
-- 123 live-verified tech/AI/fintech/enterprise boards built in (28,000+ open jobs searchable by keyword without hunting slugs — or pass custom slugs)
-- Built-in `hasSalaryOnly`, `remoteOnly`, `postedWithinDays`, and `sortBy: "newest"` for daily n8n hiring-signal alerts
-- PPE pricing at $2.00 / 1,000 jobs ($1.50/1k on the single-ATS scrapers)
+Pricing is flat: **$2.00 per 1,000 jobs** (no Actor Start fee, no browser/proxy overhead, $0 on empty/skipped boards; single-ATS scrapers are $1.50/1k).
 
-Link: https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api
+Built on Node.js 22 direct public JSON APIs (no Playwright/Puppeteer, 512 MB RAM). What it does out of the box:
+- **123 live-verified company boards built in (28,000+ open jobs)** — search by keyword, location, remote, or posting date with zero slug hunting, or pass your own custom slugs/URLs
+- **Structured compensation filter (`hasSalaryOnly`)** — pulls explicit salary/equity tiers (e.g. OpenAI, Harvey, Fireworks, Ramp, Benchling) with 100% normalized columns
+- **Daily hiring-signal mode (`postedWithinDays` + `sortBy: "newest"`)** — drop straight into a daily n8n / Slack / CRM outbound pipeline
+- **1 unified JSON schema** across all 4 ATS platforms (`ats`, `companyName`, `title`, `department`, `location`, `workplaceType`, `compensation`, `publishedAt`, `jobUrl`, `applyUrl`)
 
-Would love 2–3 folks building n8n / recruiting / lead-gen workflows to stress-test it and tell me which ATS or company preset is missing (Workday? Teamtailor?). Happy to add requests fast!
+Recent live Apify Cloud runs (512 MB):
+- 123 verified boards (AI & ML roles, last 7 days): **123/123 boards ok in 5s**
+- Remote tech & AI jobs with explicit salaries: **58/58 boards ok, 1,669 matched jobs (100% compensation fill)**
+
+You can inspect live sample datasets & 1-click examples before spending anything:
+- Remote + Published Salaries: https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/remote-tech-ai-jobs-with-published-salaries
+- Daily AI & LLM Engineer Feed: https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/daily-ai-llm-engineer-jobs-feed-123-tech-companies
+
+Actor:
+https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api
+
+If you test it in your workflow and want another ATS (Workday, Workable, Teamtailor) or a specific company preset added, ping me and I'll add it fast!
 ```
 
 ---
@@ -40,7 +51,7 @@ I put together a lightweight daily n8n workflow that:
 2. Queries **123 pre-verified company boards (28,000+ live jobs)** in a single HTTP request (filtered to `postedWithinDays: 1` + your target keywords, sorted newest-first)
 3. Formats a clean daily digest ready for Slack, Telegram, Discord, or Google Sheets/HubSpot
 
-**Cost:** Uses direct HTTP JSON APIs (no headless browser, 256 MB RAM) — ~$0.20 per 100 daily hiring signals via Apify PPE ($2/1k), easily fits inside Apify's free $5/mo tier for testing.
+**Cost:** Uses direct HTTP JSON APIs (no headless browser, zero residential proxies) — ~$0.20 per 100 daily hiring signals via Apify PPE ($2/1k), easily fits inside Apify's free $5/mo tier for testing.
 
 **How to use:**
 - Import the attached workflow JSON (`n8n-multi-ats-hiring-signals.json`)
@@ -99,7 +110,7 @@ Paginated via `offset`/`limit` with `releasedDate`, `experienceLevel`, `location
 Each ATS uses completely different field names, date formats (ISO vs Unix ms), pagination rules, and remote flags. Maintaining a clean list of verified active company slugs also takes work as companies switch ATS providers.
 
 ## Normalized Multi-ATS Feed (1-Click Hosted Option)
-If you want all 4 ATS platforms merged into one unified JSON schema — with **123 live-verified company boards (28,000+ open jobs)** pre-loaded for zero-config keyword search, plus `remoteOnly`, `hasSalaryOnly`, and `postedWithinDays` filters for daily n8n/MCP monitoring — I packaged the direct HTTP adapters as lightweight 256 MB Apify Actors:
+If you want all 4 ATS platforms merged into one unified JSON schema — with **123 live-verified company boards (28,000+ open jobs)** pre-loaded for zero-config keyword search, plus `remoteOnly`, `hasSalaryOnly`, and `postedWithinDays` filters for daily n8n/MCP monitoring — I packaged the direct HTTP adapters as lightweight pure-HTTP Apify Actors:
 
 - **All 4 ATS Unified ($2/1k):** [Multi-ATS Jobs Aggregator API](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api)
 - **Single-ATS Scrapers ($1.50/1k):** [Greenhouse](https://apify.com/fastdata-studio/greenhouse-jobs-api-scraper) · [Ashby + Salaries](https://apify.com/fastdata-studio/ashby-jobs-compensation-api-scraper) · [Lever](https://apify.com/fastdata-studio/lever-jobs-api-scraper) · [SmartRecruiters](https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper)
@@ -108,7 +119,7 @@ If you want all 4 ATS platforms merged into one unified JSON schema — with **1
 | Approach | Compute / Proxy Overhead | Typical Cost per 1,000 Jobs | Schema |
 |---|---|---|---|
 | Browser scraping LinkedIn/Indeed | High (Playwright + residential proxy) | $8 – $25+ | Fragile HTML selectors |
-| Direct ATS JSON APIs | Minimal (256 MB HTTP fetch, ~3–8s) | $1.50 – $2.00 | Official structured JSON |
+| Direct ATS JSON APIs | Minimal (pure HTTP fetch, 256–512 MB, no browser) | $1.50 – $2.00 | Official structured JSON |
 
 ### Example Daily Hiring-Signal Payload (n8n / API)
 ```json
@@ -155,5 +166,5 @@ You can hit it with a single n8n HTTP Request node using `postedWithinDays: 1` a
 ```
 
 ### Step D — Original Post for `r/apify` (Allowed & Welcomed)
-**Title:** `Built a 123-company Multi-ATS Jobs API (Greenhouse, Ashby, Lever, SmartRecruiters) running purely on 256MB HTTP — looking for feedback`
+**Title:** `Built a 123-company Multi-ATS Jobs API (Greenhouse, Ashby, Lever, SmartRecruiters) running on pure HTTP — zero browsers/proxies, looking for feedback`
 **Body:** *(Use the exact Apify Official Discord copy above + ask which ATS to add next!)*
