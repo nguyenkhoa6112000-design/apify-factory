@@ -3,6 +3,85 @@
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "companyPreset": {
+      "title": "Company Directory Preset (Zero-Config Search)",
+      "type": "string",
+      "editor": "select",
+      "description": "Search live jobs across pre-verified companies without typing slugs — or pick 'custom' to scan only your own company list below.",
+      "default": "top-ai-tech",
+      "enum": [
+        "top-ai-tech",
+        "all-verified-123",
+        "ai-devtools",
+        "fintech-saas",
+        "enterprise-global",
+        "custom"
+      ],
+      "enumTitles": [
+        "Top AI & Tech Leaders (32 boards, ~2.5s)",
+        "All 123 Verified Boards (28,000+ live jobs, ~8s)",
+        "AI & DevTools Startups (39 boards)",
+        "Fintech & B2B SaaS Leaders (35 boards)",
+        "Global Enterprise Giants (34 boards)",
+        "Custom Companies Only (use slugs below)"
+      ]
+    },
+    "searchQuery": {
+      "title": "Quick Keyword Search",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Type one or more comma-separated keywords (e.g. 'AI Engineer, Machine Learning' or 'Account Executive'). Leave blank for all open roles.",
+      "prefill": ""
+    },
+    "locations": {
+      "title": "Location Filter",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Match jobs by city, country, or region (e.g. 'San Francisco', 'New York', 'London', 'United States').",
+      "prefill": []
+    },
+    "remoteOnly": {
+      "title": "Remote Jobs Only",
+      "type": "boolean",
+      "description": "Keep only remote roles across all selected ATS platforms.",
+      "default": false
+    },
+    "hasSalaryOnly": {
+      "title": "Jobs With Salary / Compensation Only",
+      "type": "boolean",
+      "description": "Keep only jobs that publish explicit salary/compensation ranges (supported on Ashby & Lever boards).",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted Within Last N Days (Daily Monitoring)",
+      "type": "integer",
+      "description": "Set to 1 for daily new-jobs alerts, 7 for weekly hiring signals, or 0 for all open roles.",
+      "default": 0,
+      "minimum": 0
+    },
+    "sortBy": {
+      "title": "Result Ordering",
+      "type": "string",
+      "editor": "select",
+      "description": "'balanced' interleaves companies evenly; 'newest' sorts globally by most recent publication timestamp.",
+      "default": "balanced",
+      "enum": [
+        "balanced",
+        "newest"
+      ],
+      "enumTitles": [
+        "Balanced across companies (default)",
+        "Newest postings first (best for daily alerts)"
+      ]
+    },
+    "maxItems": {
+      "title": "Maximum Total Jobs to Return",
+      "type": "integer",
+      "description": "Hard cap on total output records across all selected ATS sources.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 50000
+    },
     "sources": {
       "title": "ATS Platforms to Query",
       "type": "array",
@@ -15,88 +94,26 @@
         "smartrecruiters"
       ]
     },
-    "greenhouseCompanies": {
-      "title": "Greenhouse Slugs (Optional)",
-      "type": "array",
-      "editor": "stringList",
-      "description": "Custom Greenhouse slugs/URLs. Leave empty to use built-in curated list (23 verified boards).",
-      "prefill": [
-        "stripe",
-        "anthropic",
-        "databricks"
-      ]
-    },
-    "ashbyCompanies": {
-      "title": "Ashby Slugs (Optional)",
-      "type": "array",
-      "editor": "stringList",
-      "description": "Custom Ashby slugs/URLs. Leave empty to use built-in curated list (19 verified boards).",
-      "prefill": [
-        "openai",
-        "linear",
-        "perplexity"
-      ]
-    },
-    "leverCompanies": {
-      "title": "Lever Slugs (Optional)",
-      "type": "array",
-      "editor": "stringList",
-      "description": "Custom Lever slugs/URLs. Leave empty to use built-in curated list (11 verified boards).",
-      "prefill": [
-        "palantir",
-        "veeva"
-      ]
-    },
-    "smartrecruitersCompanies": {
-      "title": "SmartRecruiters Slugs (Optional)",
-      "type": "array",
-      "editor": "stringList",
-      "description": "Custom SmartRecruiters identifiers. Leave empty to use built-in curated list (12 verified boards).",
-      "prefill": [
-        "Wise",
-        "Canva"
-      ]
-    },
     "keywords": {
-      "title": "Include Keywords",
+      "title": "Additional Include Keywords (Array)",
       "type": "array",
       "editor": "stringList",
-      "description": "Match jobs containing at least one keyword in title, department, or description.",
+      "description": "Optional list of extra keywords (combined with Quick Keyword Search).",
       "prefill": []
     },
     "excludeKeywords": {
       "title": "Exclude Keywords (Title)",
       "type": "array",
       "editor": "stringList",
-      "description": "Skip jobs whose title contains any excluded term.",
-      "prefill": []
-    },
-    "locations": {
-      "title": "Location Filter",
-      "type": "array",
-      "editor": "stringList",
-      "description": "Match jobs by city, country, or region substring.",
+      "description": "Skip jobs whose title contains any excluded term (e.g. 'Intern', 'Director').",
       "prefill": []
     },
     "departments": {
       "title": "Department / Team Filter",
       "type": "array",
       "editor": "stringList",
-      "description": "Filter by department or team name.",
+      "description": "Filter by department or team name (e.g. 'Engineering', 'Sales', 'Product').",
       "prefill": []
-    },
-    "remoteOnly": {
-      "title": "Remote Jobs Only",
-      "type": "boolean",
-      "description": "Keep only remote roles across all selected ATS platforms.",
-      "default": false
-    },
-    "postedWithinDays": {
-      "title": "Posted Within Last N Days",
-      "type": "integer",
-      "description": "Keep jobs posted within the last N days (0 = all open jobs).",
-      "default": 0,
-      "minimum": 0
     },
     "includeDescription": {
       "title": "Include Full Job Description (where supported)",
@@ -104,13 +121,33 @@
       "description": "Include clean plain-text job description for Greenhouse, Ashby, and Lever.",
       "default": false
     },
-    "maxItems": {
-      "title": "Maximum Total Jobs to Return",
-      "type": "integer",
-      "description": "Hard cap on total output records across all selected ATS sources.",
-      "default": 200,
-      "minimum": 1,
-      "maximum": 50000
+    "greenhouseCompanies": {
+      "title": "Extra / Custom Greenhouse Slugs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Add custom Greenhouse board slugs or URLs (merged with preset, or scanned alone when preset='custom').",
+      "prefill": []
+    },
+    "ashbyCompanies": {
+      "title": "Extra / Custom Ashby Slugs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Add custom Ashby board slugs or URLs (e.g. 'openai', 'linear', 'n8n').",
+      "prefill": []
+    },
+    "leverCompanies": {
+      "title": "Extra / Custom Lever Slugs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Add custom Lever board slugs or URLs (e.g. 'palantir', 'veeva').",
+      "prefill": []
+    },
+    "smartrecruitersCompanies": {
+      "title": "Extra / Custom SmartRecruiters Slugs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Add custom SmartRecruiters company identifiers (e.g. 'Canva', 'Wise', 'ServiceNow').",
+      "prefill": []
     }
   }
 }

@@ -2,28 +2,95 @@ import { fetchJson, stripHtml, normalizeSlug } from './http.mjs';
 
 export const DEFAULT_SLUGS = {
     greenhouse: [
-        'stripe', 'anthropic', 'databricks', 'cloudflare', 'brex',
-        'coinbase', 'gitlab', 'affirm', 'robinhood', 'reddit',
-        'airbnb', 'scaleai', 'figma', 'lyft', 'pinterest',
-        'instacart', 'gusto', 'dropbox', 'chime', 'vercel',
-        'duolingo', 'discord', 'airtable',
+        'andurilindustries', 'databricks', 'stripe', 'anthropic', 'cloudflare',
+        'mongodb', 'datadog', 'okta', 'waymo', 'samsara',
+        'toast', 'elastic', 'brex', 'gitlab', 'flexport',
+        'coinbase', 'affirm', 'robinhood', 'reddit', 'airbnb',
+        'fivetran', 'scaleai', 'figma', 'intercom', 'lyft',
+        'pinterest', 'klaviyo', 'asana', 'instacart', 'twilio',
+        'nuro', 'gusto', 'dropbox', 'vercel', 'chime',
+        'faire', 'mercury', 'carta', 'duolingo', 'checkr',
+        'coursera', 'launchdarkly', 'discord', 'squarespace', 'airtable',
+        'cockroachlabs', 'typeform', 'stabilityai', 'planetscale', 'calendly',
     ],
     ashby: [
-        'openai', 'harvey', 'ramp', 'notion', 'cognition',
-        'perplexity', 'cohere', 'langchain', 'mercor', 'elevenlabs',
-        'supabase', 'modal', 'ashby', 'benchling', 'vanta',
-        'replit', 'linear', 'posthog', 'resend',
+        'openai', 'harvey', 'Sierra', 'ramp', 'cognition',
+        'notion', 'perplexity', 'cohere', 'baseten', 'langchain',
+        'fireworks', 'mercor', 'elevenlabs', 'decagon', 'supabase',
+        'n8n', 'modal', 'ashby', 'benchling', 'vanta',
+        'suno', 'watershed', 'hex', 'render', 'deepgram',
+        'dust', 'replit', 'linear', 'abridge', 'omni',
+        'workos', 'livekit', 'anyscale', 'cartesia', 'multiverse',
+        'synthesia', 'krea', 'pika', 'posthog', 'pinecone',
+        'resend', 'railway', 'zapier', 'vapi', 'clerk',
+        'hightouch', 'weaviate', 'neon',
     ],
     lever: [
-        'veeva', 'palantir', 'zoox', 'ro', 'coupa',
-        'wealthfront', 'outreach', 'rigetti', 'anchorage', 'binance',
-        'weride',
+        'veeva', 'palantir', 'zoox', 'waabi', 'coupa',
+        'outreach', 'wealthfront', 'anchorage', 'weride', 'kavak',
     ],
     smartrecruiters: [
         'BoschGroup', 'Eurofins', 'Equinox', 'Continental', 'Experian',
-        'AveryDennison', 'WesternDigital', 'Wise', 'Ubisoft2', 'Canva',
-        'LVMH', 'ServiceNow',
+        'AveryDennison', 'WesternDigital', 'Wise', 'Ubisoft2', 'Sodexo',
+        'Colliers', 'Canva', 'LVMH', 'ServiceNow', 'Thales',
     ],
+};
+
+export const COMPANY_PRESETS = {
+    'top-ai-tech': {
+        greenhouse: [
+            'anthropic', 'stripe', 'databricks', 'cloudflare', 'scaleai',
+            'figma', 'vercel', 'airbnb', 'coinbase', 'andurilindustries',
+            'waymo', 'discord',
+        ],
+        ashby: [
+            'openai', 'perplexity', 'cognition', 'harvey', 'cohere',
+            'elevenlabs', 'langchain', 'linear', 'notion', 'ramp',
+            'supabase', 'replit', 'n8n', 'posthog',
+        ],
+        lever: ['palantir', 'zoox', 'waabi'],
+        smartrecruiters: ['Canva', 'Wise', 'ServiceNow'],
+    },
+    'all-verified-123': DEFAULT_SLUGS,
+    'ai-devtools': {
+        greenhouse: [
+            'anthropic', 'databricks', 'scaleai', 'cloudflare', 'vercel',
+            'gitlab', 'datadog', 'mongodb', 'cockroachlabs', 'planetscale',
+            'stabilityai',
+        ],
+        ashby: [
+            'openai', 'perplexity', 'cognition', 'harvey', 'Sierra',
+            'cohere', 'baseten', 'langchain', 'fireworks', 'elevenlabs',
+            'decagon', 'supabase', 'n8n', 'modal', 'suno',
+            'deepgram', 'replit', 'linear', 'livekit', 'pinecone',
+            'anyscale', 'weaviate', 'neon', 'render', 'railway',
+        ],
+        lever: ['palantir', 'zoox', 'waabi'],
+        smartrecruiters: [],
+    },
+    'fintech-saas': {
+        greenhouse: [
+            'stripe', 'brex', 'coinbase', 'affirm', 'robinhood',
+            'chime', 'mercury', 'carta', 'gusto', 'checkr',
+            'okta', 'intercom', 'klaviyo', 'asana', 'twilio',
+            'fivetran', 'airtable', 'launchdarkly', 'calendly',
+        ],
+        ashby: [
+            'ramp', 'notion', 'vanta', 'ashby', 'watershed',
+            'hex', 'omni', 'workos', 'clerk', 'hightouch',
+        ],
+        lever: ['veeva', 'coupa', 'outreach', 'wealthfront'],
+        smartrecruiters: ['Wise', 'ServiceNow'],
+    },
+    'enterprise-global': {
+        greenhouse: [
+            'andurilindustries', 'waymo', 'samsara', 'toast', 'elastic',
+            'flexport', 'airbnb', 'instacart', 'dropbox', 'lyft',
+        ],
+        ashby: ['openai', 'notion', 'ramp', 'benchling', 'zapier'],
+        lever: ['palantir', 'veeva', 'zoox', 'anchorage'],
+        smartrecruiters: DEFAULT_SLUGS.smartrecruiters,
+    },
 };
 
 function detectWorkplace(text = '', isRemoteFlag = false, workplaceField = '') {
@@ -51,10 +118,12 @@ export function matchesFilters(job, filters) {
         locations = [],
         departments = [],
         remoteOnly = false,
+        hasSalaryOnly = false,
         postedWithinDays = 0,
     } = filters || {};
 
     if (remoteOnly && job.workplaceType !== 'remote') return false;
+    if (hasSalaryOnly && !job.compensation) return false;
 
     if (postedWithinDays > 0 && job.publishedAt) {
         const cutoff = Date.now() - postedWithinDays * 86400 * 1000;
@@ -62,23 +131,27 @@ export function matchesFilters(job, filters) {
         if (!Number.isNaN(ts) && ts < cutoff) return false;
     }
 
-    const titleAndDesc = `${job.title} ${job.department || ''} ${job.team || ''} ${job.descriptionText || ''}`.toLowerCase();
-    if (keywords.length > 0) {
-        const matched = keywords.some((k) => titleAndDesc.includes(String(k).toLowerCase()));
+    const cleanKw = keywords.map((k) => String(k || '').trim().toLowerCase()).filter(Boolean);
+    const titleAndDesc = `${job.title} ${job.companyName || ''} ${job.department || ''} ${job.team || ''} ${job.descriptionText || ''}`.toLowerCase();
+    if (cleanKw.length > 0) {
+        const matched = cleanKw.some((k) => titleAndDesc.includes(k));
         if (!matched) return false;
     }
-    if (excludeKeywords.length > 0) {
-        const excluded = excludeKeywords.some((k) => job.title.toLowerCase().includes(String(k).toLowerCase()));
+    const cleanExcl = excludeKeywords.map((k) => String(k || '').trim().toLowerCase()).filter(Boolean);
+    if (cleanExcl.length > 0) {
+        const excluded = cleanExcl.some((k) => job.title.toLowerCase().includes(k));
         if (excluded) return false;
     }
-    if (locations.length > 0) {
+    const cleanLoc = locations.map((l) => String(l || '').trim().toLowerCase()).filter(Boolean);
+    if (cleanLoc.length > 0) {
         const locStr = `${job.location || ''} ${job.country || ''}`.toLowerCase();
-        const locMatch = locations.some((l) => locStr.includes(String(l).toLowerCase()));
+        const locMatch = cleanLoc.some((l) => locStr.includes(l));
         if (!locMatch) return false;
     }
-    if (departments.length > 0) {
+    const cleanDep = departments.map((d) => String(d || '').trim().toLowerCase()).filter(Boolean);
+    if (cleanDep.length > 0) {
         const depStr = `${job.department || ''} ${job.team || ''}`.toLowerCase();
-        const depMatch = departments.some((d) => depStr.includes(String(d).toLowerCase()));
+        const depMatch = cleanDep.some((d) => depStr.includes(d));
         if (!depMatch) return false;
     }
     return true;

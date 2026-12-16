@@ -39,6 +39,17 @@ const CASES = [
         requiredKeys: ['ats', 'companySlug', 'jobId', 'title', 'jobUrl', 'scrapedAt'],
     },
     {
+        actor: 'multi-ats-jobs-aggregator',
+        input: {
+            companyPreset: 'all-verified-123',
+            searchQuery: 'AI Engineer, Machine Learning',
+            postedWithinDays: 14,
+            sortBy: 'newest',
+            maxItems: 25,
+        },
+        requiredKeys: ['ats', 'companySlug', 'jobId', 'title', 'publishedAt', 'jobUrl', 'scrapedAt'],
+    },
+    {
         actor: 'kalshi-prediction-markets-api',
         input: { status: 'open', excludeMultivariate: true, maxItems: 10, maxPages: 2 },
         requiredKeys: ['platform', 'ticker', 'eventTicker', 'title', 'status', 'scrapedAt'],
