@@ -1,4 +1,4 @@
-# $0-CAC Distribution Kit — Authentic Dev Posts & Help-First Templates
+u# $0-CAC Distribution Kit — Authentic Dev Posts & Help-First Templates
 
 > **Golden Rule:** Never drop bare promo links. Every post gives real standalone value (working JSON endpoints, benchmark numbers, or free n8n workflow JSON) and positions the Apify Actor as the fast, $1.50–$2/1k hosted option.
 
@@ -9,28 +9,27 @@
 > **Why here first:** 100% of readers already have Apify accounts (many on Starter/Scale paid plans). Goal: get 3–5 builders to test and give feedback.
 
 ```text
-Hey builders — just shipped v1.1 of a pure-HTTP Multi-ATS Jobs Aggregator API (Greenhouse, Ashby, Lever, SmartRecruiters) built for recruiting, B2B hiring-signal alerts, and n8n/Make/Clay workflows.
+Hey builders — just shipped v1.1 of a pure-HTTP Multi-ATS Jobs Aggregator API (Greenhouse, Ashby, Lever, SmartRecruiters) for recruiting, B2B hiring-signal alerts, and n8n/Make/Clay workflows.
 
-Pricing is flat: **$2.00 per 1,000 jobs** (no Actor Start fee, no browser/proxy overhead, $0 on empty/skipped boards; single-ATS scrapers are $1.50/1k).
+Pricing is flat: **$2.00 per 1,000 jobs** (no Actor Start fee, no browser/proxy overhead; single-ATS scrapers are $1.50/1k).
 
-Built on Node.js 22 direct public JSON APIs (no Playwright/Puppeteer, 512 MB RAM). What it does out of the box:
-- **123 live-verified company boards built in (28,000+ open jobs)** — search by keyword, location, remote, or posting date with zero slug hunting, or pass your own custom slugs/URLs
-- **Structured compensation filter (`hasSalaryOnly`)** — pulls explicit salary/equity tiers (e.g. OpenAI, Harvey, Fireworks, Ramp, Benchling) with 100% normalized columns
-- **Daily hiring-signal mode (`postedWithinDays` + `sortBy: "newest"`)** — drop straight into a daily n8n / Slack / CRM outbound pipeline
-- **1 unified JSON schema** across all 4 ATS platforms (`ats`, `companyName`, `title`, `department`, `location`, `workplaceType`, `compensation`, `publishedAt`, `jobUrl`, `applyUrl`)
+Built on Node.js 22 direct JSON APIs (zero headless browser, 512 MB RAM):
+- **123 live-verified boards built in (28,000+ open jobs)** — search by keyword, location, remote, or date with zero slug hunting (or pass custom slugs)
+- **Explicit salary filter (`hasSalaryOnly`)** — pulls structured compensation tiers (OpenAI, Harvey, Fireworks, Ramp, Benchling)
+- **Daily hiring-signal mode (`postedWithinDays` + `sortBy: "newest"`)** — ready for n8n/Slack/CRM alerts
+- **1 unified JSON schema** across all 4 ATS platforms
 
 Recent live Apify Cloud runs (512 MB):
-- 123 verified boards (AI & ML roles, last 7 days): **123/123 boards ok in 5s**
-- Remote tech & AI jobs with explicit salaries: **58/58 boards ok, 1,669 matched jobs (100% compensation fill)**
+- 123 boards (AI/ML roles, last 7d): **123/123 ok in 5s**
+- Remote tech/AI jobs with salaries: **58/58 ok, 1,669 matched jobs (100% compensation fill)**
 
-You can inspect live sample datasets & 1-click examples before spending anything:
-- Remote + Published Salaries: https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/remote-tech-ai-jobs-with-published-salaries
-- Daily AI & LLM Engineer Feed: https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/daily-ai-llm-engineer-jobs-feed-123-tech-companies
+Check live sample output before spending anything:
+https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/remote-tech-ai-jobs-with-published-salaries
 
 Actor:
 https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api
 
-If you test it in your workflow and want another ATS (Workday, Workable, Teamtailor) or a specific company preset added, ping me and I'll add it fast!
+Need another ATS (Workday, Workable, Teamtailor) or preset? Ping me and I'll add it fast!
 ```
 
 ---
@@ -39,7 +38,7 @@ If you test it in your workflow and want another ATS (Workday, Workable, Teamtai
 
 **Title:**
 `Free n8n Workflow: Daily B2B Hiring Signals & AI Job Alerts across 123 Tech Companies (Greenhouse, Ashby, Lever, SmartRecruiters)`
-
+u
 **Body:**
 ```markdown
 If you're doing B2B outbound (tracking when target accounts hire "Account Executive", "VP Sales", or "AI Engineer") or running a niche job board, scraping LinkedIn/Indeed breaks constantly and burns residential proxies.
