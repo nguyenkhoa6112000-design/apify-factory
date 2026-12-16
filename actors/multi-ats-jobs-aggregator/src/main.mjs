@@ -13,7 +13,7 @@ await initRuntime();
 
 const input = await getInput();
 const allowed = new Set(['greenhouse', 'ashby', 'lever', 'smartrecruiters']);
-const sources = (Array.isArray(input.sources) && input.sources.length > 0
+let sources = (Array.isArray(input.sources) && input.sources.length > 0
     ? input.sources
     : ['greenhouse', 'ashby', 'lever', 'smartrecruiters']
 ).map((s) => String(s).toLowerCase().trim()).filter((s) => allowed.has(s));
@@ -39,6 +39,12 @@ const filters = {
     postedWithinDays: Number(input.postedWithinDays) || 0,
 };
 
+// Only Ashby & Lever publish structured compensation tiers in public endpoints;
+// skipping Greenhouse/SmartRecruiters when hasSalaryOnly=true saves 65+ requests & RAM.
+if (filters.hasSalaryOnly) {
+    sources = sources.filter((s) => s === 'ashby' || s === 'lever');
+}
+
 const customByAts = {
     greenhouse: Array.isArray(input.greenhouseCompanies) ? input.greenhouseCompanies.filter(Boolean) : [],
     ashby: Array.isArray(input.ashbyCompanies) ? input.ashbyCompanies.filter(Boolean) : [],
@@ -52,7 +58,6 @@ let activePreset = 'custom';
 if (rawPreset && rawPreset !== 'custom' && COMPANY_PRESETS[rawPreset]) {
     activePreset = rawPreset;
 } else if (!rawPreset && !hasCustomBoards) {
-    // Zero-config keyword search automatically sweeps all 123 verified boards!
     activePreset = mergedKeywords.length > 0 || filters.hasSalaryOnly || filters.remoteOnly
         ? 'all-verified-123'
         : 'top-ai-tech';
@@ -61,16 +66,32 @@ if (rawPreset && rawPreset !== 'custom' && COMPANY_PRESETS[rawPreset]) {
 const dedupe = (list) => [...new Set(list.map((s) => String(s).trim()).filter(Boolean))];
 const presetObj = COMPANY_PRESETS[activePreset] || { greenhouse: [], ashby: [], lever: [], smartrecruiters: [] };
 
-const tasks = [];
-for (const ats of sources) {
+// Interleave tasks across ATS platforms so heavy Ashby JSON boards never spike heap simultaneously
+const queues = sources.map((ats) => {
     const slugs = activePreset === 'custom'
         ? dedupe(customByAts[ats])
         : dedupe([...(presetObj[ats] || []), ...customByAts[ats]]);
-    for (const slug of slugs) tasks.push({ ats, slug });
+    return slugs.map((slug) => ({ ats, slug }));
+});
+const tasks = [];
+let progressed = true;
+while (progressed) {
+    progressed = false;
+    for (const q of queues) {
+        if (q.length > 0) {
+            tasks.push(q.shift());
+            progressed = true;
+        }
+    }
 }
+
+const sortBy = input.sortBy === 'newest' || (input.sortBy !== 'balanced' && filters.postedWithinDays > 0)
+    ? 'newest'
+    : 'balanced';
 
 logInfo('Starting Multi-ATS Jobs Aggregator', {
     companyPreset: activePreset,
+    sortBy,
     sources,
     boards: tasks.length,
     keywords: mergedKeywords,
@@ -81,48 +102,55 @@ logInfo('Starting Multi-ATS Jobs Aggregator', {
 });
 
 const perBoardCap = Math.max(25, Math.min(150, Math.ceil((maxItems * 2) / Math.max(1, tasks.length))));
-const concurrency = tasks.length > 40 ? 14 : 10;
+// Immediate in-worker filtering + concurrency 5 + direct node CMD keeps RAM tiny and speed fast
+const concurrency = tasks.length > 20 ? 5 : 6;
+const perBoardRetain = sortBy === 'newest' ? maxItems : Math.min(maxItems, Math.max(10, Math.ceil((maxItems * 2) / Math.max(1, tasks.length)) + 10));
 
+let totalMatched = 0;
 const results = await mapWithConcurrency(tasks, concurrency, async ({ ats, slug }) => {
     let res;
     if (ats === 'greenhouse') res = await fetchGreenhouseBoard(slug, { includeDescription });
     else if (ats === 'ashby') res = await fetchAshbyBoard(slug, { includeDescription });
     else if (ats === 'lever') res = await fetchLeverBoard(slug, { includeDescription });
     else res = await fetchSmartRecruitersBoard(slug, { maxPerCompany: perBoardCap });
-    if (!res.ok) logWarn(`Skipped ${ats}:${slug}`, { error: res.error, status: res.status });
-    return { ats, ...res };
+    if (!res.ok) {
+        logWarn(`Skipped ${ats}:${slug}`, { error: res.error, status: res.status });
+        return { ats, ok: false, jobs: [] };
+    }
+    // Filter immediately inside the worker so unmatched jobs are garbage-collected right away
+    let matched = res.jobs.filter((j) => matchesFilters(j, filters));
+    totalMatched += matched.length;
+    if (sortBy === 'newest' && matched.length > 1) {
+        matched.sort((a, b) => (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0));
+    }
+    if (matched.length > perBoardRetain) {
+        matched = matched.slice(0, perBoardRetain);
+    }
+    return { ats, ok: true, jobs: matched };
 });
-
-const sortBy = input.sortBy === 'newest' || (input.sortBy !== 'balanced' && filters.postedWithinDays > 0)
-    ? 'newest'
-    : 'balanced';
 
 const seen = new Set();
 const out = [];
-let totalMatched = 0;
 
 if (sortBy === 'newest') {
     const allMatched = [];
     for (const r of results) {
         if (!r.ok) continue;
         for (const job of r.jobs) {
-            if (!matchesFilters(job, filters)) continue;
             const key = `${job.ats}:${job.companySlug}:${job.jobId}`;
             if (seen.has(key)) continue;
             seen.add(key);
             allMatched.push(job);
         }
     }
-    totalMatched = allMatched.length;
     allMatched.sort((a, b) => (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0));
     out.push(...allMatched.slice(0, maxItems));
 } else {
-    // Round-robin interleave across ATS boards so capped runs get balanced multi-company diversity
-    const buckets = results.filter((r) => r.ok && r.jobs.length > 0).map((r) => {
-        const filtered = r.jobs.filter((j) => matchesFilters(j, filters));
-        totalMatched += filtered.length;
-        return { ats: r.ats, jobs: filtered, idx: 0 };
-    });
+    const buckets = results.filter((r) => r.ok && r.jobs.length > 0).map((r) => ({
+        ats: r.ats,
+        jobs: r.jobs,
+        idx: 0,
+    }));
 
     let added = true;
     while (out.length < maxItems && added) {
@@ -164,10 +192,12 @@ await setSummary('OUTPUT', summary);
 
 if (process.env.APIFY_PRINT_SAMPLE === '1') {
     const items = getLocalItems();
+    const peakMb = Math.round(process.memoryUsage().rss / (1024 * 1024));
     console.log('__TEST_RESULT__:' + JSON.stringify({
         count: items.length,
         totalMatched,
         boardsSucceeded: summary.boardsSucceeded,
+        peakMb,
         atsList: Object.keys(byAts).sort(),
         sample: items[0] || null,
     }));
