@@ -1,15 +1,15 @@
 {
   "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
   "actorSpecification": 1,
-  "title": "Multi-ATS Jobs Aggregator API (Greenhouse, Ashby, Lever, SmartRecruiters) Dataset",
-  "description": "Normalized live job listings extracted from public ATS career boards.",
+  "title": "Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs Dataset",
+  "description": "Normalized live job listings extracted from 6 public ATS career board APIs (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee).",
   "fields": {
     "type": "object",
     "properties": {
       "ats": {
         "type": "string",
         "title": "ATS Platform",
-        "description": "Source ATS identifier (greenhouse, ashby, lever, smartrecruiters)."
+        "description": "Source ATS identifier (greenhouse, ashby, lever, smartrecruiters, workable, recruitee)."
       },
       "companySlug": {
         "type": "string",

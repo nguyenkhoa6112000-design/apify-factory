@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,26 +29,43 @@ const CASES = [
     },
     {
         actor: 'multi-ats-jobs-aggregator',
+        label: 'multi-ats-6-platforms',
         input: {
-            sources: ['greenhouse', 'ashby', 'lever', 'smartrecruiters'],
+            companyPreset: 'custom',
+            sources: ['greenhouse', 'ashby', 'lever', 'smartrecruiters', 'workable', 'recruitee'],
             greenhouseCompanies: ['stripe'],
             ashbyCompanies: ['linear'],
             leverCompanies: ['palantir'],
             smartrecruitersCompanies: ['Canva'],
-            maxItems: 20,
+            workableCompanies: ['epignosis'],
+            recruiteeCompanies: ['bunq'],
+            maxItems: 30,
         },
         requiredKeys: ['ats', 'companySlug', 'jobId', 'title', 'jobUrl', 'scrapedAt'],
     },
     {
         actor: 'multi-ats-jobs-aggregator',
+        label: 'multi-ats-domain-autodetect',
         input: {
-            companyPreset: 'all-verified-123',
+            companyPreset: 'custom',
+            companyDomains: ['stripe.com', 'linear.app', 'bunq.com', 'https://www.anduril.com/careers'],
+            maxItems: 20,
+        },
+        requiredKeys: ['ats', 'companySlug', 'jobId', 'title', 'jobUrl', 'scrapedAt'],
+        minAutoDetected: 3,
+    },
+    {
+        actor: 'multi-ats-jobs-aggregator',
+        label: 'multi-ats-all-735-ram-check',
+        input: {
+            companyPreset: 'all-verified-735',
             searchQuery: 'AI Engineer, Machine Learning',
             postedWithinDays: 14,
             sortBy: 'newest',
             maxItems: 25,
         },
         requiredKeys: ['ats', 'companySlug', 'jobId', 'title', 'publishedAt', 'jobUrl', 'scrapedAt'],
+        maxPeakMb: 480,
     },
     {
         actor: 'kalshi-prediction-markets-api',
@@ -128,7 +146,7 @@ const CASES = [
     },
 ];
 
-function runActor(testCase) {
+function runActor(testCase, extraEnv = {}) {
     return new Promise((resolve) => {
         const entry = path.join(root, 'actors', testCase.actor, 'src', 'main.mjs');
         const child = spawn(process.execPath, [entry], {
@@ -137,6 +155,7 @@ function runActor(testCase) {
                 APIFY_LOCAL_TEST: '1',
                 APIFY_TEST_INPUT: JSON.stringify(testCase.input),
                 APIFY_PRINT_SAMPLE: '1',
+                ...extraEnv,
             },
             stdio: ['ignore', 'pipe', 'pipe'],
         });
@@ -147,18 +166,25 @@ function runActor(testCase) {
         child.on('close', (code) => {
             const match = stdout.match(/__TEST_RESULT__:(\{[^\r\n]*\})/);
             if (code !== 0 || !match) {
-                resolve({ actor: testCase.actor, ok: false, code, stderr: stderr.trim(), stdout: stdout.slice(-400) });
+                resolve({ actor: testCase.label || testCase.actor, ok: false, code, stderr: stderr.trim(), stdout: stdout.slice(-400) });
                 return;
             }
             const parsed = JSON.parse(match[1]);
             const sample = parsed.sample || {};
-            const missing = testCase.requiredKeys.filter((k) => !(k in sample));
-            const ok = parsed.count > 0 && missing.length === 0;
+            const missing = (testCase.requiredKeys || []).filter((k) => !(k in sample));
+            let ok = testCase.allowZero ? true : (parsed.count > 0 && missing.length === 0);
+            if (testCase.minAutoDetected && (parsed.autoDetected || 0) < testCase.minAutoDetected) ok = false;
+            if (testCase.maxPeakMb && (parsed.peakMb || 0) > testCase.maxPeakMb) ok = false;
             resolve({
-                actor: testCase.actor,
+                actor: testCase.label || testCase.actor,
                 ok,
                 count: parsed.count,
                 missing,
+                peakMb: parsed.peakMb,
+                atsList: parsed.atsList,
+                autoDetected: parsed.autoDetected,
+                skippedAlreadySeen: parsed.skippedAlreadySeen,
+                boardsSucceeded: parsed.boardsSucceeded,
                 sampleTitle: sample.title || sample.question || sample.name || sample.kalshiTitle || sample.episodeTitle || sample.showTitle || sample.email || sample.domain || sample.ticker || '',
                 extra: parsed.stats || parsed.bySource || parsed.byCity || parsed.byStatus || (parsed.withHostEmail !== undefined ? { withHostEmail: parsed.withHostEmail } : undefined) || (parsed.companiesCount !== undefined ? { companiesCount: parsed.companiesCount, jobsCount: parsed.jobsCount } : undefined),
             });
@@ -166,14 +192,44 @@ function runActor(testCase) {
     });
 }
 
-const results = await Promise.all(CASES.map(runActor));
+const results = await Promise.all(CASES.map((c) => runActor(c)));
+
+// Sequential 2-run stateful KV diff check for `onlyNewJobs`
+const tmpKvDir = await fs.mkdtemp(path.join(root, '.tmp-kv-smoke-'));
+try {
+    const kvCase = {
+        actor: 'multi-ats-jobs-aggregator',
+        label: 'multi-ats-onlyNewJobs-kv-diff',
+        input: {
+            companyPreset: 'custom',
+            ashbyCompanies: ['linear'],
+            onlyNewJobs: true,
+            stateStoreName: 'smoke-test-kv',
+            maxItems: 20,
+        },
+        requiredKeys: ['ats', 'companySlug', 'jobId', 'title'],
+    };
+    const r1 = await runActor(kvCase, { APIFY_LOCAL_KV_DIR: tmpKvDir });
+    const r2 = await runActor({ ...kvCase, allowZero: true, requiredKeys: [] }, { APIFY_LOCAL_KV_DIR: tmpKvDir });
+    const kvOk = r1.ok && r1.count > 0 && r2.count === 0 && (r2.skippedAlreadySeen || 0) >= r1.count;
+    results.push({
+        actor: 'multi-ats-onlyNewJobs-kv-diff',
+        ok: kvOk,
+        run1Count: r1.count,
+        run2Count: r2.count,
+        run2Skipped: r2.skippedAlreadySeen,
+    });
+} finally {
+    await fs.rm(tmpKvDir, { recursive: true, force: true });
+}
+
 let failed = 0;
 for (const r of results) {
     console.log(JSON.stringify(r));
     if (!r.ok) failed++;
 }
 if (failed > 0) {
-    console.error(`\n[SMOKE TEST FAILED] ${failed}/${results.length} actors failed.`);
+    console.error(`\n[SMOKE TEST FAILED] ${failed}/${results.length} checks failed.`);
     process.exit(1);
 }
-console.log(`\n[SMOKE TEST PASSED] ${results.length}/${results.length} actors verified live.`);
+console.log(`\n[SMOKE TEST PASSED] ${results.length}/${results.length} checks verified live.`);

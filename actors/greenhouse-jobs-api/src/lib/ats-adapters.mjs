@@ -1,4 +1,4 @@
-import { fetchJson, stripHtml, normalizeSlug } from './http.mjs';
+import { fetchJson, fetchText, stripHtml, normalizeSlug } from './http.mjs';
 
 export const DEFAULT_SLUGS = {
     greenhouse: [
@@ -34,6 +34,14 @@ export const DEFAULT_SLUGS = {
         'AveryDennison', 'WesternDigital', 'Wise', 'Ubisoft2', 'Sodexo',
         'Colliers', 'Canva', 'LVMH', 'ServiceNow', 'Thales',
     ],
+    workable: [
+        'epignosis', 'blueground', 'hackthebox', 'skroutz', 'persado',
+        'transifex', 'helloprint', 'toggl', 'factorial', 'taxfix',
+    ],
+    recruitee: [
+        'bunq', 'mollie', 'whereby', 'sendcloud', 'mambu',
+        'storyblok', 'channable', 'bynder', 'swapfiets', 'funda',
+    ],
 };
 
 export const COMPANY_PRESETS = {
@@ -50,8 +58,17 @@ export const COMPANY_PRESETS = {
         ],
         lever: ['palantir', 'zoox', 'waabi'],
         smartrecruiters: ['Canva', 'Wise', 'ServiceNow'],
+        workable: ['epignosis'],
+        recruitee: ['bunq'],
     },
-    'all-verified-123': DEFAULT_SLUGS,
+    'all-verified-123': {
+        greenhouse: DEFAULT_SLUGS.greenhouse,
+        ashby: DEFAULT_SLUGS.ashby,
+        lever: DEFAULT_SLUGS.lever,
+        smartrecruiters: DEFAULT_SLUGS.smartrecruiters,
+        workable: [],
+        recruitee: [],
+    },
     'ai-devtools': {
         greenhouse: [
             'anthropic', 'databricks', 'scaleai', 'cloudflare', 'vercel',
@@ -67,6 +84,8 @@ export const COMPANY_PRESETS = {
         ],
         lever: ['palantir', 'zoox', 'waabi'],
         smartrecruiters: [],
+        workable: [],
+        recruitee: [],
     },
     'fintech-saas': {
         greenhouse: [
@@ -81,6 +100,8 @@ export const COMPANY_PRESETS = {
         ],
         lever: ['veeva', 'coupa', 'outreach', 'wealthfront'],
         smartrecruiters: ['Wise', 'ServiceNow'],
+        workable: [],
+        recruitee: ['bunq'],
     },
     'enterprise-global': {
         greenhouse: [
@@ -90,6 +111,8 @@ export const COMPANY_PRESETS = {
         ashby: ['openai', 'notion', 'ramp', 'benchling', 'zapier'],
         lever: ['palantir', 'veeva', 'zoox', 'anchorage'],
         smartrecruiters: DEFAULT_SLUGS.smartrecruiters,
+        workable: [],
+        recruitee: [],
     },
 };
 
@@ -317,4 +340,323 @@ export async function fetchSmartRecruitersBoard(rawSlug, { maxPerCompany = 100 }
         if (offset >= (res.data.totalFound || 0)) break;
     }
     return { slug, ok: true, jobs };
+}
+
+let workableChain = Promise.resolve();
+let lastWorkableAt = 0;
+
+export async function fetchWorkableBoard(rawSlug, { includeDescription = false } = {}) {
+    const slug = normalizeSlug(rawSlug);
+    if (!slug) return { slug: rawSlug, ok: false, jobs: [], error: 'invalid_slug' };
+    // Workable rate-limits rapid bursts from a single IP; serialize requests with 350ms spacing.
+    await new Promise((resolve) => {
+        workableChain = workableChain.then(async () => {
+            const wait = Math.max(0, 350 - (Date.now() - lastWorkableAt));
+            if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+            lastWorkableAt = Date.now();
+            resolve();
+        });
+    });
+    const url = `https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(slug)}${includeDescription ? '?details=true' : ''}`;
+    const res = await fetchJson(url);
+    if (res.ok && Array.isArray(res.data?.jobs)) {
+        const nowIso = new Date().toISOString();
+        const companyName = res.data.name || slug;
+        const jobs = res.data.jobs.map((j) => {
+            const locParts = [j.city, j.state, j.country].filter(Boolean);
+            const location = locParts.join(', ') || (Array.isArray(j.locations) && j.locations[0]
+                ? [j.locations[0].city, j.locations[0].region, j.locations[0].country].filter(Boolean).join(', ')
+                : '');
+            const country = j.country || j.locations?.[0]?.countryCode || null;
+            return {
+                ats: 'workable',
+                companySlug: slug,
+                companyName,
+                jobId: String(j.shortcode || j.code || j.url || `${slug}-${j.title}`),
+                title: j.title || '',
+                department: j.department || j.function || null,
+                team: j.function && j.function !== j.department ? j.function : null,
+                location,
+                country,
+                workplaceType: detectWorkplace(location, Boolean(j.telecommuting), j.telecommuting ? 'remote' : ''),
+                employmentType: j.employment_type || null,
+                compensation: null,
+                publishedAt: toIso(j.published_on || j.created_at),
+                updatedAt: toIso(j.published_on || j.created_at),
+                jobUrl: j.url || j.shortlink || null,
+                applyUrl: j.application_url || j.url || j.shortlink || null,
+                descriptionText: includeDescription && j.description ? stripHtml(j.description) : null,
+                scrapedAt: nowIso,
+            };
+        });
+        return { slug, ok: true, jobs };
+    }
+
+    // Fallback to Workable v3 JSON search endpoint if widget v1 fails/429s
+    try {
+        const v3Res = await fetch(`https://apply.workable.com/api/v3/accounts/${encodeURIComponent(slug)}/jobs`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'User-Agent': 'Mozilla/5.0 (compatible; ApifyDataBot/2.0)',
+                Accept: 'application/json',
+            },
+            body: JSON.stringify({ query: '', location: [], department: [], worktype: [], remote: [] }),
+            signal: AbortSignal.timeout(12000),
+        });
+        if (!v3Res.ok) {
+            return { slug, ok: false, jobs: [], status: v3Res.status, error: res.error || `http_${v3Res.status}` };
+        }
+        const v3Data = await v3Res.json();
+        if (!Array.isArray(v3Data?.results)) {
+            return { slug, ok: false, jobs: [], status: v3Res.status, error: 'invalid_workable_v3' };
+        }
+        const nowIso = new Date().toISOString();
+        const jobs = v3Data.results.map((j) => {
+            const loc = j.location || {};
+            const location = [loc.city, loc.region, loc.country].filter(Boolean).join(', ');
+            const jobUrl = j.shortcode ? `https://apply.workable.com/j/${j.shortcode}` : null;
+            return {
+                ats: 'workable',
+                companySlug: slug,
+                companyName: slug,
+                jobId: String(j.shortcode || j.id),
+                title: j.title || '',
+                department: Array.isArray(j.department) ? (j.department[0] || null) : (j.department || null),
+                team: Array.isArray(j.department) && j.department.length > 1 ? j.department.slice(1).join(', ') : null,
+                location,
+                country: loc.countryCode || loc.country || null,
+                workplaceType: detectWorkplace(location, Boolean(j.remote), j.workplace || ''),
+                employmentType: j.type || null,
+                compensation: null,
+                publishedAt: toIso(j.published),
+                updatedAt: toIso(j.published),
+                jobUrl,
+                applyUrl: jobUrl ? `${jobUrl}/apply` : null,
+                descriptionText: null,
+                scrapedAt: nowIso,
+            };
+        });
+        return { slug, ok: true, jobs };
+    } catch (err) {
+        return { slug, ok: false, jobs: [], status: res.status || 0, error: err?.message || res.error || 'workable_failed' };
+    }
+}
+
+export async function fetchRecruiteeBoard(rawSlug, { includeDescription = false } = {}) {
+    const slug = normalizeSlug(rawSlug).toLowerCase();
+    if (!slug) return { slug: rawSlug, ok: false, jobs: [], error: 'invalid_slug' };
+    const url = `https://${encodeURIComponent(slug)}.recruitee.com/api/offers/`;
+    const res = await fetchJson(url);
+    if (!res.ok || !Array.isArray(res.data?.offers)) {
+        return { slug, ok: false, jobs: [], status: res.status, error: res.error || `http_${res.status}` };
+    }
+    const nowIso = new Date().toISOString();
+    const jobs = res.data.offers
+        .filter((j) => !j.status || j.status === 'published')
+        .map((j) => {
+            const location = j.location || [j.city, j.state_name, j.country].filter(Boolean).join(', ');
+            const wp = j.remote ? 'remote' : (j.hybrid ? 'hybrid' : (j.on_site ? 'onsite' : detectWorkplace(location, false, '')));
+            let comp = null;
+            if (j.salary && (j.salary.min || j.salary.max)) {
+                const cur = j.salary.currency || '';
+                const range = j.salary.min && j.salary.max
+                    ? `${j.salary.min}–${j.salary.max}`
+                    : String(j.salary.min || j.salary.max);
+                const period = j.salary.period ? `/${j.salary.period}` : '';
+                comp = `${cur} ${range}${period}`.trim();
+            }
+            const descText = includeDescription
+                ? stripHtml([j.description, j.requirements].filter(Boolean).join('\n'))
+                : null;
+            return {
+                ats: 'recruitee',
+                companySlug: slug,
+                companyName: j.company_name || slug,
+                jobId: String(j.id),
+                title: j.title || '',
+                department: j.department || null,
+                team: j.category_code || null,
+                location,
+                country: j.country_code || j.country || null,
+                workplaceType: wp,
+                employmentType: j.employment_type_code || null,
+                compensation: comp,
+                publishedAt: toIso(j.published_at || j.created_at),
+                updatedAt: toIso(j.updated_at || j.published_at || j.created_at),
+                jobUrl: j.careers_url || null,
+                applyUrl: j.careers_apply_url || j.careers_url || null,
+                descriptionText: descText,
+                scrapedAt: nowIso,
+            };
+        });
+    return { slug, ok: true, jobs };
+}
+
+export async function fetchAtsBoard(ats, slug, opts = {}) {
+    if (ats === 'greenhouse') return fetchGreenhouseBoard(slug, opts);
+    if (ats === 'ashby') return fetchAshbyBoard(slug, opts);
+    if (ats === 'lever') return fetchLeverBoard(slug, opts);
+    if (ats === 'smartrecruiters') return fetchSmartRecruitersBoard(slug, opts);
+    if (ats === 'workable') return fetchWorkableBoard(slug, opts);
+    if (ats === 'recruitee') return fetchRecruiteeBoard(slug, opts);
+    return { slug, ok: false, jobs: [], error: `unsupported_ats_${ats}` };
+}
+
+const ATS_URL_PATTERNS = [
+    { ats: 'greenhouse', re: /https?:\/\/(?:job-boards|boards)\.greenhouse\.io\/(?:embed\/job_board(?:\/js)?\?for=|v1\/boards\/)?([a-zA-Z0-9_-]{2,64})/i },
+    { ats: 'greenhouse', re: /https?:\/\/boards-api\.greenhouse\.io\/v1\/boards\/([a-zA-Z0-9_-]{2,64})/i },
+    { ats: 'ashby', re: /https?:\/\/jobs\.ashbyhq\.com\/([a-zA-Z0-9_.-]{2,64})/i },
+    { ats: 'ashby', re: /https?:\/\/api\.ashbyhq\.com\/posting-api\/job-board\/([a-zA-Z0-9_.-]{2,64})/i },
+    { ats: 'lever', re: /https?:\/\/jobs\.lever\.co\/([a-zA-Z0-9_-]{2,64})/i },
+    { ats: 'lever', re: /https?:\/\/api\.lever\.co\/v0\/postings\/([a-zA-Z0-9_-]{2,64})/i },
+    { ats: 'smartrecruiters', re: /https?:\/\/jobs\.smartrecruiters\.com\/([a-zA-Z0-9_-]{2,64})/i },
+    { ats: 'workable', re: /https?:\/\/apply\.workable\.com\/(?:j\/)?([a-zA-Z0-9_-]{2,64})/i },
+    { ats: 'recruitee', re: /https?:\/\/([a-zA-Z0-9-]{2,64})\.recruitee\.com/i },
+];
+
+const BAD_SLUGS = new Set(['embed', 'v1', 'v0', 'api', 'j', 'jobs', 'careers', 'company', 'companies', 'accounts', 'widget', 'www', 'app', 'apply', 'boards', 'posting-api']);
+
+function extractAtsFromText(text) {
+    if (!text) return null;
+    for (const { ats, re } of ATS_URL_PATTERNS) {
+        const m = text.match(re);
+        if (m && m[1]) {
+            const slug = m[1].replace(/[/?#&"').,;]+$/, '');
+            if (slug.length >= 2 && !BAD_SLUGS.has(slug.toLowerCase())) {
+                return { ats, slug };
+            }
+        }
+    }
+    return null;
+}
+
+async function quickProbeBoard(ats, slug) {
+    const opts = { timeoutMs: 5000, retries: 0 };
+    if (ats === 'greenhouse') {
+        const r = await fetchJson(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(slug)}/jobs`, opts);
+        return r.ok && Array.isArray(r.data?.jobs) && r.data.jobs.length > 0 ? { ats, slug, count: r.data.jobs.length } : null;
+    }
+    if (ats === 'ashby') {
+        const r = await fetchJson(`https://api.ashbyhq.com/posting-api/job-board/${encodeURIComponent(slug)}`, opts);
+        const n = Array.isArray(r.data?.jobs) ? r.data.jobs.filter((j) => j.isListed !== false).length : 0;
+        return r.ok && n > 0 ? { ats, slug, count: n } : null;
+    }
+    if (ats === 'lever') {
+        const r = await fetchJson(`https://api.lever.co/v0/postings/${encodeURIComponent(slug)}?mode=json`, opts);
+        return r.ok && Array.isArray(r.data) && r.data.length > 0 ? { ats, slug, count: r.data.length } : null;
+    }
+    if (ats === 'workable') {
+        const r = await fetchJson(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(slug)}`, opts);
+        return r.ok && Array.isArray(r.data?.jobs) && r.data.jobs.length > 0 ? { ats, slug, count: r.data.jobs.length } : null;
+    }
+    if (ats === 'recruitee') {
+        const clean = slug.toLowerCase().replace(/[^a-z0-9-]/g, '');
+        if (!clean) return null;
+        const r = await fetchJson(`https://${encodeURIComponent(clean)}.recruitee.com/api/offers/`, opts);
+        return r.ok && Array.isArray(r.data?.offers) && r.data.offers.length > 0 ? { ats, slug: clean, count: r.data.offers.length } : null;
+    }
+    if (ats === 'smartrecruiters') {
+        const r = await fetchJson(`https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?limit=1&offset=0`, opts);
+        return r.ok && Array.isArray(r.data?.content) && r.data.content.length > 0 ? { ats, slug, count: r.data.totalFound || r.data.content.length } : null;
+    }
+    return null;
+}
+
+/**
+ * Auto-detect which ATS hosts a company's career board from a domain, career URL, or company name.
+ * Strategy:
+ *  1) Direct ATS URL recognition (0 extra HTTP calls)
+ *  2) Parallel probe of derived slug candidates across all 6 ATS APIs (~300ms)
+ *  3) Career page HTML / redirect scan (/careers, /jobs, careers.<domain>) fallback
+ */
+export async function detectAtsFromDomain(rawInput, allowedSources = ['greenhouse', 'ashby', 'lever', 'smartrecruiters', 'workable', 'recruitee']) {
+    const raw = String(rawInput || '').trim();
+    if (!raw) return { input: raw, detected: false };
+
+    const allowed = new Set(allowedSources);
+
+    // 1. Direct ATS URL match
+    const direct = extractAtsFromText(raw);
+    if (direct && allowed.has(direct.ats)) {
+        return { input: raw, detected: true, ats: direct.ats, slug: direct.slug, method: 'direct_url' };
+    }
+
+    // Parse domain & optional explicit path
+    let normalizedUrl = raw;
+    if (!/^https?:\/\//i.test(normalizedUrl)) {
+        normalizedUrl = `https://${normalizedUrl}`;
+    }
+    let host = '';
+    let hasExplicitPath = false;
+    try {
+        const u = new URL(normalizedUrl);
+        host = u.hostname.replace(/^www\./i, '').toLowerCase();
+        hasExplicitPath = u.pathname && u.pathname !== '/' && u.pathname.length > 1;
+    } catch {
+        // Plain company name fallback
+        host = raw.toLowerCase().replace(/[^a-z0-9-]/g, '');
+    }
+
+    const hostParts = host.split('.').filter(Boolean);
+    const stem = (hostParts.length >= 2 && /^(careers|jobs|apply|boards)$/.test(hostParts[0]))
+        ? hostParts[1]
+        : (hostParts[0] || host);
+    const tld = hostParts.length >= 2 ? hostParts[hostParts.length - 1] : '';
+
+    // 2. Parallel direct slug probe (fast path)
+    const slugCandidates = [...new Set([
+        stem,
+        stem.replace(/-/g, ''),
+        tld === 'ai' ? `${stem}ai` : null,
+        stem.charAt(0).toUpperCase() + stem.slice(1),
+    ].filter((s) => s && s.length >= 2))];
+
+    const probeOrder = ['greenhouse', 'ashby', 'lever', 'workable', 'recruitee', 'smartrecruiters'].filter((a) => allowed.has(a));
+    const probeTasks = [];
+    for (const ats of probeOrder) {
+        for (const s of slugCandidates.slice(0, ats === 'smartrecruiters' ? 2 : 3)) {
+            if (ats === 'recruitee' && s !== s.toLowerCase()) continue;
+            if (ats !== 'smartrecruiters' && ats !== 'ashby' && s !== s.toLowerCase()) continue;
+            probeTasks.push(quickProbeBoard(ats, s));
+        }
+    }
+    const probeResults = await Promise.all(probeTasks);
+    const hits = probeResults.filter(Boolean).sort((a, b) => b.count - a.count);
+    if (hits.length > 0) {
+        return { input: raw, domain: host, detected: true, ats: hits[0].ats, slug: hits[0].slug, jobCount: hits[0].count, method: 'slug_probe' };
+    }
+
+    // 3. Career page HTML & redirect scan fallback (handles non-obvious slugs like anduril.com -> andurilindustries)
+    if (host.includes('.')) {
+        const urlsToTry = hasExplicitPath
+            ? [normalizedUrl]
+            : [
+                `https://${host}/careers`,
+                `https://${host}/jobs`,
+                `https://careers.${host}`,
+                `https://jobs.${host}`,
+            ];
+
+        for (const candidateUrl of urlsToTry) {
+            const page = await fetchText(candidateUrl, { timeoutMs: 6000, retries: 0 });
+            if (!page.ok) continue;
+            const fromFinal = extractAtsFromText(page.finalUrl);
+            if (fromFinal && allowed.has(fromFinal.ats)) {
+                const verified = await quickProbeBoard(fromFinal.ats, fromFinal.slug);
+                if (verified) {
+                    return { input: raw, domain: host, detected: true, ats: verified.ats, slug: verified.slug, jobCount: verified.count, method: 'career_redirect' };
+                }
+            }
+            const fromHtml = extractAtsFromText(page.text.slice(0, 250000));
+            if (fromHtml && allowed.has(fromHtml.ats)) {
+                const verified = await quickProbeBoard(fromHtml.ats, fromHtml.slug);
+                if (verified) {
+                    return { input: raw, domain: host, detected: true, ats: verified.ats, slug: verified.slug, jobCount: verified.count, method: 'career_html' };
+                }
+            }
+        }
+    }
+
+    return { input: raw, domain: host, detected: false };
 }

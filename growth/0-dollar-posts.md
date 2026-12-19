@@ -1,169 +1,123 @@
-u# $0-CAC Distribution Kit — Authentic Dev Posts & Help-First Templates
+# $0-CAC Distribution & Buyer-Hunting Kit v2.0 (100% Authentic, High-Intent Channels)
 
-> **Golden Rule:** Never drop bare promo links. Every post gives real standalone value (working JSON endpoints, benchmark numbers, or free n8n workflow JSON) and positions the Apify Actor as the fast, $1.50–$2/1k hosted option.
+> **Core Strategy:** Stop pitching only to other scraper developers. Lead with an irresistible **free, zero-signup interactive tool + CSV** (**4,388 live remote tech & AI jobs with verified published salaries** on GitHub Pages) and target real data buyers: recruiting agencies, B2B outbound/Clay/n8n ops teams, niche job-board builders, AI agent devs, and `#hire-freelancers` buyers.
+
+Live Assets:
+- **Free Lead Magnet Web Explorer + CSV:** `https://nguyenkhoa6112000-design.github.io/apify-factory/`
+- **Multi-ATS v2.0 ($2/1k, 6 ATS, 735 boards, Auto-Detect + `onlyNewJobs`):** `https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api`
+- **SmartRecruiters Entry Funnel ($0.50/1k — lowest on Store):** `https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper`
+- **Free n8n Zero-Duplicate Daily Workflow:** `https://nguyenkhoa6112000-design.github.io/apify-factory/n8n-multi-ats-hiring-signals.json`
 
 ---
 
-## 1. Apify Official Discord (`#actor-showcase` / Creator channels) — FASTEST TO FIRST PAID USER
+## 1. Hacker News — `Show HN` (Highest Leverage for Paying Technical Buyers & Founders)
 
-> **Why here first:** 100% of readers already have Apify accounts (many on Starter/Scale paid plans). Goal: get 3–5 builders to test and give feedback.
+**URL:** `https://nguyenkhoa6112000-design.github.io/apify-factory/`
 
+**Title:**
+`Show HN: 4,388 live remote tech & AI jobs with verified salaries (direct ATS APIs, free CSV)`
+
+**First Comment (Post immediately after submitting URL):**
 ```text
-Hey builders — just shipped v1.1 of a pure-HTTP Multi-ATS Jobs Aggregator API (Greenhouse, Ashby, Lever, SmartRecruiters) for recruiting, B2B hiring-signal alerts, and n8n/Make/Clay workflows.
+Hi HN — I built a static, zero-signup explorer and CSV export of 4,388 live remote tech/AI/GTM jobs that explicitly publish salary ranges across 232 companies (median published USD comp: $216.5k; 2,734 roles at $200k+; 511 AI/ML roles).
 
-Pricing is flat: **$2.00 per 1,000 jobs** (no Actor Start fee, no browser/proxy overhead; single-ATS scrapers are $1.50/1k).
+Why direct ATS APIs instead of scraping LinkedIn/Indeed?
+Job aggregators have stale/ghost listings and heavy anti-bot walls. Meanwhile, Greenhouse, Ashby, Lever, SmartRecruiters, Workable, and Recruitee all expose clean public JSON endpoints directly from each company's career board — and Ashby, Lever, and Recruitee include structured compensation fields (`?includeCompensation=true` on Ashby).
 
-Built on Node.js 22 direct JSON APIs (zero headless browser, 512 MB RAM):
-- **123 live-verified boards built in (28,000+ open jobs)** — search by keyword, location, remote, or date with zero slug hunting (or pass custom slugs)
-- **Explicit salary filter (`hasSalaryOnly`)** — pulls structured compensation tiers (OpenAI, Harvey, Fireworks, Ramp, Benchling)
-- **Daily hiring-signal mode (`postedWithinDays` + `sortBy: "newest"`)** — ready for n8n/Slack/CRM alerts
-- **1 unified JSON schema** across all 4 ATS platforms
+Technical notes:
+- Entire dataset was pulled in ~20 seconds using pure Node.js 22 `fetch()` (zero Playwright/Puppeteer, zero proxies) across 319 salary-transparent boards.
+- Full CSV and filtered CSV export run directly in the browser with no email gate.
+- For anyone who needs daily automated diffs (n8n/Slack/CRM hiring signals), domain-to-ATS auto-detection (`stripe.com` -> Greenhouse, `linear.app` -> Ashby, `bunq.com` -> Recruitee), or all 735 verified boards (59,000+ live jobs across 6 ATS), I also open-sourced the n8n workflow and packaged the engine as a $2/1k pure-HTTP Apify Actor (linked at the bottom of the page).
 
-Recent live Apify Cloud runs (512 MB):
-- 123 boards (AI/ML roles, last 7d): **123/123 ok in 5s**
-- Remote tech/AI jobs with salaries: **58/58 ok, 1,669 matched jobs (100% compensation fill)**
+Happy to answer questions on the 6 ATS JSON schemas, salary parsing edge cases (like filtering out MX$/CA$ vs USD), or add specific companies/ATS providers!
+```
 
-Check live sample output before spending anything:
-https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/remote-tech-ai-jobs-with-published-salaries
+---
 
-Actor:
+## 2. Reddit — High-Intent Buyer & Data-Consumer Threads (Value-First, Zero Email Gate)
+
+### A. `r/remotejobs` & `r/remotework` & `r/cscareerquestions` (Massive Organic Traffic & Shares to Recruiters)
+**Title:** `I pulled 4,388 live remote tech & AI jobs with verified published salaries directly from 232 company ATS boards (free searchable table + CSV, no signup)`
+
+**Body:**
+```markdown
+Got tired of ghost postings and "competitive salary" listings on job aggregators, so I wrote a script to pull directly from companies' official public ATS career endpoints (Ashby, Lever, and Recruitee) keeping only remote-eligible roles that explicitly disclose compensation.
+
+**What's in today's live snapshot (2026-12-19):**
+- **4,388 live remote jobs** across **232 companies** (OpenAI, Cohere, Harvey, Ramp, Plaid, Snowflake, ClickHouse, Temporal, Linear, Replit, n8n, PostHog, etc.)
+- **Median USD published salary:** `$216,500` (`2,734` roles at `$200k+`)
+- Breakdown: Engineering (`1,309`), Sales & GTM (`1,115`), AI / ML (`511`), Product & Design (`388`), Data (`135`)
+
+Built a fast static filterable table (filter by keyword, `$100k–$300k+` salary floor, category, sort by newest or highest salary) + 1-click full or filtered CSV export — **completely free, no login, no email wall**:
+
+https://nguyenkhoa6112000-design.github.io/apify-factory/
+
+Every "Apply" button goes straight to the company's official ATS posting (no affiliate/tracking redirects). If you want me to refresh specific roles or add a company's board, drop it in the comments!
+```
+
+### B. `r/n8n` & `r/sales` & `r/b2bmarketing` & `r/recruiting` (Direct Paying Buyers — Outbound Ops, Agencies, Clay/n8n Users)
+**Title:** `Free n8n Workflow: Auto-detect company ATS from domains & get zero-duplicate daily B2B hiring signals across 6 ATS (735 companies preloaded)`
+
+**Body:**
+```markdown
+If you're tracking B2B buying intent (e.g., alert Slack/CRM whenever a target account opens "Account Executive", "RevOps", or "AI Engineer") or sourcing for recruiting clients, scraping LinkedIn breaks constantly and costs $10–$25/1k in proxies.
+
+You can hit 6 major ATS JSON APIs directly (**Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee**):
+- No headless browser, no proxies, exact `publishedAt` timestamps, and structured salary bands on Ashby/Lever/Recruitee.
+- **2 annoying problems solved in v2.0:**
+  1. **No more slug hunting:** pass raw company domains (`stripe.com`, `linear.app`, `canva.com`, `bunq.com`) and auto-detect which ATS they run.
+  2. **Zero duplicate morning alerts:** stateful `onlyNewJobs: true` uses an Apify Key-Value Store to diff against previous runs automatically.
+
+**Free resources (no email gate):**
+- Live sample explorer + CSV of **4,388 remote jobs with verified salaries**: https://nguyenkhoa6112000-design.github.io/apify-factory/
+- Free n8n workflow JSON (import directly): https://nguyenkhoa6112000-design.github.io/apify-factory/n8n-multi-ats-hiring-signals.json
+- Hosted pure-HTTP engine ($2/1k flat, no start fee — Apify's free $5 tier covers 2,500 jobs/mo): https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api
+
+Also dropped our standalone **SmartRecruiters Enterprise Jobs API** (Bosch, Canva, Wise, ServiceNow, LVMH...) to **$0.50 / 1,000 jobs** if you only need enterprise SmartRecruiters feeds.
+
+Happy to share the exact ATS JSON URLs if you prefer self-hosting the script too!
+```
+
+---
+
+## 3. Apify Discord — `#hire-freelancers` Sniper & `#actor-showcase` v2.0 Launch
+
+### A. `#hire-freelancers` Sniper Reply (When Someone Asks for a Job / Careers / ATS / Recruiting / Hiring-Signals Scraper)
+```text
+Hey! Before paying custom dev rates for a career/job scraper, check if your target companies use Greenhouse, Ashby, Lever, SmartRecruiters, Workable, or Recruitee — you can already pass their raw domains (e.g. `company.com`) into our pure-HTTP Multi-ATS v2.0 Actor and it auto-detects their ATS + extracts clean JSON with `onlyNewJobs` incremental diffing for **$2/1k jobs** (zero browser/proxy costs, $0 start fee):
 https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api
 
-Need another ATS (Workday, Workable, Teamtailor) or preset? Ping me and I'll add it fast!
+(If your targets are specifically on SmartRecruiters, our standalone SmartRecruiters Actor is only **$0.50/1k**: https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper)
+
+If you have custom non-ATS career sites or need an extra ATS added (Workday, BambooHR, Teamtailor, iCIMS), DM me your target list and I can build/extend it cleanly for you!
 ```
 
----
-
-## 2. n8n Community (`Show & Tell`) + n8n Templates Marketplace
-
-**Title:**
-`Free n8n Workflow: Daily B2B Hiring Signals & AI Job Alerts across 123 Tech Companies (Greenhouse, Ashby, Lever, SmartRecruiters)`
-u
-**Body:**
-```markdown
-If you're doing B2B outbound (tracking when target accounts hire "Account Executive", "VP Sales", or "AI Engineer") or running a niche job board, scraping LinkedIn/Indeed breaks constantly and burns residential proxies.
-
-Instead, most tech/AI/fintech companies publish clean public JSON endpoints on **Greenhouse, Ashby, Lever, and SmartRecruiters** — including explicit salary bands (on Ashby/Lever) and exact posting timestamps.
-
-I put together a lightweight daily n8n workflow that:
-1. Triggers every morning at 08:00
-2. Queries **123 pre-verified company boards (28,000+ live jobs)** in a single HTTP request (filtered to `postedWithinDays: 1` + your target keywords, sorted newest-first)
-3. Formats a clean daily digest ready for Slack, Telegram, Discord, or Google Sheets/HubSpot
-
-**Cost:** Uses direct HTTP JSON APIs (no headless browser, zero residential proxies) — ~$0.20 per 100 daily hiring signals via Apify PPE ($2/1k), easily fits inside Apify's free $5/mo tier for testing.
-
-**How to use:**
-- Import the attached workflow JSON (`n8n-multi-ats-hiring-signals.json`)
-- Open the HTTP Request node and add your Apify Bearer token
-- Change `searchQuery` (e.g., `AI Engineer, LLM` or `Account Executive, RevOps`) and `companyPreset` (`all-verified-123`, `top-ai-tech`, `ai-devtools`, `fintech-saas`, `enterprise-global`, or `custom`)
-
-Hosted engine link: https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api
-
-Happy to customize the workflow if you want an extra AI-scoring step (OpenAI/Claude) before sending to Slack!
-```
-
----
-
-## 3. Dev.to / Hashnode SEO Article (Ranks on Google in 24–72h for ATS API Keywords)
-
-**Title:**
-`How to Scrape 28,000+ Live Tech Jobs & Salaries Without Proxies (Greenhouse, Ashby, Lever & SmartRecruiters JSON APIs)`
-
-**Tags:** `webscraping`, `api`, `n8n`, `javascript`
-
-**Body:**
-```markdown
-Most job-scraping tutorials start by spinning up Playwright + residential proxies against LinkedIn or Indeed — only to hit CAPTCHAs, IP bans, and $10–$50/1k scraping bills.
-
-There is a much cleaner engineering route: **skip the aggregators and query the underlying Applicant Tracking Systems (ATS) directly.**
-
-Thousands of tech, AI, fintech, and enterprise companies expose official, public, unauthenticated JSON endpoints for their career pages. No login, no headless browser, no proxies, and far cleaner fields (including salary bands on Ashby and Lever).
-
-## The 4 Public ATS JSON Endpoints
-
-### 1. Greenhouse
-```bash
-curl "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true"
-```
-Returns `id`, `title`, `location.name`, `departments`, `first_published`, `updated_at`, `absolute_url`, and HTML `content`.
-
-### 2. Ashby (Best for AI Startups + Published Salaries)
-```bash
-curl "https://api.ashbyhq.com/posting-api/job-board/openai?includeCompensation=true"
-```
-Passing `?includeCompensation=true` returns structured `compensationTierSummary` ranges alongside `isRemote`, `workplaceType`, `department`, `team`, and `publishedAt`.
-
-### 3. Lever
-```bash
-curl "https://api.lever.co/v0/postings/palantir?mode=json"
-```
-Returns `text` (title), `categories` (department, team, location, commitment), `workplaceType`, `salaryRange`, and `createdAt`.
-
-### 4. SmartRecruiters (Global Enterprises)
-```bash
-curl "https://api.smartrecruiters.com/v1/companies/Canva/postings?limit=100&offset=0"
-```
-Paginated via `offset`/`limit` with `releasedDate`, `experienceLevel`, `location.remote`, and `location.hybrid`.
-
-## The Annoying Part: Schema Normalization & Maintenance
-Each ATS uses completely different field names, date formats (ISO vs Unix ms), pagination rules, and remote flags. Maintaining a clean list of verified active company slugs also takes work as companies switch ATS providers.
-
-## Normalized Multi-ATS Feed (1-Click Hosted Option)
-If you want all 4 ATS platforms merged into one unified JSON schema — with **123 live-verified company boards (28,000+ open jobs)** pre-loaded for zero-config keyword search, plus `remoteOnly`, `hasSalaryOnly`, and `postedWithinDays` filters for daily n8n/MCP monitoring — I packaged the direct HTTP adapters as lightweight pure-HTTP Apify Actors:
-
-- **All 4 ATS Unified ($2/1k):** [Multi-ATS Jobs Aggregator API](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api)
-- **Single-ATS Scrapers ($1.50/1k):** [Greenhouse](https://apify.com/fastdata-studio/greenhouse-jobs-api-scraper) · [Ashby + Salaries](https://apify.com/fastdata-studio/ashby-jobs-compensation-api-scraper) · [Lever](https://apify.com/fastdata-studio/lever-jobs-api-scraper) · [SmartRecruiters](https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper)
-
-### Benchmark Comparison
-| Approach | Compute / Proxy Overhead | Typical Cost per 1,000 Jobs | Schema |
-|---|---|---|---|
-| Browser scraping LinkedIn/Indeed | High (Playwright + residential proxy) | $8 – $25+ | Fragile HTML selectors |
-| Direct ATS JSON APIs | Minimal (pure HTTP fetch, 256–512 MB, no browser) | $1.50 – $2.00 | Official structured JSON |
-
-### Example Daily Hiring-Signal Payload (n8n / API)
-```json
-{
-  "companyPreset": "all-verified-123",
-  "searchQuery": "AI Engineer, Machine Learning",
-  "postedWithinDays": 1,
-  "sortBy": "newest",
-  "maxItems": 100
-}
-```
-
-Drop a comment if there's another public ATS endpoint (Workable, Recruitee, Pinpoint) you want mapped next!
-```
-
----
-
-## 4. Reddit "Help-First" Sniper Strategy (5–10× Higher CTR, Zero Ban Risk)
-
-### Step A — Find live threads where people are asking RIGHT NOW (paste into Google)
-1. `site:reddit.com/r/webscraping ("greenhouse" OR "ashby" OR "lever" OR "job board")` *(Tools -> Past month)*
-2. `site:reddit.com/r/n8n ("job" OR "hiring" OR "scrape jobs" OR "career")` *(Tools -> Past month)*
-3. `site:reddit.com/r/apify ("jobs" OR "greenhouse" OR "linkedin" OR "scraper")` *(Tools -> Past month)*
-4. `site:reddit.com/r/recruiting OR site:reddit.com/r/sales ("hiring signals" OR "job postings" OR "scrape jobs")` *(Tools -> Past month)*
-
-### Step B — Reply Template 1 (Someone struggling with LinkedIn/Indeed blocks)
+### B. `#actor-showcase` v2.0 Update (Under 1,400 chars)
 ```text
-Quick tip that saves a ton of proxy headache: if you're targeting tech/startup/enterprise roles, don't fight LinkedIn/Indeed anti-bot walls — hit their ATS JSON APIs directly.
+Shipped **v2.0** of our pure-HTTP **Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs API** — built for recruiting pipelines, B2B hiring-signal alerts, and n8n/Clay/AI agents:
 
-Most companies on Greenhouse, Ashby, Lever, and SmartRecruiters expose clean public JSON endpoints:
-- Greenhouse: `https://boards-api.greenhouse.io/v1/boards/{company}/jobs`
-- Ashby (with salaries): `https://api.ashbyhq.com/posting-api/job-board/{company}?includeCompensation=true`
-- Lever: `https://api.lever.co/v0/postings/{company}?mode=json`
-- SmartRecruiters: `https://api.smartrecruiters.com/v1/companies/{company}/postings`
+What's new in v2.0:
+- **6 ATS unified:** added **Workable** + **Recruitee** (with salary bands) alongside Greenhouse, Ashby, Lever & SmartRecruiters
+- **Auto-detect ATS from company domains (`companyDomains`):** pass `stripe.com`, `linear.app`, `bunq.com` or `/careers` URLs — auto-probes APIs + scans career redirects/embeds
+- **735 live-verified boards built in (59,000+ open jobs, 8,300+ explicit salaries)** — 6x expansion, still pure HTTP in 512MB RAM
+- **Stateful `onlyNewJobs` mode (KV Store diff):** scheduled daily/hourly runs output only brand-new openings with zero duplicate alerts
 
-Zero headless browser needed. If you don't want to write the normalizer/rate-limiter yourself, I also wrapped all 4 (with 123 verified company boards preloaded for keyword search) as a lightweight Apify actor at $2/1k jobs: https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api — happy to share the n8n JSON workflow too if you're automating daily alerts.
+Flat PPE: **$2.00 / 1k jobs** ($0 start fee, zero proxy overhead).
+Bonus: dropped our standalone **SmartRecruiters Enterprise Jobs API** to **$0.50 / 1k** (lowest enterprise rate on Store): https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper
+
+Free live sample dataset (4,388 remote jobs with verified salaries + instant CSV):
+https://nguyenkhoa6112000-design.github.io/apify-factory/
+
+Actor v2.0:
+https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api
 ```
 
-### Step C — Reply Template 2 (Someone building an n8n / AI job-matching / B2B lead-gen agent)
-```text
-For n8n hiring-signal / job-alert workflows, pulling straight from company ATS JSON APIs (Greenhouse/Ashby/Lever/SmartRecruiters) is way more reliable than scraping job aggregators because you get exact `publishedAt` timestamps and Ashby salary tiers cleanly.
+---
 
-You can hit it with a single n8n HTTP Request node using `postedWithinDays: 1` and `sortBy: "newest"` so every morning run only pulls brand-new openings. If helpful, I have a hosted Multi-ATS actor with 123 tech/AI companies pre-verified (or custom slugs) here: https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api ($2/1k, works inside Apify's free credit for testing).
-```
-
-### Step D — Original Post for `r/apify` (Allowed & Welcomed)
-**Title:** `Built a 123-company Multi-ATS Jobs API (Greenhouse, Ashby, Lever, SmartRecruiters) running on pure HTTP — zero browsers/proxies, looking for feedback`
-**Body:** *(Use the exact Apify Official Discord copy above + ask which ATS to add next!)*
+## 4. High-Intent Google Search Queries to Snipe Live Buyers Daily (5 min/day)
+Run these in Google (`Tools -> Past week`):
+1. `site:reddit.com ("scrape greenhouse" OR "greenhouse api" OR "ashby jobs" OR "lever api" OR "workable api" OR "recruitee api")`
+2. `site:reddit.com/r/n8n ("job board" OR "hiring signals" OR "scrape jobs" OR "careers page")`
+3. `site:reddit.com/r/webscraping ("career page" OR "job scraper" OR "ats" OR "smartrecruiters")`
+4. `site:reddit.com/r/sales OR site:reddit.com/r/recruiting ("hiring signals" OR "track job postings" OR "clay" "job")`
+5. `site:community.n8n.io ("jobs" OR "hiring" OR "scrape" "careers")`

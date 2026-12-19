@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Daily Multi-ATS Hiring Signals (123 Verified Tech Boards)\n\nMonitors **28,000+ live jobs** across **Greenhouse, Ashby, Lever & SmartRecruiters** every morning with zero proxies and no login.\n\n### Quick Setup (2 minutes)\n1. Create a free or paid Apify account and open [Multi-ATS Jobs Aggregator API](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api).\n2. Open **Fetch Fresh ATS Jobs (Apify)** -> set Header Auth credential `Authorization: Bearer YOUR_APIFY_API_TOKEN`.\n3. Edit `searchQuery` (e.g. `AI Engineer, Machine Learning` or `Account Executive, VP Sales`) and `companyPreset` (`all-verified-123`, `top-ai-tech`, `ai-devtools`, `fintech-saas`, `enterprise-global`, or `custom`).\n4. Connect your Slack / Telegram / Google Sheets node at the end and activate!",
+        "content": "## Daily Multi-ATS Hiring Signals (735 Verified Boards, 6 ATS)\n\nMonitors **59,000+ live jobs & 8,300+ salaries** across **Greenhouse, Ashby, Lever, SmartRecruiters, Workable & Recruitee** every morning with zero proxies, zero duplicates (`onlyNewJobs`), and optional `companyDomains` auto-detect.\n\n### Quick Setup (2 minutes)\n1. Create a free or paid Apify account and open [Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs API](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api).\n2. Open **Fetch Fresh ATS Jobs (Apify)** -> set Header Auth credential `Authorization: Bearer YOUR_APIFY_API_TOKEN`.\n3. Edit `searchQuery` (e.g. `AI Engineer, Machine Learning` or `Account Executive, VP Sales`) and `companyPreset` (`all-verified-735`, `salary-transparent`, `top-ai-tech`, `ai-devtools`, `fintech-saas`, `enterprise-global`, `eu-scaleups`, or `custom` + `companyDomains`).\n4. Connect your Slack / Telegram / Google Sheets node at the end and activate!",
         "height": 340,
         "width": 460,
         "color": 4
@@ -55,7 +55,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"companyPreset\": \"all-verified-123\",\n  \"searchQuery\": \"AI Engineer, Machine Learning, LLM\",\n  \"excludeKeywords\": [\"Intern\", \"Internship\"],\n  \"remoteOnly\": false,\n  \"hasSalaryOnly\": false,\n  \"postedWithinDays\": 1,\n  \"sortBy\": \"newest\",\n  \"maxItems\": 100\n}",
+        "jsonBody": "{\n  \"companyPreset\": \"all-verified-735\",\n  \"searchQuery\": \"AI Engineer, Machine Learning, LLM\",\n  \"excludeKeywords\": [\"Intern\", \"Internship\"],\n  \"remoteOnly\": false,\n  \"hasSalaryOnly\": false,\n  \"postedWithinDays\": 1,\n  \"onlyNewJobs\": true,\n  \"stateStoreName\": \"n8n-daily-hiring-signals\",\n  \"sortBy\": \"newest\",\n  \"maxItems\": 100\n}",
         "options": {
           "timeout": 120000
         }

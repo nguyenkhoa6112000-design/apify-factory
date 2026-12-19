@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Remote Tech & AI Jobs With Published Salaries — Free Searchable Database & CSV</title>
+  <meta name="description" content="Free searchable database and CSV export of live remote tech, AI, engineering, product, and GTM jobs with verified published salary ranges pulled directly from Ashby, Lever, and Recruitee ATS APIs." />
+  <meta property="og:title" content="Live Remote Tech & AI Jobs With Verified Published Salaries (Free Database + CSV)" />
+  <meta property="og:description" content="Search thousands of live remote tech & AI roles with explicit salary ranges pulled straight from company ATS JSON APIs. No signup wall, instant CSV export." />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #121620;
+      --surface-2: #181e2c;
+      --border: #252e42;
+      --border-hi: #36435e;
+      --text: #eef2f8;
+      --muted: #93a1ba;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .top-bar {
+      background: linear-gradient(90deg, #0f172a 0%, #111c32 50%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+      color: var(--muted);
+    }
+    .top-bar strong { color: var(--text); }
+    .top-bar .pill-cta {
+      background: var(--accent);
+      color: #071019;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .top-bar .pill-cta:hover { opacity: 0.92; text-decoration: none; }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 720px;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--border-hi); background: var(--surface-2); text-decoration: none; }
+    .btn-primary {
+      background: var(--green);
+      color: #041c13;
+      border-color: var(--green);
+    }
+    .btn-primary:hover { background: #4ade80; border-color: #4ade80; color: #041c13; }
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+    }
+    .btn-accent:hover { background: rgba(56, 189, 248, 0.2); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-val {
+      margin-top: 4px;
+      font-size: 24px;
+      font-weight: 700;
+      font-family: var(--mono);
+      color: var(--text);
+    }
+    .stat-val.green { color: var(--green); }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .control-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .control-row { grid-template-columns: 1fr; }
+    }
+    input[type="search"], select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: var(--sans);
+      outline: none;
+    }
+    input[type="search"]:focus, select:focus { border-color: var(--accent); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .chip:hover { border-color: var(--border-hi); color: var(--text); }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .toolbar strong { color: var(--text); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: var(--surface-2);
+      position: sticky;
+      top: 0;
+    }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+    .company-cell {
+      font-weight: 700;
+      color: var(--text);
+      text-transform: capitalize;
+      white-space: nowrap;
+    }
+    .ats-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-family: var(--mono);
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      text-transform: lowercase;
+    }
+    .role-title {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .role-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .salary-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      white-space: nowrap;
+    }
+    .date-cell {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .apply-btn {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .apply-btn:hover { background: var(--accent); color: #071019; border-color: var(--accent); text-decoration: none; }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .funnel-section {
+      margin-top: 34px;
+      background: linear-gradient(180deg, var(--surface) 0%, #0e1421 100%);
+      border: 1px solid var(--border-hi);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .funnel-section h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+    }
+    .funnel-section p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .funnel-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .funnel-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .funnel-card .desc { font-size: 13px; color: var(--muted); margin: 0; }
+    .funnel-card .price {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <span>Built with <strong>Multi-ATS Jobs API v2.0</strong> — 735 verified company boards · 59,000+ live jobs across Greenhouse, Ashby, Lever, SmartRecruiters, Workable &amp; Recruitee (pure HTTP, $2/1k).</span>
+    <a class="pill-cta" href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api?utm_source=github_pages&utm_medium=top_bar&utm_campaign=remote_salaries" target="_blank" rel="noopener">Automate Daily Feed (Free $5 Credit) &rarr;</a>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Remote Tech &amp; AI Jobs With Verified Published Salaries</h1>
+        <p class="subtitle">
+          100% live job postings pulled directly from company ATS JSON APIs (Ashby, Lever &amp; Recruitee) — zero aggregators, zero fake listings, zero email wall. Filter instantly or export CSV.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="./remote-tech-ai-salaries.csv" download="remote-tech-ai-salaries.csv">Download Full CSV</a>
+        <button class="btn" id="btnExportFiltered" type="button">Export Filtered CSV</button>
+        <a class="btn btn-accent" href="./n8n-multi-ats-hiring-signals.json" download="n8n-multi-ats-hiring-signals.json">Free n8n Workflow</a>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Dataset summary">
+      <div class="stat-card">
+        <div class="stat-label">Live Remote Jobs</div>
+        <div class="stat-val" id="statTotal">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Hiring Companies</div>
+        <div class="stat-val" id="statCompanies">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Median USD Salary</div>
+        <div class="stat-val green" id="statMedian">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">$200k+ Roles</div>
+        <div class="stat-val green" id="statOver200k">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Last Live Refresh</div>
+        <div class="stat-val" id="statUpdated" style="font-size:16px;padding-top:6px;">—</div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filters">
+      <div class="control-row">
+        <input type="search" id="searchInput" placeholder="Search role, company, stack, location (e.g. AI Engineer, Staff, OpenAI, Rust, Account Executive)..." autocomplete="off" />
+        <select id="minSalarySelect" aria-label="Minimum salary">
+          <option value="0">Any Published Salary</option>
+          <option value="100000">$100k+ USD</option>
+          <option value="150000">$150k+ USD</option>
+          <option value="200000">$200k+ USD</option>
+          <option value="250000">$250k+ USD</option>
+          <option value="300000">$300k+ USD</option>
+        </select>
+        <select id="atsSelect" aria-label="ATS filter">
+          <option value="all">All ATS Platforms</option>
+          <option value="ashby">Ashby</option>
+          <option value="lever">Lever</option>
+          <option value="recruitee">Recruitee</option>
+        </select>
+        <select id="sortSelect" aria-label="Sort order">
+          <option value="newest">Sort: Newest Posted</option>
+          <option value="salary_desc">Sort: Highest Salary</option>
+          <option value="company">Sort: Company A–Z</option>
+        </select>
+      </div>
+      <div class="chips" id="categoryChips">
+        <button class="chip active" data-cat="all" type="button">All Categories</button>
+        <button class="chip" data-cat="AI / ML" type="button">AI / ML</button>
+        <button class="chip" data-cat="Engineering" type="button">Engineering</button>
+        <button class="chip" data-cat="Data" type="button">Data</button>
+        <button class="chip" data-cat="Product &amp; Design" type="button">Product &amp; Design</button>
+        <button class="chip" data-cat="Sales &amp; GTM" type="button">Sales &amp; GTM</button>
+        <button class="chip" data-cat="Operations &amp; Other" type="button">Operations &amp; Other</button>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div id="resultSummary">Loading live salary dataset...</div>
+      <div>Direct ATS links &middot; Updated from verified boards</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Role &amp; Department</th>
+            <th>Published Salary</th>
+            <th>Location</th>
+            <th>Posted</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="jobsBody">
+          <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:36px;">Loading jobs...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+
+    <section class="funnel-section">
+      <h2>Need This Data Live via API, Custom Target Domains, or Daily Alerts?</h2>
+      <p>
+        This free page shows a snapshot of remote salary-disclosing roles. Use our lightweight pure-HTTP Apify Actors to pull all <strong>59,000+ live jobs across 735 verified boards</strong> (including Greenhouse, Workable &amp; SmartRecruiters), auto-detect ATS from any company domain, or run zero-duplicate daily monitoring.
+      </p>
+      <div class="funnel-grid">
+        <div class="funnel-card">
+          <div>
+            <span class="price">$2.00 / 1,000 jobs &middot; $0 start fee</span>
+            <h3>Multi-ATS Jobs API v2.0 (6 ATS)</h3>
+            <p class="desc">735 verified boards + <strong>Auto-Detect ATS from company domains</strong> (<code>stripe.com</code>, <code>linear.app</code>, <code>bunq.com</code>) + stateful <code>onlyNewJobs</code> KV diff for scheduled runs.</p>
+          </div>
+          <a class="btn btn-primary" href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api?utm_source=github_pages&utm_medium=funnel_card&utm_campaign=remote_salaries" target="_blank" rel="noopener">Run on Apify ($5 Free Tier) &rarr;</a>
+        </div>
+        <div class="funnel-card">
+          <div>
+            <span class="price">Free JSON Template</span>
+            <h3>Daily n8n / Slack / CRM Hiring Signals</h3>
+            <p class="desc">Import our ready-made n8n workflow to get brand-new AI Engineer, Account Executive, or VP Sales postings every morning with zero duplicate alerts.</p>
+          </div>
+          <a class="btn btn-accent" href="./n8n-multi-ats-hiring-signals.json" download="n8n-multi-ats-hiring-signals.json">Download n8n Workflow JSON &darr;</a>
+        </div>
+        <div class="funnel-card">
+          <div>
+            <span class="price">$0.50 / 1,000 jobs &middot; Lowest on Store</span>
+            <h3>SmartRecruiters Enterprise Jobs API</h3>
+            <p class="desc">Track Bosch, Canva, Wise, ServiceNow, LVMH, Eurofins, SGS &amp; custom enterprise company IDs at <strong>$0.50 per 1,000 jobs</strong> — pure HTTP, 128 MB RAM.</p>
+          </div>
+          <a class="btn" href="https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper?utm_source=github_pages&utm_medium=funnel_card&utm_campaign=remote_salaries" target="_blank" rel="noopener">Open SmartRecruiters API &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Public job listing data sourced directly from official public ATS career endpoints &middot;
+      Built by <a href="https://apify.com/fastdata-studio" target="_blank" rel="noopener">FastData Studio</a> &middot;
+      <a href="https://github.com/nguyenkhoa6112000-design/apify-factory" target="_blank" rel="noopener">GitHub Repo</a>
+    </footer>
+  </div>
+
+  <script>
+    const state = {
+      allJobs: [],
+      filtered: [],
+      category: 'all',
+      search: '',
+      minSalary: 0,
+      ats: 'all',
+      sort: 'newest',
+      page: 1,
+      pageSize: 60,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const fmtMoney = (n) => n ? '$' + Math.round(n / 1000) + 'k' : '—';
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmtDate = (iso) => {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '—';
+      const diffDays = Math.floor((Date.now() - d.getTime()) / 86400000);
+      if (diffDays <= 0) return 'Today';
+      if (diffDays === 1) return '1d ago';
+      if (diffDays < 30) return diffDays + 'd ago';
+      return iso.slice(0, 10);
+    };
+
+    function applyFilters() {
+      const q = state.search.trim().toLowerCase();
+      const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+      state.filtered = state.allJobs.filter((j) => {
+        if (state.category !== 'all' && j.category !== state.category) return false;
+        if (state.ats !== 'all' && j.ats !== state.ats) return false;
+        if (state.minSalary > 0) {
+          const top = j.maxUsd || j.minUsd || 0;
+          if (top < state.minSalary) return false;
+        }
+        if (tokens.length > 0) {
+          const hay = (j.company + ' ' + j.title + ' ' + j.department + ' ' + j.location + ' ' + j.compensation).toLowerCase();
+          if (!tokens.every((t) => hay.includes(t))) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === 'salary_desc') {
+        state.filtered.sort((a, b) => (b.maxUsd || b.minUsd || 0) - (a.maxUsd || a.minUsd || 0));
+      } else if (state.sort === 'company') {
+        state.filtered.sort((a, b) => a.company.localeCompare(b.company));
+      } else {
+        state.filtered.sort((a, b) => (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0));
+      }
+
+      state.page = 1;
+      renderTable();
+    }
+
+    function renderTable() {
+      const total = state.filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.pageSize;
+      const slice = state.filtered.slice(start, start + state.pageSize);
+
+      $('resultSummary').innerHTML = `Showing <strong>${slice.length ? start + 1 : 0}–${start + slice.length}</strong> of <strong>${total.toLocaleString()}</strong> matching remote salary jobs`;
+
+      if (slice.length === 0) {
+        $('jobsBody').innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:36px;">No matching roles found. Try clearing filters or lowering the salary threshold.</td></tr>';
+      } else {
+        $('jobsBody').innerHTML = slice.map((j) => `
+          <tr>
+            <td>
+              <div class="company-cell">${esc(j.company)}</div>
+              <span class="ats-tag">${esc(j.ats)}</span>
+            </td>
+            <td>
+              <div class="role-title">${esc(j.title)}</div>
+              <div class="role-meta">${esc(j.category)}${j.department ? ' &middot; ' + esc(j.department) : ''}${j.employmentType ? ' &middot; ' + esc(j.employmentType) : ''}</div>
+            </td>
+            <td><span class="salary-badge">${esc(j.compensation)}</span></td>
+            <td style="font-size:13px;color:var(--muted);max-width:210px;">${esc(j.location || 'Remote')}</td>
+            <td class="date-cell">${esc(fmtDate(j.publishedAt))}</td>
+            <td><a class="apply-btn" href="${esc(j.jobUrl)}" target="_blank" rel="noopener">Apply &rarr;</a></td>
+          </tr>
+        `).join('');
+      }
+
+      const pg = $('pagination');
+      if (totalPages <= 1) {
+        pg.innerHTML = '';
+      } else {
+        pg.innerHTML = `
+          <button class="btn" type="button" ${state.page <= 1 ? 'disabled' : ''} id="pgPrev">&larr; Prev</button>
+          <span style="font-size:13px;color:var(--muted);">Page <strong>${state.page}</strong> of ${totalPages}</span>
+          <button class="btn" type="button" ${state.page >= totalPages ? 'disabled' : ''} id="pgNext">Next &rarr;</button>
+        `;
+        const prev = $('pgPrev');
+        const next = $('pgNext');
+        if (prev) prev.onclick = () => { state.page--; renderTable(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        if (next) next.onclick = () => { state.page++; renderTable(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      }
+    }
+
+    function exportFilteredCsv() {
+      const headers = ['Company', 'Title', 'Category', 'Department', 'Compensation', 'Min_USD', 'Max_USD', 'Location', 'ATS', 'Published_At', 'Job_URL'];
+      const escCsv = (v) => {
+        const s = v == null ? '' : String(v);
+        return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      };
+      const rows = [headers.join(',')];
+      for (const j of state.filtered) {
+        rows.push([j.company, j.title, j.category, j.department, j.compensation, j.minUsd ?? '', j.maxUsd ?? '', j.location, j.ats, j.publishedAt, j.jobUrl].map(escCsv).join(','));
+      }
+      const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `remote-tech-ai-salaries-filtered-${state.filtered.length}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    $('searchInput').addEventListener('input', (e) => { state.search = e.target.value; applyFilters(); });
+    $('minSalarySelect').addEventListener('change', (e) => { state.minSalary = Number(e.target.value) || 0; applyFilters(); });
+    $('atsSelect').addEventListener('change', (e) => { state.ats = e.target.value; applyFilters(); });
+    $('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; applyFilters(); });
+    $('btnExportFiltered').addEventListener('click', exportFilteredCsv);
+    $('categoryChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+      btn.classList.add('active');
+      state.category = btn.dataset.cat;
+      applyFilters();
+    });
+
+    fetch('./jobs.json')
+      .then((r) => r.json())
+      .then(({ meta, jobs }) => {
+        state.allJobs = jobs || [];
+        $('statTotal').textContent = (meta.totalJobs || 0).toLocaleString();
+        $('statCompanies').textContent = (meta.uniqueCompanies || 0).toLocaleString();
+        $('statMedian').textContent = fmtMoney(meta.medianUsd);
+        $('statOver200k').textContent = (meta.over200k || 0).toLocaleString();
+        $('statUpdated').textContent = (meta.generatedAt || '').slice(0, 10);
+        applyFilters();
+      })
+      .catch(() => {
+        $('resultSummary').textContent = 'Failed to load jobs.json — make sure the page is served over HTTP/GitHub Pages.';
+      });
+  </script>
+</body>
+</html>

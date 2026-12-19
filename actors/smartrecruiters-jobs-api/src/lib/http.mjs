@@ -110,16 +110,27 @@ export function normalizeSlug(raw) {
     try {
         if (/^https?:\/\//i.test(trimmed)) {
             const u = new URL(trimmed);
+            const host = u.hostname.toLowerCase();
             const parts = u.pathname.split('/').filter(Boolean);
-            if (u.hostname.includes('greenhouse.io')) {
+            if (host.includes('greenhouse.io')) {
                 const i = parts.indexOf('boards');
                 return i >= 0 && parts[i + 1] ? parts[i + 1] : parts[0] || '';
             }
-            if (u.hostname.includes('ashbyhq.com')) return parts[0] || '';
-            if (u.hostname.includes('lever.co')) return parts[0] || '';
-            if (u.hostname.includes('smartrecruiters.com')) {
+            if (host.includes('ashbyhq.com')) return parts[0] || '';
+            if (host.includes('lever.co')) return parts[0] || '';
+            if (host.includes('smartrecruiters.com')) {
                 const i = parts.indexOf('companies');
                 return i >= 0 && parts[i + 1] ? parts[i + 1] : parts[0] || '';
+            }
+            if (host.includes('workable.com')) {
+                const ci = parts.indexOf('company');
+                if (ci >= 0 && parts[ci + 1]) return parts[ci + 1];
+                const ai = parts.indexOf('accounts');
+                if (ai >= 0 && parts[ai + 1]) return parts[ai + 1];
+                return parts[0] || '';
+            }
+            if (host.endsWith('.recruitee.com')) {
+                return host.replace(/\.recruitee\.com$/, '');
             }
             return parts[0] || '';
         }

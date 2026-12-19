@@ -1,5 +1,5 @@
 {
-  "title": "Multi-ATS Jobs Aggregator Input",
+  "title": "Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs API Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -7,24 +7,37 @@
       "title": "Company Directory Preset (Zero-Config Search)",
       "type": "string",
       "editor": "select",
-      "description": "Search live jobs across pre-verified companies without typing slugs — or pick 'custom' to scan only your own company list below.",
+      "description": "Search live jobs across 735+ pre-verified boards without hunting slugs — or pick 'custom' to scan only your own companyDomains / slugs below.",
       "default": "top-ai-tech",
       "enum": [
         "top-ai-tech",
-        "all-verified-123",
+        "all-verified-735",
+        "salary-transparent",
         "ai-devtools",
         "fintech-saas",
         "enterprise-global",
+        "eu-scaleups",
+        "all-verified-123",
         "custom"
       ],
       "enumTitles": [
-        "Top AI & Tech Leaders (32 boards, ~2.5s)",
-        "All 123 Verified Boards (28,000+ live jobs, ~8s)",
-        "AI & DevTools Startups (39 boards)",
-        "Fintech & B2B SaaS Leaders (35 boards)",
-        "Global Enterprise Giants (34 boards)",
-        "Custom Companies Only (use slugs below)"
+        "Top AI & Tech Leaders (45 boards, 6 ATS, ~2.5s)",
+        "All 735 Verified Boards (59,000+ live jobs, 6 ATS)",
+        "Salary-Transparent Boards (319 boards, 8,300+ salary listings)",
+        "AI & DevTools Startups (96 boards)",
+        "Fintech & B2B SaaS Leaders (80 boards)",
+        "Global Enterprise & Defense Giants (71 boards)",
+        "EU & Global Scaleups (47 boards, Recruitee/Workable/SR)",
+        "Legacy 123 Verified Boards (v1.1 compatible)",
+        "Custom Companies / Domains Only"
       ]
+    },
+    "companyDomains": {
+      "title": "Auto-Detect ATS From Company Domains or Career URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Pass any company domains or career URLs (e.g. 'stripe.com', 'linear.app', 'bunq.com', 'https://www.anduril.com/careers'). Automatically detects Greenhouse, Ashby, Lever, SmartRecruiters, Workable, or Recruitee and extracts jobs.",
+      "prefill": []
     },
     "searchQuery": {
       "title": "Quick Keyword Search",
@@ -47,9 +60,9 @@
       "default": false
     },
     "hasSalaryOnly": {
-      "title": "Jobs With Salary / Compensation Only",
+      "title": "Jobs With Explicit Salary / Compensation Only",
       "type": "boolean",
-      "description": "Keep only jobs that publish explicit salary/compensation ranges (supported on Ashby & Lever boards).",
+      "description": "Keep only jobs that publish explicit salary/compensation ranges (Ashby, Lever & Recruitee — 8,300+ live listings).",
       "default": false
     },
     "postedWithinDays": {
@@ -58,6 +71,26 @@
       "description": "Set to 1 for daily new-jobs alerts, 7 for weekly hiring signals, or 0 for all open roles.",
       "default": 0,
       "minimum": 0
+    },
+    "onlyNewJobs": {
+      "title": "Only Return Brand-New Jobs (Stateful KV Store Diff)",
+      "type": "boolean",
+      "description": "Automatically remembers previously seen job IDs in a named Apify Key-Value Store so scheduled daily/hourly runs only output genuinely new openings (zero duplicate alerts).",
+      "default": false
+    },
+    "stateStoreName": {
+      "title": "Key-Value Store Name (for onlyNewJobs)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Persistent Apify Key-Value Store name used when onlyNewJobs is enabled. Use different names to track separate watchlists independently.",
+      "default": "multi-ats-seen-jobs"
+    },
+    "stateKey": {
+      "title": "State Key Inside KV Store (Optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional record key inside stateStoreName (default: 'seen_v2') to separate multiple saved tasks sharing one store.",
+      "default": "seen_v2"
     },
     "sortBy": {
       "title": "Result Ordering",
@@ -86,12 +119,14 @@
       "title": "ATS Platforms to Query",
       "type": "array",
       "editor": "stringList",
-      "description": "Choose any combination of: greenhouse, ashby, lever, smartrecruiters.",
+      "description": "Choose any combination of: greenhouse, ashby, lever, smartrecruiters, workable, recruitee.",
       "prefill": [
         "greenhouse",
         "ashby",
         "lever",
-        "smartrecruiters"
+        "smartrecruiters",
+        "workable",
+        "recruitee"
       ]
     },
     "keywords": {
@@ -118,14 +153,14 @@
     "includeDescription": {
       "title": "Include Full Job Description (where supported)",
       "type": "boolean",
-      "description": "Include clean plain-text job description for Greenhouse, Ashby, and Lever.",
+      "description": "Include clean plain-text job description for Greenhouse, Ashby, Lever, Workable, and Recruitee.",
       "default": false
     },
     "greenhouseCompanies": {
       "title": "Extra / Custom Greenhouse Slugs",
       "type": "array",
       "editor": "stringList",
-      "description": "Add custom Greenhouse board slugs or URLs (merged with preset, or scanned alone when preset='custom').",
+      "description": "Add custom Greenhouse board slugs or URLs (e.g. 'stripe', 'anthropic').",
       "prefill": []
     },
     "ashbyCompanies": {
@@ -147,6 +182,20 @@
       "type": "array",
       "editor": "stringList",
       "description": "Add custom SmartRecruiters company identifiers (e.g. 'Canva', 'Wise', 'ServiceNow').",
+      "prefill": []
+    },
+    "workableCompanies": {
+      "title": "Extra / Custom Workable Slugs or URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Add custom Workable company slugs or URLs (e.g. 'huggingface', 'epignosis', 'https://apply.workable.com/huggingface').",
+      "prefill": []
+    },
+    "recruiteeCompanies": {
+      "title": "Extra / Custom Recruitee Subdomains or URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Add custom Recruitee subdomains or URLs (e.g. 'bunq', 'fastned', 'https://bunq.recruitee.com').",
       "prefill": []
     }
   }

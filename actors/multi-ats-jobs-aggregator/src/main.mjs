@@ -1,25 +1,47 @@
-import { initRuntime, getInput, pushItems, setSummary, logInfo, logWarn, getLocalItems, exitRuntime } from './lib/runtime.mjs';
+import {
+    initRuntime,
+    getInput,
+    pushItems,
+    setSummary,
+    getNamedStoreValue,
+    setNamedStoreValue,
+    logInfo,
+    logWarn,
+    getLocalItems,
+    exitRuntime,
+} from './lib/runtime.mjs';
 import { mapWithConcurrency } from './lib/http.mjs';
 import {
-    COMPANY_PRESETS,
-    fetchGreenhouseBoard,
-    fetchAshbyBoard,
-    fetchLeverBoard,
-    fetchSmartRecruitersBoard,
+    fetchAtsBoard,
+    detectAtsFromDomain,
     matchesFilters,
 } from './lib/ats-adapters.mjs';
+import { PRESETS_V2 } from './lib/ats-directory.mjs';
+
+const ALL_SOURCES = ['greenhouse', 'ashby', 'lever', 'smartrecruiters', 'workable', 'recruitee'];
+const SALARY_CAPABLE_SOURCES = new Set(['ashby', 'lever', 'recruitee']);
+const MAX_STORED_SEEN_IDS = 100000;
 
 await initRuntime();
 
 const input = await getInput();
-const allowed = new Set(['greenhouse', 'ashby', 'lever', 'smartrecruiters']);
+const allowed = new Set(ALL_SOURCES);
 let sources = (Array.isArray(input.sources) && input.sources.length > 0
     ? input.sources
-    : ['greenhouse', 'ashby', 'lever', 'smartrecruiters']
+    : ALL_SOURCES
 ).map((s) => String(s).toLowerCase().trim()).filter((s) => allowed.has(s));
+
+if (sources.length === 0) sources = [...ALL_SOURCES];
 
 const maxItems = Math.max(1, Number(input.maxItems) || 200);
 const includeDescription = Boolean(input.includeDescription);
+const onlyNewJobs = Boolean(input.onlyNewJobs);
+const stateStoreName = typeof input.stateStoreName === 'string' && input.stateStoreName.trim()
+    ? input.stateStoreName.trim().replace(/[^a-zA-Z0-9-]/g, '-').slice(0, 63)
+    : 'multi-ats-seen-jobs';
+const stateKey = typeof input.stateKey === 'string' && input.stateKey.trim()
+    ? input.stateKey.trim().replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 64)
+    : 'seen_v2';
 
 const queryTokens = typeof input.searchQuery === 'string' && input.searchQuery.trim()
     ? input.searchQuery.split(',').map((s) => s.trim()).filter(Boolean)
@@ -39,10 +61,10 @@ const filters = {
     postedWithinDays: Number(input.postedWithinDays) || 0,
 };
 
-// Only Ashby & Lever publish structured compensation tiers in public endpoints;
-// skipping Greenhouse/SmartRecruiters when hasSalaryOnly=true saves 65+ requests & RAM.
+// Only Ashby, Lever & Recruitee publish structured compensation fields in public endpoints;
+// skipping Greenhouse/SmartRecruiters/Workable when hasSalaryOnly=true saves 300+ requests & RAM.
 if (filters.hasSalaryOnly) {
-    sources = sources.filter((s) => s === 'ashby' || s === 'lever');
+    sources = sources.filter((s) => SALARY_CAPABLE_SOURCES.has(s));
 }
 
 const customByAts = {
@@ -50,27 +72,67 @@ const customByAts = {
     ashby: Array.isArray(input.ashbyCompanies) ? input.ashbyCompanies.filter(Boolean) : [],
     lever: Array.isArray(input.leverCompanies) ? input.leverCompanies.filter(Boolean) : [],
     smartrecruiters: Array.isArray(input.smartrecruitersCompanies) ? input.smartrecruitersCompanies.filter(Boolean) : [],
+    workable: Array.isArray(input.workableCompanies) ? input.workableCompanies.filter(Boolean) : [],
+    recruitee: Array.isArray(input.recruiteeCompanies) ? input.recruiteeCompanies.filter(Boolean) : [],
 };
-const hasCustomBoards = Object.values(customByAts).some((arr) => arr.length > 0);
 
+const companyDomains = Array.isArray(input.companyDomains)
+    ? [...new Set(input.companyDomains.map((d) => String(d || '').trim()).filter(Boolean))]
+    : [];
+
+// Auto-detect ATS boards from company domains / career URLs
+const detectedBoards = [];
+const failedDomains = [];
+if (companyDomains.length > 0) {
+    logInfo(`Auto-detecting ATS platforms for ${companyDomains.length} company domains/URLs...`);
+    const detResults = await mapWithConcurrency(companyDomains, 6, (dom) => detectAtsFromDomain(dom, ALL_SOURCES));
+    for (const det of detResults) {
+        if (det.detected && det.ats && det.slug) {
+            detectedBoards.push(det);
+            if (!customByAts[det.ats]) customByAts[det.ats] = [];
+            customByAts[det.ats].push(det.slug);
+        } else {
+            failedDomains.push(det.input);
+            logWarn(`Could not auto-detect supported ATS for domain: ${det.input}`);
+        }
+    }
+    logInfo(`Auto-detected ${detectedBoards.length}/${companyDomains.length} ATS boards`, {
+        detected: detectedBoards.map((d) => `${d.input} -> ${d.ats}:${d.slug} (${d.method})`),
+    });
+}
+
+const hasCustomBoards = Object.values(customByAts).some((arr) => arr.length > 0);
 const rawPreset = typeof input.companyPreset === 'string' ? input.companyPreset.trim() : '';
 let activePreset = 'custom';
-if (rawPreset && rawPreset !== 'custom' && COMPANY_PRESETS[rawPreset]) {
+if (rawPreset && rawPreset !== 'custom' && PRESETS_V2[rawPreset]) {
     activePreset = rawPreset;
 } else if (!rawPreset && !hasCustomBoards) {
     activePreset = mergedKeywords.length > 0 || filters.hasSalaryOnly || filters.remoteOnly
-        ? 'all-verified-123'
+        ? 'all-verified-735'
         : 'top-ai-tech';
 }
 
-const dedupe = (list) => [...new Set(list.map((s) => String(s).trim()).filter(Boolean))];
-const presetObj = COMPANY_PRESETS[activePreset] || { greenhouse: [], ashby: [], lever: [], smartrecruiters: [] };
+const dedupe = (list) => {
+    const out = [];
+    const seenLow = new Set();
+    for (const raw of list) {
+        const s = String(raw || '').trim();
+        if (!s) continue;
+        const k = s.toLowerCase();
+        if (seenLow.has(k)) continue;
+        seenLow.add(k);
+        out.push(s);
+    }
+    return out;
+};
 
-// Interleave tasks across ATS platforms so heavy Ashby JSON boards never spike heap simultaneously
+const presetObj = PRESETS_V2[activePreset] || {};
+
+// Interleave tasks across ATS platforms so heavy boards never spike heap simultaneously
 const queues = sources.map((ats) => {
     const slugs = activePreset === 'custom'
-        ? dedupe(customByAts[ats])
-        : dedupe([...(presetObj[ats] || []), ...customByAts[ats]]);
+        ? dedupe(customByAts[ats] || [])
+        : dedupe([...(presetObj[ats] || []), ...(customByAts[ats] || [])]);
     return slugs.map((slug) => ({ ats, slug }));
 });
 const tasks = [];
@@ -85,41 +147,72 @@ while (progressed) {
     }
 }
 
-const sortBy = input.sortBy === 'newest' || (input.sortBy !== 'balanced' && filters.postedWithinDays > 0)
+const sortBy = input.sortBy === 'newest' || (input.sortBy !== 'balanced' && (filters.postedWithinDays > 0 || onlyNewJobs))
     ? 'newest'
     : 'balanced';
 
-logInfo('Starting Multi-ATS Jobs Aggregator', {
+// Load previous seen job keys if incremental delta monitoring (`onlyNewJobs`) is enabled
+let prevSeenSet = new Set();
+if (onlyNewJobs) {
+    const prevState = await getNamedStoreValue(stateStoreName, stateKey);
+    if (Array.isArray(prevState?.seenIds)) {
+        prevSeenSet = new Set(prevState.seenIds);
+    }
+    logInfo('Incremental monitoring (onlyNewJobs) enabled', {
+        stateStoreName,
+        stateKey,
+        previouslySeenJobs: prevSeenSet.size,
+    });
+}
+
+logInfo('Starting Multi-ATS Jobs Aggregator v2.0', {
     companyPreset: activePreset,
     sortBy,
     sources,
     boards: tasks.length,
+    autoDetectedDomains: detectedBoards.length,
     keywords: mergedKeywords,
     remoteOnly: filters.remoteOnly,
     hasSalaryOnly: filters.hasSalaryOnly,
     postedWithinDays: filters.postedWithinDays,
+    onlyNewJobs,
     maxItems,
 });
 
 const perBoardCap = Math.max(25, Math.min(150, Math.ceil((maxItems * 2) / Math.max(1, tasks.length))));
-// Immediate in-worker filtering + concurrency 5 + direct node CMD keeps RAM tiny and speed fast
-const concurrency = tasks.length > 20 ? 5 : 6;
-const perBoardRetain = sortBy === 'newest' ? maxItems : Math.min(maxItems, Math.max(10, Math.ceil((maxItems * 2) / Math.max(1, tasks.length)) + 10));
+// Immediate in-worker filtering + tuned concurrency keeps 500+ boards comfortably inside 512MB RAM
+const concurrency = tasks.length > 150 ? 10 : (tasks.length > 25 ? 7 : 6);
+const perBoardRetain = sortBy === 'newest'
+    ? Math.min(maxItems, 200)
+    : Math.min(maxItems, Math.max(8, Math.ceil((maxItems * 2) / Math.max(1, tasks.length)) + 8));
 
 let totalMatched = 0;
+let skippedAlreadySeen = 0;
+const newlyObservedKeys = [];
+
 const results = await mapWithConcurrency(tasks, concurrency, async ({ ats, slug }) => {
-    let res;
-    if (ats === 'greenhouse') res = await fetchGreenhouseBoard(slug, { includeDescription });
-    else if (ats === 'ashby') res = await fetchAshbyBoard(slug, { includeDescription });
-    else if (ats === 'lever') res = await fetchLeverBoard(slug, { includeDescription });
-    else res = await fetchSmartRecruitersBoard(slug, { maxPerCompany: perBoardCap });
+    const res = await fetchAtsBoard(ats, slug, { includeDescription, maxPerCompany: perBoardCap });
     if (!res.ok) {
         logWarn(`Skipped ${ats}:${slug}`, { error: res.error, status: res.status });
         return { ats, ok: false, jobs: [] };
     }
-    // Filter immediately inside the worker so unmatched jobs are garbage-collected right away
-    let matched = res.jobs.filter((j) => matchesFilters(j, filters));
-    totalMatched += matched.length;
+
+    // Filter immediately inside the worker so unmatched/old jobs are garbage-collected right away
+    let matched = [];
+    for (const j of res.jobs) {
+        if (!matchesFilters(j, filters)) continue;
+        totalMatched++;
+        if (onlyNewJobs) {
+            const key = `${j.ats}:${j.companySlug}:${j.jobId}`;
+            if (prevSeenSet.has(key)) {
+                skippedAlreadySeen++;
+                continue;
+            }
+            newlyObservedKeys.push(key);
+        }
+        matched.push(j);
+    }
+
     if (sortBy === 'newest' && matched.length > 1) {
         matched.sort((a, b) => (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0));
     }
@@ -174,15 +267,37 @@ for (let i = 0; i < out.length; i += 50) {
     await pushItems(out.slice(i, i + 50));
 }
 
+// Persist updated seen job keys for incremental monitoring
+let totalStoredSeenIds = prevSeenSet.size;
+if (onlyNewJobs && newlyObservedKeys.length > 0) {
+    const mergedSeen = [...prevSeenSet, ...new Set(newlyObservedKeys)];
+    const trimmed = mergedSeen.length > MAX_STORED_SEEN_IDS
+        ? mergedSeen.slice(mergedSeen.length - MAX_STORED_SEEN_IDS)
+        : mergedSeen;
+    totalStoredSeenIds = trimmed.length;
+    await setNamedStoreValue(stateStoreName, stateKey, {
+        seenIds: trimmed,
+        updatedAt: new Date().toISOString(),
+        lastNewCount: out.length,
+    });
+}
+
 const byAts = {};
 for (const j of out) byAts[j.ats] = (byAts[j.ats] || 0) + 1;
 
 const summary = {
+    version: '2.0',
     companyPreset: activePreset,
     sortBy,
     sources,
     boardsRequested: tasks.length,
     boardsSucceeded: results.filter((r) => r.ok).length,
+    autoDetectedDomains: detectedBoards,
+    undetectedDomains: failedDomains,
+    onlyNewJobs,
+    stateStoreName: onlyNewJobs ? stateStoreName : null,
+    skippedAlreadySeen: onlyNewJobs ? skippedAlreadySeen : 0,
+    totalStoredSeenIds: onlyNewJobs ? totalStoredSeenIds : 0,
     totalMatched,
     totalReturned: out.length,
     byAts,
@@ -196,11 +311,15 @@ if (process.env.APIFY_PRINT_SAMPLE === '1') {
     console.log('__TEST_RESULT__:' + JSON.stringify({
         count: items.length,
         totalMatched,
+        skippedAlreadySeen,
         boardsSucceeded: summary.boardsSucceeded,
+        autoDetected: detectedBoards.length,
         peakMb,
         atsList: Object.keys(byAts).sort(),
         sample: items[0] || null,
     }));
 }
 
-await exitRuntime(`Done: returned ${out.length}/${totalMatched} matched jobs across ${summary.boardsSucceeded}/${summary.boardsRequested} boards (${Object.keys(byAts).join(', ') || 'none'}).`);
+await exitRuntime(
+    `Done: returned ${out.length}/${totalMatched} jobs${onlyNewJobs ? ` (onlyNewJobs, skipped ${skippedAlreadySeen} seen)` : ''} across ${summary.boardsSucceeded}/${summary.boardsRequested} boards (${Object.keys(byAts).join(', ') || 'none'}).`
+);

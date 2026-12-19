@@ -1,23 +1,27 @@
-# FastData Studio — High-Speed HTTP Apify Actors (256 MB RAM, Zero Browser Overhead)
+# FastData Studio — High-Speed HTTP Apify Actors (Zero Browser Overhead)
 
-Lightweight, production-grade **Apify Store Actors** built on **Node.js 22 direct HTTP/JSON/DNS APIs** — zero Playwright/Puppeteer overhead, 256 MB RAM, MCP-ready schemas, and Pay-Per-Event (PPE) pricing up to **6× lower** than browser-based scrapers.
+Lightweight, production-grade **Apify Store Actors** built on **Node.js 22 direct HTTP/JSON/DNS APIs** — zero Playwright/Puppeteer overhead, 128–512 MB RAM, MCP-ready schemas, and Pay-Per-Event (PPE) pricing up to **6× lower** than browser-based scrapers.
+
+> **Free Live Dataset & Explorer:** Browse **4,388 Live Remote Tech & AI Jobs With Published Salaries** (232 companies, median `$216.5k`, searchable web UI + instant CSV download) powered by Multi-ATS v2.0: **[Open Live Explorer](https://nguyenkhoa6112000-design.github.io/apify-factory/)**
 
 ## Live on Apify Store
 
 | Actor | Highlights | Pricing (PPE) | Run on Apify |
 |---|---|---|---|
-| **Multi-ATS Jobs Aggregator API** | Search **28,000+ live jobs & salaries** across **123 pre-verified boards** (Greenhouse, Ashby, Lever, SmartRecruiters) by keyword, remote, salary, or `postedWithinDays` | `$2.00 / 1,000 jobs` | [Run Actor](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api) |
+| **Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs API (v2.0)** | **735 live-verified boards (59,000+ jobs, 8,300+ salaries)** across **6 ATS** (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee) + **Domain Auto-Detect** + stateful `onlyNewJobs` KV diff | `$2.00 / 1,000 jobs` | [Run Actor](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api) |
+| **SmartRecruiters Jobs API Scraper** | Global enterprise boards (Bosch, Canva, Wise, ServiceNow, LVMH...) — **lowest enterprise rate on Store** | `$0.50 / 1,000 jobs` | [Run Actor](https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper) |
 | **Greenhouse Jobs API Scraper** | 50 pre-verified boards (Stripe, Anthropic, Databricks, Figma, Vercel...) or custom slugs, clean JSON | `$1.50 / 1,000 jobs` | [Run Actor](https://apify.com/fastdata-studio/greenhouse-jobs-api-scraper) |
 | **Ashby Jobs & Compensation API Scraper** | 48 pre-verified AI & startup boards (OpenAI, Perplexity, Cognition, Linear, n8n...) with salary bands | `$1.50 / 1,000 jobs` | [Run Actor](https://apify.com/fastdata-studio/ashby-jobs-compensation-api-scraper) |
 | **Lever Jobs API Scraper** | Direct Lever postings JSON API with team, location, workplace & salary range fields | `$1.50 / 1,000 jobs` | [Run Actor](https://apify.com/fastdata-studio/lever-jobs-api-scraper) |
-| **SmartRecruiters Jobs API Scraper** | 15 global enterprise boards (Canva, Wise, ServiceNow, Bosch, LVMH...) or custom company IDs | `$1.50 / 1,000 jobs` | [Run Actor](https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper) |
 
-## Free Automation Templates
-- **n8n Daily Hiring-Signal Workflow:** [`growth/n8n-multi-ats-hiring-signals.json`](growth/n8n-multi-ats-hiring-signals.json) — import directly into n8n to monitor 123 tech/AI companies every morning and send alerts to Slack, Telegram, or Google Sheets.
+## Free Automation Templates & Lead Magnets
+- **Interactive Remote Tech & AI Salary Explorer + CSV (`docs/`):** Free static web app & CSV dataset ready on GitHub Pages.
+- **n8n Zero-Duplicate Daily Hiring-Signal Workflow:** [`growth/n8n-multi-ats-hiring-signals.json`](growth/n8n-multi-ats-hiring-signals.json) — import directly into n8n to monitor **735 tech/AI companies** every morning with `onlyNewJobs: true` and alert Slack, Telegram, or Google Sheets.
 
 ## Full Monorepo Inventory (18 Actors)
-- `shared/`: Shared HTTP/DNS/ATS/AI adapters (`runtime.mjs`, `http.mjs`, 14 adapters).
+- `shared/`: Shared HTTP/DNS/ATS/AI adapters (`runtime.mjs`, `http.mjs`, `ats-directory.mjs`, 14 adapters).
 - `actors/`: 18 standalone Apify Actors (ATS Jobs, Prediction Markets, Luma Events, Substack, Y Combinator, Remote Jobs, Web-to-Markdown AI Reader, Website Contact Extractor, Bulk Email Deliverability Verifier, Google News, Shopify Products, Podcast Directory).
+- `docs/`: Free static Remote Tech & AI Salary Jobs Explorer + CSV (GitHub Pages ready).
 - `scripts/sync-shared.mjs`: Sync shared modules into every Actor (`npm run sync`).
 - `scripts/smoke-test.mjs`: Live end-to-end verification of all Actors (`npm run test:live`).
 - `scripts/generate-icons.mjs`: Pure-Node `256×256` PNG brand icon generator (`assets/icons/`).
