@@ -125,5 +125,5 @@ Every dataset item across all 6 ATS platforms shares the exact same clean JSON s
 ## Need Only One ATS at Even Lower Cost?
 - **SmartRecruiters Enterprise Jobs ($0.50 / 1k — lowest on Store):** [SmartRecruiters Jobs API Scraper](https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper)
 - **Greenhouse ($1.50 / 1k):** [Greenhouse Jobs API Scraper](https://apify.com/fastdata-studio/greenhouse-jobs-api-scraper)
-- **Ashby + Salaries ($1.50 / 1k):** [Ashby Jobs & Compensation API Scraper](https://apify.com/fastdata-studio/ashby-jobs-compensation-api-scraper)
+- **Ashby AI Startups + Salaries ($0.90 / 1k):** [Ashby Jobs & Salaries API Scraper](https://apify.com/fastdata-studio/ashby-jobs-compensation-api-scraper)
 - **Lever ($1.50 / 1k):** [Lever Jobs API Scraper](https://apify.com/fastdata-studio/lever-jobs-api-scraper)

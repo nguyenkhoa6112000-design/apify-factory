@@ -1,27 +1,28 @@
-# Ashby Jobs & Salary Scraper — Fast AI & Startup Career Board API
+# Ashby Jobs & Salaries API Scraper — $0.90 / 1,000 Jobs
 
-Scrape live job listings, salary/compensation ranges, remote flags, and descriptions from Ashby job boards (OpenAI, Linear, Notion, Ramp, Perplexity, Cohere & more) via public JSON API.
+Scrape live job listings, **explicit salary/compensation bands**, remote flags, and full descriptions from Ashby career boards (**OpenAI, Perplexity, Cognition, Harvey, Linear, Notion, Ramp, Cohere, ElevenLabs, Supabase, n8n, Replit, PostHog & any custom company**) via official public JSON API.
 
-Built directly on Ashby's official public JSON job board endpoints — **zero headless browser overhead, ultra-fast 128 MB RAM runs, no proxy failures, and clean AI/MCP-ready JSON output**.
+**$0.90 per 1,000 jobs** · **No Actor Start fee** · **Zero headless browser overhead** · **128–256 MB RAM** · **MCP & n8n ready**
 
-> Includes structured `compensation`, `workplaceType`, and `isRemote` fields directly from Ashby.
+> **Live free sample:** Browse **4,300+ live Remote Tech & AI jobs with verified published salaries** (auto-updated daily + free CSV) powered by our ATS APIs: [Remote Tech & AI Salaries Live Explorer](https://nguyenkhoa6112000-design.github.io/apify-factory/)
 
 ## Why Use This Actor?
 
-- **Direct Public JSON API**: Fast, reliable, and lightweight compared to brittle browser scrapers.
-- **Accepts Slugs or Full URLs**: Pass company slugs (e.g. `openai`) or paste full Ashby career board URLs.
-- **Built-In Curated Directory**: Leave `companies` empty to scan a live, verified list of top companies automatically.
-- **Powerful Filtering**: Filter by keywords, excluded title terms, locations, departments, remote-only, and recency (`postedWithinDays`).
-- **AI Agent & MCP Ready**: Flat, standardized JSON schema ready for Claude MCP, Cursor, n8n, Make, LangChain, and recruiting pipelines.
+- **Direct Public Ashby JSON API (`?includeCompensation=true`):** Extracts structured `compensation`, `workplaceType`, `department`, `team`, `publishedAt`, and `applyUrl` cleanly with zero proxy costs.
+- **Unbeatable $0.90 / 1k Pricing:** Apify's free `$5` credit pulls over **5,500 live AI startup jobs & salary bands**.
+- **Built-In 48 Verified AI & Tech Boards:** Leave `companies` empty to scan 48 pre-verified flagship Ashby boards immediately, or pass custom slugs / full `jobs.ashbyhq.com/...` URLs.
+- **Powerful Filtering:** Filter by `keywords`, `excludeKeywords`, `locations`, `departments`, `remoteOnly`, and `postedWithinDays`.
+- **Need 6 ATS Platforms + 735 Boards + Domain Auto-Detect?** Upgrade to our [Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs API (v2.0)](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api).
 
 ## Input Example
 
 ```json
 {
-  "companies": ["openai","linear","notion","ramp"],
+  "companies": ["openai", "perplexity", "cognition", "harvey", "linear", "ramp", "n8n"],
   "keywords": ["engineer", "ai"],
   "remoteOnly": false,
-  "maxItems": 100
+  "postedWithinDays": 14,
+  "maxItems": 150
 }
 ```
 
@@ -32,28 +33,28 @@ Built directly on Ashby's official public JSON job board endpoints — **zero he
   "ats": "ashby",
   "companySlug": "openai",
   "companyName": "openai",
-  "jobId": "123456",
-  "title": "Senior Software Engineer",
+  "jobId": "c1f8a9...",
+  "title": "Software Engineer, Applied AI",
   "department": "Engineering",
-  "team": "Platform",
+  "team": "Applied AI",
   "location": "San Francisco, CA",
   "country": "United States",
-  "workplaceType": "remote",
+  "workplaceType": "hybrid",
   "employmentType": "FullTime",
-  "compensation": null,
-  "publishedAt": "2026-12-10T14:22:00.000Z",
-  "updatedAt": "2026-12-10T14:22:00.000Z",
-  "jobUrl": "https://example.com/jobs/123456",
-  "applyUrl": "https://example.com/jobs/123456",
+  "compensation": "$245K – $385K • Offers Equity",
+  "publishedAt": "2026-12-15T18:00:00.000Z",
+  "updatedAt": "2026-12-15T18:00:00.000Z",
+  "jobUrl": "https://jobs.ashbyhq.com/openai/...",
+  "applyUrl": "https://jobs.ashbyhq.com/openai/.../application",
   "descriptionText": null,
-  "scrapedAt": "2026-12-15T04:00:00.000Z"
+  "scrapedAt": "2026-12-19T14:00:00.000Z"
 }
 ```
 
 ## Use with AI Agents (MCP) & Automation
 
-- **Claude / Cursor / MCP**: Connect via Apify MCP Server (`https://mcp.apify.com`) and prompt your agent to search live Ashby roles.
-- **n8n / Make / Zapier**: Schedule daily runs with `postedWithinDays: 1` to stream fresh openings into Slack, Airtable, or your CRM.
+- **Claude / Cursor / MCP:** Connect via Apify MCP Server (`https://mcp.apify.com`) and prompt your agent to search live Ashby roles and salary ranges.
+- **n8n / Make / Clay:** Schedule daily runs with `postedWithinDays: 1` to stream fresh startup openings into Slack, Airtable, or your CRM.
 
 ## Data Ethics & Scope
 

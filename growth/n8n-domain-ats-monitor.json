@@ -1,0 +1,86 @@
+{
+  "name": "B2B Target Account Hiring Signals (Auto-Detect ATS From Domains -> Zero-Duplicate Alert)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Auto-Detect ATS From Target Account Domains (6 ATS, Zero Duplicates)\n\nPaste any list of B2B target company domains (e.g. `stripe.com`, `linear.app`, `palantir.com`, `canva.com`, `bunq.com`). No manual ATS slug hunting required!\n\n### Setup (90 seconds)\n1. Open **Auto-Detect & Fetch New Roles (Apify)** and set Header Auth credential `Authorization: Bearer YOUR_APIFY_TOKEN`.\n2. Replace `companyDomains` with your CRM / ABM target account domains and customize `searchQuery` (e.g. `Account Executive, VP Sales, RevOps, AI Engineer`).\n3. `onlyNewJobs: true` persists seen jobs in Apify Key-Value Store so you never get duplicate Slack/CRM alerts.\n4. Attach Slack, HubSpot, Clay webhook, or Google Sheets to the final node.\n\nActor: https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api ($2/1k, zero browser/proxy).",
+        "height": 340,
+        "width": 470,
+        "color": 4
+      },
+      "id": "note-domain-guide",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 80]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24,
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "trigger-daily-0900",
+      "name": "Daily Account Check (09:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 480]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/fastdata-studio~multi-ats-jobs-aggregator-api/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companyPreset\": \"custom\",\n  \"companyDomains\": [\n    \"stripe.com\",\n    \"linear.app\",\n    \"palantir.com\",\n    \"canva.com\",\n    \"bunq.com\"\n  ],\n  \"searchQuery\": \"Account Executive, Sales, Revenue Operations, AI Engineer\",\n  \"excludeKeywords\": [\"Intern\", \"Internship\"],\n  \"onlyNewJobs\": true,\n  \"stateStoreName\": \"b2b-target-accounts-seen\",\n  \"sortBy\": \"newest\",\n  \"maxItems\": 100\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-autodetect-ats",
+      "name": "Auto-Detect & Fetch New Roles (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [470, 480]
+    },
+    {
+      "parameters": {
+        "jsCode": "const jobs = $input.all().map((i) => i.json).filter((j) => j.title && j.jobUrl);\nif (!jobs.length) {\n  return [{ json: { newSignals: 0, message: 'No new target-account hiring signals today.' } }];\n}\nconst grouped = {};\nfor (const j of jobs) {\n  const co = j.companyName || j.companySlug;\n  if (!grouped[co]) grouped[co] = [];\n  grouped[co].push(j);\n}\nconst lines = Object.entries(grouped).map(([co, list]) => {\n  const roles = list.slice(0, 5).map((r) => `  - ${r.title}${r.compensation ? ' (' + r.compensation + ')' : ''} — ${r.jobUrl}`).join('\\n');\n  return `**${co}** (${list[0].ats}, ${list.length} new roles):\\n${roles}`;\n});\nreturn [{\n  json: {\n    newSignals: jobs.length,\n    accountsHiring: Object.keys(grouped).length,\n    message: `New B2B Account Hiring Signals (${jobs.length} roles across ${Object.keys(grouped).length} accounts):\\n\\n` + lines.join('\\n\\n'),\n    generatedAt: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "code-group-by-account",
+      "name": "Group Buying Signals By Account",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [760, 480]
+    }
+  ],
+  "connections": {
+    "Daily Account Check (09:00)": {
+      "main": [[{ "node": "Auto-Detect & Fetch New Roles (Apify)", "type": "main", "index": 0 }]]
+    },
+    "Auto-Detect & Fetch New Roles (Apify)": {
+      "main": [[{ "node": "Group Buying Signals By Account", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "2.0.0",
+  "tags": [{ "name": "apify" }, { "name": "gtm" }, { "name": "b2b-sales" }, { "name": "hiring-signals" }]
+}
