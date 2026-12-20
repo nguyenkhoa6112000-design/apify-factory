@@ -8,7 +8,7 @@ Lightweight, production-grade **Apify Store Actors** built on **Node.js 22 direc
 
 | Actor | Highlights | Pricing (PPE) | Run on Apify |
 |---|---|---|---|
-| **Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs API (v2.0)** | **735 live-verified boards (59,000+ jobs, 8,300+ salaries)** across **6 ATS** (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee) + **Domain Auto-Detect** + stateful `onlyNewJobs` KV diff | `$2.00 / 1,000 jobs` | [Run Actor](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api) |
+| **Workday, Greenhouse, Ashby, Lever, Workable & Multi-ATS API (v2.1)** | **750 live-verified boards (71,900+ jobs, 8,300+ salaries)** across **7 ATS** (incl. Fortune 500 **Workday**: NVIDIA, Salesforce, Capital One, Boeing, Intel...) + **Domain Auto-Detect** + stateful `onlyNewJobs` KV diff | `$1.00 / 1,000 jobs` | [Run Actor](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api) |
 | **SmartRecruiters Jobs API Scraper** | Global enterprise boards (Bosch, Canva, Wise, ServiceNow, LVMH...) — **lowest enterprise rate on Store** | `$0.50 / 1,000 jobs` | [Run Actor](https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper) |
 | **Greenhouse Jobs API Scraper** | 50 pre-verified boards (Stripe, Anthropic, Databricks, Figma, Vercel...) or custom slugs, clean JSON | `$1.50 / 1,000 jobs` | [Run Actor](https://apify.com/fastdata-studio/greenhouse-jobs-api-scraper) |
 | **Ashby Jobs & Salaries API Scraper** | 48 pre-verified AI & startup boards (OpenAI, Perplexity, Cognition, Harvey, Linear, n8n...) with explicit salary bands | `$0.90 / 1,000 jobs` | [Run Actor](https://apify.com/fastdata-studio/ashby-jobs-compensation-api-scraper) |

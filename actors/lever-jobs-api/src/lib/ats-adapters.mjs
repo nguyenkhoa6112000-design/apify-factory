@@ -1,6 +1,23 @@
 import { fetchJson, fetchText, stripHtml, normalizeSlug } from './http.mjs';
 
 export const DEFAULT_SLUGS = {
+    workday: [
+        'https://capitalone.wd12.myworkdayjobs.com/Capital_One',
+        'https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite',
+        'https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs',
+        'https://salesforce.wd12.myworkdayjobs.com/External_Career_Site',
+        'https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS',
+        'https://wd1.myworkdaysite.com/recruiting/fmr/FidelityCareers',
+        'https://intel.wd1.myworkdayjobs.com/External',
+        'https://nike.wd1.myworkdayjobs.com/nke',
+        'https://broadcom.wd1.myworkdayjobs.com/External_Career',
+        'https://pfizer.wd1.myworkdayjobs.com/PfizerCareers',
+        'https://paypal.wd1.myworkdayjobs.com/jobs',
+        'https://mastercard.wd1.myworkdayjobs.com/CorporateCareers',
+        'https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional',
+        'https://wd1.myworkdaysite.com/recruiting/snapchat/snap',
+        'https://sonyglobal.wd1.myworkdayjobs.com/SonyGlobalCareers',
+    ],
     greenhouse: [
         'andurilindustries', 'databricks', 'stripe', 'anthropic', 'cloudflare',
         'mongodb', 'datadog', 'okta', 'waymo', 'samsara',
@@ -493,7 +510,172 @@ export async function fetchRecruiteeBoard(rawSlug, { includeDescription = false 
     return { slug, ok: true, jobs };
 }
 
+const workdayClusterChains = new Map();
+const workdayClusterLastAt = new Map();
+
+export function parseWorkdayBoardUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return null;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return null;
+    try {
+        const u = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
+        const host = u.hostname.toLowerCase();
+        const parts = u.pathname.split('/').filter(Boolean);
+        if (host.endsWith('.myworkdayjobs.com')) {
+            const hostParts = host.split('.');
+            const tenant = hostParts[0];
+            const cluster = hostParts[1] || 'wd1';
+            const cleanParts = parts.filter((p) => !/^[a-z]{2}(?:-[a-z]{2})?$/i.test(p));
+            // Accept both .../wday/cxs/{tenant}/{site}/jobs and .../{site}
+            let site = cleanParts[0];
+            if (cleanParts[0] === 'wday' && cleanParts[1] === 'cxs' && cleanParts[3]) {
+                site = cleanParts[3];
+            }
+            if (tenant && site) {
+                return {
+                    origin: u.origin,
+                    cluster,
+                    tenant,
+                    site,
+                    boardUrl: `${u.origin}/${site}`,
+                    apiUrl: `${u.origin}/wday/cxs/${encodeURIComponent(tenant)}/${encodeURIComponent(site)}/jobs`,
+                };
+            }
+        }
+        if (host.endsWith('.myworkdaysite.com') && parts[0] === 'recruiting' && parts[1] && parts[2]) {
+            const cluster = host.split('.')[0] || 'wd1';
+            const tenant = parts[1];
+            const site = parts[2];
+            return {
+                origin: u.origin,
+                cluster,
+                tenant,
+                site,
+                boardUrl: `${u.origin}/recruiting/${tenant}/${site}`,
+                apiUrl: `${u.origin}/wday/cxs/${encodeURIComponent(tenant)}/${encodeURIComponent(site)}/jobs`,
+            };
+        }
+    } catch {
+        return null;
+    }
+    return null;
+}
+
+function parseWorkdayPostedOn(text) {
+    if (!text || typeof text !== 'string') return null;
+    const s = text.toLowerCase();
+    const now = Date.now();
+    if (s.includes('today')) return new Date(now).toISOString();
+    if (s.includes('yesterday')) return new Date(now - 86400 * 1000).toISOString();
+    const m = s.match(/(\d+)\+?\s*day/);
+    if (m) return new Date(now - Number(m[1]) * 86400 * 1000).toISOString();
+    return null;
+}
+
+export async function fetchWorkdayBoard(rawBoardUrl, { maxPerCompany = 100, searchText = '' } = {}) {
+    const parsed = parseWorkdayBoardUrl(rawBoardUrl);
+    if (!parsed) return { slug: rawBoardUrl, ok: false, jobs: [], error: 'invalid_workday_url' };
+
+    const jobs = [];
+    const pageSize = 20; // Workday wday/cxs enforces max limit=20 per request
+    const maxPages = Math.min(25, Math.ceil(Math.max(1, maxPerCompany) / pageSize));
+    let offset = 0;
+    const nowIso = new Date().toISOString();
+
+    for (let page = 0; page < maxPages && jobs.length < maxPerCompany; page++) {
+        // Gentle per-cluster spacing (250ms) prevents shared wd1/wd3/wd5 429 throttling
+        const prev = workdayClusterChains.get(parsed.cluster) || Promise.resolve();
+        await new Promise((resolve) => {
+            const next = prev.then(async () => {
+                const last = workdayClusterLastAt.get(parsed.cluster) || 0;
+                const wait = Math.max(0, 250 - (Date.now() - last));
+                if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+                workdayClusterLastAt.set(parsed.cluster, Date.now());
+                resolve();
+            });
+            workdayClusterChains.set(parsed.cluster, next);
+        });
+
+        let data = null;
+        let lastStatus = 0;
+        let lastError = null;
+        for (let attempt = 0; attempt <= 2; attempt++) {
+            try {
+                const res = await fetch(parsed.apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json',
+                        Origin: parsed.origin,
+                        Referer: parsed.boardUrl,
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                    },
+                    body: JSON.stringify({
+                        appliedFacets: {},
+                        limit: pageSize,
+                        offset,
+                        searchText: searchText || '',
+                    }),
+                    signal: AbortSignal.timeout(12000),
+                });
+                lastStatus = res.status;
+                if (res.status === 429 || res.status >= 500) {
+                    await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+                    continue;
+                }
+                if (!res.ok) break;
+                data = await res.json();
+                break;
+            } catch (err) {
+                lastError = err?.message || 'workday_fetch_failed';
+                if (attempt < 2) await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+            }
+        }
+
+        if (!data || !Array.isArray(data.jobPostings)) {
+            if (page === 0) return { slug: parsed.tenant, ok: false, jobs: [], status: lastStatus, error: lastError || `http_${lastStatus}` };
+            break;
+        }
+        const batch = data.jobPostings;
+        if (batch.length === 0) break;
+
+        for (const j of batch) {
+            const extPath = j.externalPath || '';
+            const fullUrl = extPath ? `${parsed.boardUrl}${extPath.startsWith('/') ? '' : '/'}${extPath}` : parsed.boardUrl;
+            const jobId = (Array.isArray(j.bulletFields) && j.bulletFields[0]) ? String(j.bulletFields[0]) : (extPath || `${parsed.tenant}-${j.title}`);
+            const location = j.locationsText || '';
+            const postedIso = parseWorkdayPostedOn(j.postedOn);
+            jobs.push({
+                ats: 'workday',
+                companySlug: parsed.tenant,
+                companyName: parsed.tenant,
+                jobId,
+                title: j.title || '',
+                department: null,
+                team: null,
+                location,
+                country: null,
+                workplaceType: detectWorkplace(`${location} ${extPath}`, false, ''),
+                employmentType: null,
+                compensation: null,
+                publishedAt: postedIso,
+                updatedAt: postedIso,
+                jobUrl: fullUrl,
+                applyUrl: fullUrl,
+                descriptionText: null,
+                scrapedAt: nowIso,
+            });
+            if (jobs.length >= maxPerCompany) break;
+        }
+        offset += batch.length;
+        if (offset >= (data.total || 0)) break;
+    }
+
+    return { slug: parsed.tenant, ok: true, jobs };
+}
+
 export async function fetchAtsBoard(ats, slug, opts = {}) {
+    if (ats === 'workday') return fetchWorkdayBoard(slug, opts);
     if (ats === 'greenhouse') return fetchGreenhouseBoard(slug, opts);
     if (ats === 'ashby') return fetchAshbyBoard(slug, opts);
     if (ats === 'lever') return fetchLeverBoard(slug, opts);
@@ -504,6 +686,8 @@ export async function fetchAtsBoard(ats, slug, opts = {}) {
 }
 
 const ATS_URL_PATTERNS = [
+    { ats: 'workday', re: /(https?:\/\/[a-zA-Z0-9-]+\.wd\d+\.myworkdayjobs\.com\/(?:[a-z]{2}(?:-[A-Z]{2})?\/)?[a-zA-Z0-9_-]{1,80})/i },
+    { ats: 'workday', re: /(https?:\/\/wd\d+\.myworkdaysite\.com\/recruiting\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-]{1,80})/i },
     { ats: 'greenhouse', re: /https?:\/\/(?:job-boards|boards)\.greenhouse\.io\/(?:embed\/job_board(?:\/js)?\?for=|v1\/boards\/)?([a-zA-Z0-9_-]{2,64})/i },
     { ats: 'greenhouse', re: /https?:\/\/boards-api\.greenhouse\.io\/v1\/boards\/([a-zA-Z0-9_-]{2,64})/i },
     { ats: 'ashby', re: /https?:\/\/jobs\.ashbyhq\.com\/([a-zA-Z0-9_.-]{2,64})/i },
@@ -560,6 +744,10 @@ async function quickProbeBoard(ats, slug) {
         const r = await fetchJson(`https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?limit=1&offset=0`, opts);
         return r.ok && Array.isArray(r.data?.content) && r.data.content.length > 0 ? { ats, slug, count: r.data.totalFound || r.data.content.length } : null;
     }
+    if (ats === 'workday') {
+        const res = await fetchWorkdayBoard(slug, { maxPerCompany: 5 });
+        return res.ok && res.jobs.length > 0 ? { ats, slug, count: res.jobs.length } : null;
+    }
     return null;
 }
 
@@ -570,7 +758,7 @@ async function quickProbeBoard(ats, slug) {
  *  2) Parallel probe of derived slug candidates across all 6 ATS APIs (~300ms)
  *  3) Career page HTML / redirect scan (/careers, /jobs, careers.<domain>) fallback
  */
-export async function detectAtsFromDomain(rawInput, allowedSources = ['greenhouse', 'ashby', 'lever', 'smartrecruiters', 'workable', 'recruitee']) {
+export async function detectAtsFromDomain(rawInput, allowedSources = ['workday', 'greenhouse', 'ashby', 'lever', 'smartrecruiters', 'workable', 'recruitee']) {
     const raw = String(rawInput || '').trim();
     if (!raw) return { input: raw, detected: false };
 

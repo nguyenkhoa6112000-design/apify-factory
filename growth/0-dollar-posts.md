@@ -68,14 +68,13 @@ You can hit 6 major ATS JSON APIs directly (**Greenhouse, Ashby, Lever, SmartRec
   1. **No more slug hunting:** pass raw company domains (`stripe.com`, `linear.app`, `canva.com`, `bunq.com`) and auto-detect which ATS they run.
   2. **Zero duplicate morning alerts:** stateful `onlyNewJobs: true` uses an Apify Key-Value Store to diff against previous runs automatically.
 
-**Free resources (no email gate):**
-- Live sample explorer + CSV of **4,388 remote jobs with verified salaries**: https://nguyenkhoa6112000-design.github.io/apify-factory/
-- Free n8n workflow JSON (import directly): https://nguyenkhoa6112000-design.github.io/apify-factory/n8n-multi-ats-hiring-signals.json
-- Hosted pure-HTTP engine ($2/1k flat, no start fee — Apify's free $5 tier covers 2,500 jobs/mo): https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api
+**Free resources (no email gate, 100% open GitHub Pages + repo):**
+- Live daily-refreshed explorer + CSV of **4,388 remote jobs with verified salaries**: https://nguyenkhoa6112000-design.github.io/apify-factory/
+- Free n8n workflow JSONs (Domain Auto-Detect + 735-Board Daily Monitor): https://github.com/nguyenkhoa6112000-design/apify-factory/tree/main/growth
 
-Also dropped our standalone **SmartRecruiters Enterprise Jobs API** (Bosch, Canva, Wise, ServiceNow, LVMH...) to **$0.50 / 1,000 jobs** if you only need enterprise SmartRecruiters feeds.
+*(Note: Keep zero `apify.com` links directly in Reddit/Discourse community posts to avoid automated commercial-host spam filters — visitors click through naturally from the GitHub Pages explorer and repo README!)*
 
-Happy to share the exact ATS JSON URLs if you prefer self-hosting the script too!
+Happy to share the exact ATS JSON URLs or domain-detection regexes if you prefer self-hosting the script too!
 ```
 
 ---

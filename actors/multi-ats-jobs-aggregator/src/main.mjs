@@ -18,7 +18,7 @@ import {
 } from './lib/ats-adapters.mjs';
 import { PRESETS_V2 } from './lib/ats-directory.mjs';
 
-const ALL_SOURCES = ['greenhouse', 'ashby', 'lever', 'smartrecruiters', 'workable', 'recruitee'];
+const ALL_SOURCES = ['workday', 'greenhouse', 'ashby', 'lever', 'smartrecruiters', 'workable', 'recruitee'];
 const SALARY_CAPABLE_SOURCES = new Set(['ashby', 'lever', 'recruitee']);
 const MAX_STORED_SEEN_IDS = 100000;
 
@@ -68,6 +68,7 @@ if (filters.hasSalaryOnly) {
 }
 
 const customByAts = {
+    workday: Array.isArray(input.workdayCompanies) ? input.workdayCompanies.filter(Boolean) : [],
     greenhouse: Array.isArray(input.greenhouseCompanies) ? input.greenhouseCompanies.filter(Boolean) : [],
     ashby: Array.isArray(input.ashbyCompanies) ? input.ashbyCompanies.filter(Boolean) : [],
     lever: Array.isArray(input.leverCompanies) ? input.leverCompanies.filter(Boolean) : [],
@@ -108,7 +109,7 @@ if (rawPreset && rawPreset !== 'custom' && PRESETS_V2[rawPreset]) {
     activePreset = rawPreset;
 } else if (!rawPreset && !hasCustomBoards) {
     activePreset = mergedKeywords.length > 0 || filters.hasSalaryOnly || filters.remoteOnly
-        ? 'all-verified-735'
+        ? 'all-verified-750'
         : 'top-ai-tech';
 }
 
@@ -165,7 +166,7 @@ if (onlyNewJobs) {
     });
 }
 
-logInfo('Starting Multi-ATS Jobs Aggregator v2.0', {
+logInfo('Starting Multi-ATS Jobs Aggregator v2.1', {
     companyPreset: activePreset,
     sortBy,
     sources,
@@ -191,7 +192,8 @@ let skippedAlreadySeen = 0;
 const newlyObservedKeys = [];
 
 const results = await mapWithConcurrency(tasks, concurrency, async ({ ats, slug }) => {
-    const res = await fetchAtsBoard(ats, slug, { includeDescription, maxPerCompany: perBoardCap });
+    const workdaySearch = ats === 'workday' && mergedKeywords.length === 1 ? mergedKeywords[0] : '';
+    const res = await fetchAtsBoard(ats, slug, { includeDescription, maxPerCompany: perBoardCap, searchText: workdaySearch });
     if (!res.ok) {
         logWarn(`Skipped ${ats}:${slug}`, { error: res.error, status: res.status });
         return { ats, ok: false, jobs: [] };
@@ -286,7 +288,7 @@ const byAts = {};
 for (const j of out) byAts[j.ats] = (byAts[j.ats] || 0) + 1;
 
 const summary = {
-    version: '2.0',
+    version: '2.1',
     companyPreset: activePreset,
     sortBy,
     sources,

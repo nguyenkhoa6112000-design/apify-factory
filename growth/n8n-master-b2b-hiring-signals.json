@@ -1,0 +1,320 @@
+{
+  "name": "Automated B2B Target-Account Hiring Signals & Salary Alerts (6 ATS, Zero Duplicates)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nThis workflow monitors target B2B accounts or 735+ pre-verified tech & AI companies every morning for fresh job openings across **Greenhouse, Ashby, Lever, SmartRecruiters, Workable, and Recruitee** using direct public ATS JSON APIs (no browser scraping or proxies).\n\n1. **Daily Schedule & Config:** Triggers every weekday morning and loads your target company domains (e.g. `stripe.com`, `linear.app`, `canva.com`, `bunq.com`), target role keywords, and salary preferences.\n2. **Auto-Detect ATS & Stateful Diff:** Calls the pure-HTTP Multi-ATS Jobs API with `onlyNewJobs: true`, automatically detecting each domain's ATS platform and comparing against a persistent Key-Value Store so only genuinely new postings pass through.\n3. **Filter, Group & Alert:** Removes empty/intern rows, checks that at least one brand-new role matched, formats a clean account-grouped hiring digest (including explicit salary bands), logs every new job row to Google Sheets, and sends an instant Slack alert.\n\n### Setup\n1. Create a free or paid Apify account and copy your API token (`Settings -> API & Integrations`).\n2. In **Fetch New ATS Roles (HTTP)**, add a Header Auth credential: Name `Authorization`, Value `Bearer YOUR_APIFY_TOKEN`.\n3. Open **Set Target Accounts & Filters** and replace `companyDomains` and `searchQuery` with your ICP accounts and buying-intent titles.\n4. Connect your **Slack** channel and **Google Sheets** spreadsheet credentials in the final delivery nodes, then toggle the workflow Active.\n\n### Customization\n- Switch `companyPreset` from `custom` to `all-verified-735` or `salary-transparent` to scan pre-verified directories without entering domains.\n- Set `hasSalaryOnly: true` and `remoteOnly: true` for remote compensation tracking.\n- Swap Slack/Google Sheets for HubSpot, Clay webhook, Telegram, or Notion.",
+        "height": 640,
+        "width": 520,
+        "color": 3
+      },
+      "id": "note-overview-yellow",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [60, 40]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Schedule & Target Config\nRuns every weekday at 08:30 and defines your target company domains, buying-intent role keywords, and dedup store name.",
+        "height": 290,
+        "width": 520,
+        "color": 7
+      },
+      "id": "note-stage-1",
+      "name": "Stage 1 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [640, 200]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Auto-Detect ATS & Pull New Roles\nAuto-detects Greenhouse, Ashby, Lever, SmartRecruiters, Workable, or Recruitee per domain and returns only unseen jobs (`onlyNewJobs`).",
+        "height": 290,
+        "width": 520,
+        "color": 7
+      },
+      "id": "note-stage-2",
+      "name": "Stage 2 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1200, 200]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Score, Group & Route Signals\nVerifies at least one fresh job exists, groups buying signals per company account, and logs structured rows alongside a Slack digest.",
+        "height": 420,
+        "width": 780,
+        "color": 7
+      },
+      "id": "note-stage-3",
+      "name": "Stage 3 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1760, 140]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "node-schedule-trigger",
+      "name": "Weekday Morning Trigger (08:30)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [680, 320]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-preset",
+              "name": "companyPreset",
+              "value": "custom",
+              "type": "string"
+            },
+            {
+              "id": "cfg-domains",
+              "name": "companyDomains",
+              "value": "={{ [\"stripe.com\", \"linear.app\", \"palantir.com\", \"canva.com\", \"bunq.com\"] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-query",
+              "name": "searchQuery",
+              "value": "AI Engineer, Machine Learning, Account Executive, Revenue Operations",
+              "type": "string"
+            },
+            {
+              "id": "cfg-exclude",
+              "name": "excludeKeywords",
+              "value": "={{ [\"Intern\", \"Internship\"] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-store",
+              "name": "stateStoreName",
+              "value": "n8n-b2b-hiring-signals-seen",
+              "type": "string"
+            },
+            {
+              "id": "cfg-max",
+              "name": "maxItems",
+              "value": 150,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-set-config",
+      "name": "Set Target Accounts & Filters",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [940, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/fastdata-studio~multi-ats-jobs-aggregator-api/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ companyPreset: $json.companyPreset, companyDomains: $json.companyDomains, searchQuery: $json.searchQuery, excludeKeywords: $json.excludeKeywords, onlyNewJobs: true, stateStoreName: $json.stateStoreName, sortBy: 'newest', maxItems: $json.maxItems }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "node-http-fetch",
+      "name": "Fetch New ATS Roles (HTTP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1260, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-valid-title",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "cond-valid-url",
+              "leftValue": "={{ $json.jobUrl }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-filter-valid",
+      "name": "Filter Valid Job Postings",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [1520, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const jobs = $input.all().map((item) => item.json);\nif (jobs.length === 0) {\n  return [{ json: { hasNewRoles: false, totalNewRoles: 0, accountsHiring: 0, slackText: '' } }];\n}\n\nconst grouped = {};\nfor (const job of jobs) {\n  const company = job.companyName || job.companySlug || 'Unknown';\n  if (!grouped[company]) grouped[company] = [];\n  grouped[company].push(job);\n}\n\nconst sections = Object.entries(grouped).map(([company, roles]) => {\n  const ats = roles[0].ats || 'ats';\n  const lines = roles.slice(0, 6).map((r) => {\n    const salary = r.compensation ? ` | ${r.compensation}` : '';\n    const workplace = r.workplaceType && r.workplaceType !== 'unspecified' ? ` [${r.workplaceType}]` : '';\n    return `• <${r.jobUrl}|${r.title}>${workplace}${salary} — ${r.location || 'Unspecified'}`;\n  });\n  const extra = roles.length > 6 ? `\\n  _+${roles.length - 6} more roles_` : '';\n  return `*${company}* (${ats} — ${roles.length} new)\\n${lines.join('\\n')}${extra}`;\n});\n\nreturn [{\n  json: {\n    hasNewRoles: true,\n    totalNewRoles: jobs.length,\n    accountsHiring: Object.keys(grouped).length,\n    slackText: `:radar: *Daily B2B Hiring Signals* — ${jobs.length} brand-new roles across ${Object.keys(grouped).length} target accounts\\n\\n${sections.join('\\n\\n')}`,\n    generatedAt: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "node-format-digest",
+      "name": "Group Signals & Build Slack Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1820, 240]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-has-new",
+              "leftValue": "={{ $json.hasNewRoles }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-if-new-roles",
+      "name": "Only Alert If New Roles Found",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [2060, 240]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#hiring-signals"
+        },
+        "text": "={{ $json.slackText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "node-slack-alert",
+      "name": "Send Account Hiring Digest (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [2320, 220]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_YOUR_SPREADSHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "HiringSignals"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ScrapedAt": "={{ $json.scrapedAt }}",
+            "ATS": "={{ $json.ats }}",
+            "Company": "={{ $json.companyName }}",
+            "Title": "={{ $json.title }}",
+            "Department": "={{ $json.department }}",
+            "Location": "={{ $json.location }}",
+            "Workplace": "={{ $json.workplaceType }}",
+            "Compensation": "={{ $json.compensation }}",
+            "PublishedAt": "={{ $json.publishedAt }}",
+            "JobURL": "={{ $json.jobUrl }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "node-sheets-log",
+      "name": "Log Each New Role (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1820, 420]
+    }
+  ],
+  "connections": {
+    "Weekday Morning Trigger (08:30)": {
+      "main": [[{ "node": "Set Target Accounts & Filters", "type": "main", "index": 0 }]]
+    },
+    "Set Target Accounts & Filters": {
+      "main": [[{ "node": "Fetch New ATS Roles (HTTP)", "type": "main", "index": 0 }]]
+    },
+    "Fetch New ATS Roles (HTTP)": {
+      "main": [[{ "node": "Filter Valid Job Postings", "type": "main", "index": 0 }]]
+    },
+    "Filter Valid Job Postings": {
+      "main": [[
+        { "node": "Group Signals & Build Slack Digest", "type": "main", "index": 0 },
+        { "node": "Log Each New Role (Google Sheets)", "type": "main", "index": 0 }
+      ]]
+    },
+    "Group Signals & Build Slack Digest": {
+      "main": [[{ "node": "Only Alert If New Roles Found", "type": "main", "index": 0 }]]
+    },
+    "Only Alert If New Roles Found": {
+      "main": [
+        [{ "node": "Send Account Hiring Digest (Slack)", "type": "main", "index": 0 }],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "2.0.0",
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": [
+    { "name": "B2B Sales" },
+    { "name": "HR & Recruiting" },
+    { "name": "Lead Generation" },
+    { "name": "Apify" }
+  ]
+}

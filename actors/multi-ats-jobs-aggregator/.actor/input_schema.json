@@ -1,17 +1,20 @@
 {
-  "title": "Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs API Input",
+  "title": "Workday, Greenhouse, Ashby, Lever, Workable & Multi-ATS API Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "companyPreset": {
-      "title": "Company Directory Preset (Zero-Config Search)",
+      "sectionCaption": "Quick Start (Zero-Config Search)",
+      "sectionDescription": "Pick a pre-verified company directory OR paste target company domains below, enter optional keywords, and click Start.",
+      "title": "Company Directory Preset",
       "type": "string",
       "editor": "select",
-      "description": "Search live jobs across 735+ pre-verified boards without hunting slugs — or pick 'custom' to scan only your own companyDomains / slugs below.",
+      "description": "Search live jobs across 750+ verified boards across 7 ATS (including Fortune 500 Workday) — or pick 'custom' to scan only your own companyDomains / Workday URLs / slugs.",
       "default": "top-ai-tech",
       "enum": [
         "top-ai-tech",
-        "all-verified-735",
+        "fortune-500-workday",
+        "all-verified-750",
         "salary-transparent",
         "ai-devtools",
         "fintech-saas",
@@ -21,37 +24,31 @@
         "custom"
       ],
       "enumTitles": [
-        "Top AI & Tech Leaders (45 boards, 6 ATS, ~2.5s)",
-        "All 735 Verified Boards (59,000+ live jobs, 6 ATS)",
+        "Top AI & Tech Leaders (49 boards, 7 ATS incl. NVIDIA/Salesforce)",
+        "Fortune 500 Workday Boards (15 giants: NVIDIA, Salesforce, Capital One, Boeing, Intel...)",
+        "All 750 Verified Boards (71,900+ live jobs, 7 ATS)",
         "Salary-Transparent Boards (319 boards, 8,300+ salary listings)",
         "AI & DevTools Startups (96 boards)",
         "Fintech & B2B SaaS Leaders (80 boards)",
-        "Global Enterprise & Defense Giants (71 boards)",
+        "Global Enterprise & Defense Giants (86 boards, incl. Workday)",
         "EU & Global Scaleups (47 boards, Recruitee/Workable/SR)",
         "Legacy 123 Verified Boards (v1.1 compatible)",
-        "Custom Companies / Domains Only"
+        "Custom Companies / Workday URLs / Domains Only"
       ]
     },
     "companyDomains": {
       "title": "Auto-Detect ATS From Company Domains or Career URLs",
       "type": "array",
       "editor": "stringList",
-      "description": "Pass any company domains or career URLs (e.g. 'stripe.com', 'linear.app', 'bunq.com', 'https://www.anduril.com/careers'). Automatically detects Greenhouse, Ashby, Lever, SmartRecruiters, Workable, or Recruitee and extracts jobs.",
+      "description": "Optional: pass any company domains or career URLs (e.g. 'stripe.com', 'linear.app', 'canva.com', 'bunq.com'). Auto-detects Greenhouse, Ashby, Lever, SmartRecruiters, Workable, or Recruitee automatically.",
       "prefill": []
     },
     "searchQuery": {
       "title": "Quick Keyword Search",
       "type": "string",
       "editor": "textfield",
-      "description": "Type one or more comma-separated keywords (e.g. 'AI Engineer, Machine Learning' or 'Account Executive'). Leave blank for all open roles.",
+      "description": "Comma-separated keywords (e.g. 'AI Engineer, Machine Learning' or 'Account Executive'). Leave blank for all open roles.",
       "prefill": ""
-    },
-    "locations": {
-      "title": "Location Filter",
-      "type": "array",
-      "editor": "stringList",
-      "description": "Match jobs by city, country, or region (e.g. 'San Francisco', 'New York', 'London', 'United States').",
-      "prefill": []
     },
     "remoteOnly": {
       "title": "Remote Jobs Only",
@@ -62,34 +59,44 @@
     "hasSalaryOnly": {
       "title": "Jobs With Explicit Salary / Compensation Only",
       "type": "boolean",
-      "description": "Keep only jobs that publish explicit salary/compensation ranges (Ashby, Lever & Recruitee — 8,300+ live listings).",
+      "description": "Keep only jobs publishing explicit salary bands (Ashby, Lever & Recruitee — 8,300+ live listings).",
       "default": false
     },
-    "postedWithinDays": {
-      "title": "Posted Within Last N Days (Daily Monitoring)",
+    "maxItems": {
+      "title": "Maximum Total Jobs to Return",
       "type": "integer",
-      "description": "Set to 1 for daily new-jobs alerts, 7 for weekly hiring signals, or 0 for all open roles.",
+      "description": "Hard cap on total output records (controls PPE cost: 200 jobs = $0.20, 1,000 jobs = $1.00 — $0 start fee).",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 50000
+    },
+    "postedWithinDays": {
+      "sectionCaption": "Daily Monitoring & Zero-Duplicate Diff (Optional)",
+      "sectionDescription": "Turn on onlyNewJobs for scheduled n8n/Clay/Slack runs so every run outputs only brand-new postings.",
+      "title": "Posted Within Last N Days",
+      "type": "integer",
+      "description": "Set to 1 for daily alerts, 7 for weekly hiring signals, or 0 for all open roles.",
       "default": 0,
       "minimum": 0
     },
     "onlyNewJobs": {
       "title": "Only Return Brand-New Jobs (Stateful KV Store Diff)",
       "type": "boolean",
-      "description": "Automatically remembers previously seen job IDs in a named Apify Key-Value Store so scheduled daily/hourly runs only output genuinely new openings (zero duplicate alerts).",
+      "description": "Remembers seen job IDs in a named Apify Key-Value Store so scheduled runs output only brand-new openings (zero duplicate alerts).",
       "default": false
     },
     "stateStoreName": {
       "title": "Key-Value Store Name (for onlyNewJobs)",
       "type": "string",
       "editor": "textfield",
-      "description": "Persistent Apify Key-Value Store name used when onlyNewJobs is enabled. Use different names to track separate watchlists independently.",
+      "description": "Persistent Apify Key-Value Store name used when onlyNewJobs is enabled.",
       "default": "multi-ats-seen-jobs"
     },
     "stateKey": {
       "title": "State Key Inside KV Store (Optional)",
       "type": "string",
       "editor": "textfield",
-      "description": "Optional record key inside stateStoreName (default: 'seen_v2') to separate multiple saved tasks sharing one store.",
+      "description": "Optional record key inside stateStoreName (default: 'seen_v2') to separate multiple tasks sharing one store.",
       "default": "seen_v2"
     },
     "sortBy": {
@@ -107,27 +114,21 @@
         "Newest postings first (best for daily alerts)"
       ]
     },
-    "maxItems": {
-      "title": "Maximum Total Jobs to Return",
-      "type": "integer",
-      "description": "Hard cap on total output records across all selected ATS sources.",
-      "default": 200,
-      "minimum": 1,
-      "maximum": 50000
-    },
-    "sources": {
-      "title": "ATS Platforms to Query",
+    "locations": {
+      "sectionCaption": "Advanced Filters (Optional)",
+      "sectionDescription": "Narrow results by city/country, department, excluded titles, specific ATS platforms, or include full job descriptions.",
+      "title": "Location Filter",
       "type": "array",
       "editor": "stringList",
-      "description": "Choose any combination of: greenhouse, ashby, lever, smartrecruiters, workable, recruitee.",
-      "prefill": [
-        "greenhouse",
-        "ashby",
-        "lever",
-        "smartrecruiters",
-        "workable",
-        "recruitee"
-      ]
+      "description": "Match jobs by city, country, or region (e.g. 'San Francisco', 'New York', 'London', 'United States').",
+      "prefill": []
+    },
+    "departments": {
+      "title": "Department / Team Filter",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Filter by department or team name (e.g. 'Engineering', 'Sales', 'Product').",
+      "prefill": []
     },
     "keywords": {
       "title": "Additional Include Keywords (Array)",
@@ -143,18 +144,35 @@
       "description": "Skip jobs whose title contains any excluded term (e.g. 'Intern', 'Director').",
       "prefill": []
     },
-    "departments": {
-      "title": "Department / Team Filter",
+    "sources": {
+      "title": "ATS Platforms to Query",
       "type": "array",
       "editor": "stringList",
-      "description": "Filter by department or team name (e.g. 'Engineering', 'Sales', 'Product').",
-      "prefill": []
+      "description": "Choose any combination of: workday, greenhouse, ashby, lever, smartrecruiters, workable, recruitee.",
+      "prefill": [
+        "workday",
+        "greenhouse",
+        "ashby",
+        "lever",
+        "smartrecruiters",
+        "workable",
+        "recruitee"
+      ]
     },
     "includeDescription": {
       "title": "Include Full Job Description (where supported)",
       "type": "boolean",
       "description": "Include clean plain-text job description for Greenhouse, Ashby, Lever, Workable, and Recruitee.",
       "default": false
+    },
+    "workdayCompanies": {
+      "sectionCaption": "Manual Per-ATS Company Slugs & Workday URLs (Optional)",
+      "sectionDescription": "Prefer manual slugs or direct Workday career portal URLs instead of companyDomains auto-detect? Pass them per ATS below.",
+      "title": "Extra / Custom Workday Career Site URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Pass any public myworkdayjobs.com or myworkdaysite.com URL (e.g. 'https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite', 'https://salesforce.wd12.myworkdayjobs.com/External_Career_Site').",
+      "prefill": []
     },
     "greenhouseCompanies": {
       "title": "Extra / Custom Greenhouse Slugs",
@@ -188,14 +206,14 @@
       "title": "Extra / Custom Workable Slugs or URLs",
       "type": "array",
       "editor": "stringList",
-      "description": "Add custom Workable company slugs or URLs (e.g. 'huggingface', 'epignosis', 'https://apply.workable.com/huggingface').",
+      "description": "Add custom Workable company slugs or URLs (e.g. 'huggingface', 'epignosis').",
       "prefill": []
     },
     "recruiteeCompanies": {
       "title": "Extra / Custom Recruitee Subdomains or URLs",
       "type": "array",
       "editor": "stringList",
-      "description": "Add custom Recruitee subdomains or URLs (e.g. 'bunq', 'fastned', 'https://bunq.recruitee.com').",
+      "description": "Add custom Recruitee subdomains or URLs (e.g. 'bunq', 'fastned').",
       "prefill": []
     }
   }

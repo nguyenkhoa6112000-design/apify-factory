@@ -29,6 +29,20 @@ const CASES = [
     },
     {
         actor: 'multi-ats-jobs-aggregator',
+        label: 'multi-ats-workday-fortune500',
+        input: {
+            companyPreset: 'custom',
+            workdayCompanies: [
+                'https://capitalone.wd12.myworkdayjobs.com/Capital_One',
+                'https://salesforce.wd12.myworkdayjobs.com/External_Career_Site',
+                'https://intel.wd1.myworkdayjobs.com/External',
+            ],
+            maxItems: 15,
+        },
+        requiredKeys: ['ats', 'companySlug', 'jobId', 'title', 'jobUrl', 'scrapedAt'],
+    },
+    {
+        actor: 'multi-ats-jobs-aggregator',
         label: 'multi-ats-6-platforms',
         input: {
             companyPreset: 'custom',
