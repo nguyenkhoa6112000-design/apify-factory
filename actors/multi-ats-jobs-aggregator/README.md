@@ -62,6 +62,6 @@ Search **71,900+ live job openings & 8,300+ explicit salary bands** across **750
 
 ## Single-ATS Ultra-Low-Cost Scrapers
 - **SmartRecruiters Enterprise Jobs (`$0.50 / 1k`):** [SmartRecruiters Jobs API Scraper](https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper)
+- **Greenhouse (`$0.75 / 1k`):** [Greenhouse Jobs API Scraper](https://apify.com/fastdata-studio/greenhouse-jobs-api-scraper)
+- **Lever (`$0.75 / 1k`):** [Lever Jobs API Scraper](https://apify.com/fastdata-studio/lever-jobs-api-scraper)
 - **Ashby AI Startups & Salaries (`$0.90 / 1k`):** [Ashby Jobs & Salaries API Scraper](https://apify.com/fastdata-studio/ashby-jobs-compensation-api-scraper)
-- **Greenhouse (`$1.50 / 1k`):** [Greenhouse Jobs API Scraper](https://apify.com/fastdata-studio/greenhouse-jobs-api-scraper)
-- **Lever (`$1.50 / 1k`):** [Lever Jobs API Scraper](https://apify.com/fastdata-studio/lever-jobs-api-scraper)
