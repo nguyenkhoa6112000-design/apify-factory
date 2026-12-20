@@ -86,17 +86,17 @@
       "default": false
     },
     "stateStoreName": {
-      "title": "Key-Value Store Name (for onlyNewJobs)",
+      "title": "Persistent Storage Name (for onlyNewJobs)",
       "type": "string",
       "editor": "textfield",
-      "description": "Persistent Apify Key-Value Store name used when onlyNewJobs is enabled.",
+      "description": "Named Apify storage used when onlyNewJobs is enabled so recurring runs remember previously seen openings.",
       "default": "multi-ats-seen-jobs"
     },
-    "stateKey": {
-      "title": "State Key Inside KV Store (Optional)",
+    "stateRecordName": {
+      "title": "State Record Name (Optional)",
       "type": "string",
       "editor": "textfield",
-      "description": "Optional record key inside stateStoreName (default: 'seen_v2') to separate multiple tasks sharing one store.",
+      "description": "Optional record name inside stateStoreName (default: 'seen_v2') to separate multiple tasks sharing one store.",
       "default": "seen_v2"
     },
     "sortBy": {

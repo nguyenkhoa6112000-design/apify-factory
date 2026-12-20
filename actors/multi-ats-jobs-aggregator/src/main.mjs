@@ -39,8 +39,11 @@ const onlyNewJobs = Boolean(input.onlyNewJobs);
 const stateStoreName = typeof input.stateStoreName === 'string' && input.stateStoreName.trim()
     ? input.stateStoreName.trim().replace(/[^a-zA-Z0-9-]/g, '-').slice(0, 63)
     : 'multi-ats-seen-jobs';
-const stateKey = typeof input.stateKey === 'string' && input.stateKey.trim()
-    ? input.stateKey.trim().replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 64)
+const rawStateRecord = (typeof input.stateRecordName === 'string' && input.stateRecordName.trim())
+    ? input.stateRecordName
+    : input.stateKey;
+const stateKey = typeof rawStateRecord === 'string' && rawStateRecord.trim()
+    ? rawStateRecord.trim().replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 64)
     : 'seen_v2';
 
 const queryTokens = typeof input.searchQuery === 'string' && input.searchQuery.trim()
