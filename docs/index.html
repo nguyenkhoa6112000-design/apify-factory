@@ -656,6 +656,14 @@
         $('statMedian').textContent = fmtMoney(meta.medianUsd);
         $('statOver200k').textContent = (meta.over200k || 0).toLocaleString();
         $('statUpdated').textContent = (meta.generatedAt || '').slice(0, 10);
+        const params = new URLSearchParams(location.search);
+        if (params.get('q')) { state.search = params.get('q'); $('searchInput').value = state.search; }
+        if (params.get('sort')) { state.sort = params.get('sort'); $('sortSelect').value = state.sort; }
+        if (params.get('min')) { state.minSalary = Number(params.get('min')) || 0; $('minSalarySelect').value = String(state.minSalary); }
+        if (params.get('cat')) {
+          state.category = params.get('cat');
+          document.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c.dataset.cat === state.category));
+        }
         applyFilters();
       })
       .catch(() => {
