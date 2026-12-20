@@ -6,7 +6,12 @@
   <title>Live Remote Tech & AI Jobs With Published Salaries — Free Searchable Database & CSV</title>
   <meta name="description" content="Free searchable database and CSV export of live remote tech, AI, engineering, product, and GTM jobs with verified published salary ranges pulled directly from Ashby, Lever, and Recruitee ATS APIs." />
   <meta property="og:title" content="Live Remote Tech & AI Jobs With Verified Published Salaries (Free Database + CSV)" />
-  <meta property="og:description" content="Search thousands of live remote tech & AI roles with explicit salary ranges pulled straight from company ATS JSON APIs. No signup wall, instant CSV export." />
+  <meta property="og:description" content="Search 4,380+ live remote tech & AI roles with explicit salary ranges pulled straight from company ATS JSON APIs. No signup wall, instant CSV export." />
+  <meta property="og:image" content="https://nguyenkhoa6112000-design.github.io/apify-factory/ph/gallery-1-explorer.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="4,388 Live Remote Tech & AI Jobs With Verified Salaries (Free CSV)" />
+  <meta name="twitter:description" content="Pulled straight from company ATS JSON APIs — zero aggregators, zero signup wall. Powered by Workday & Multi-ATS Jobs API ($1/1k)." />
+  <meta name="twitter:image" content="https://nguyenkhoa6112000-design.github.io/apify-factory/ph/gallery-1-explorer.png" />
   <style>
     :root {
       --bg: #0b0d12;
@@ -121,6 +126,99 @@
       color: var(--accent);
     }
     .btn-accent:hover { background: rgba(56, 189, 248, 0.2); }
+    .btn-apify {
+      background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
+      color: #05111a;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .btn-apify:hover { opacity: 0.92; color: #05111a; border-color: transparent; }
+
+    .ph-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 97, 84, 0.14);
+      border: 1px solid rgba(255, 97, 84, 0.42);
+      color: #ff8a80;
+      text-decoration: none;
+    }
+    .ph-badge:hover { background: rgba(255, 97, 84, 0.22); text-decoration: none; }
+
+    .api-callout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+      margin-bottom: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.1) 0%, rgba(52, 211, 153, 0.08) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+    }
+    .api-callout-text {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.45;
+      max-width: 780px;
+    }
+    .api-callout-text span { color: var(--muted); }
+    .api-callout-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 7px;
+    }
+    .mid-cta-row td {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(18, 34, 52, 0.95) 100%);
+      border-top: 1px solid rgba(56, 189, 248, 0.32);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 13px 16px;
+    }
+    .mid-cta-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      font-size: 13px;
+    }
+    .empty-upsell {
+      max-width: 680px;
+      margin: 8px auto;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      border: 1px solid var(--border-hi);
+      text-align: center;
+    }
+    .empty-upsell h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .empty-upsell p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .empty-upsell-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+    }
 
     .stats-grid {
       display: grid;
@@ -375,12 +473,14 @@
   <div class="wrap">
     <header>
       <div>
+        <a class="ph-badge" href="https://www.producthunt.com/posts/remote-ai-tech-salaries" target="_blank" rel="noopener">&#128640; Featured on Product Hunt Today &middot; Live Launch &rarr;</a>
         <h1>Remote Tech &amp; AI Jobs With Verified Published Salaries</h1>
         <p class="subtitle">
           <strong>Auto-updated daily at 06:00 UTC</strong> directly from official company ATS JSON APIs (Ashby, Lever &amp; Recruitee) — zero aggregators, zero ghost listings, zero email wall. Filter instantly or export CSV.
         </p>
       </div>
       <div class="header-actions">
+        <a class="btn btn-apify" href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api?utm_source=github_pages&utm_medium=header_cta&utm_campaign=ph_launch" target="_blank" rel="noopener">Run 7-ATS API ($1/1k) &rarr;</a>
         <a class="btn btn-primary" href="./remote-tech-ai-salaries.csv" download="remote-tech-ai-salaries.csv">Download Full CSV</a>
         <button class="btn" id="btnExportFiltered" type="button">Export Filtered CSV</button>
         <a class="btn btn-accent" href="./n8n-multi-ats-hiring-signals.json" download="n8n-multi-ats-hiring-signals.json">Free n8n Workflow</a>
@@ -444,6 +544,18 @@
       </div>
     </section>
 
+    <section class="api-callout" aria-label="Full 7-ATS API access">
+      <div class="api-callout-text">
+        <strong>Need Workday Fortune 500, Greenhouse, SmartRecruiters, or Custom Domains?</strong>
+        <span>This free page shows 232 salary-transparent remote boards. Pull all <strong>71,900+ live jobs across 750 companies</strong> (NVIDIA, Salesforce, Stripe, Anthropic, Canva, Bosch + Domain Auto-Detect) via pure-HTTP API — Apify includes <strong>$5 free monthly credit</strong> (= 5,000–10,000 jobs).</span>
+      </div>
+      <div class="api-callout-actions">
+        <a class="btn btn-sm btn-apify" href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api?utm_source=github_pages&utm_medium=above_table&utm_campaign=ph_launch" target="_blank" rel="noopener">Run 7-ATS API ($1/1k) &rarr;</a>
+        <a class="btn btn-sm btn-accent" href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/fortune-500-workday-jobs-1-1k-nvidia-salesforce-boeing?utm_source=github_pages&utm_medium=above_table_workday&utm_campaign=ph_launch" target="_blank" rel="noopener">Workday Demo &rarr;</a>
+        <a class="btn btn-sm" href="https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper?utm_source=github_pages&utm_medium=above_table_sr&utm_campaign=ph_launch" target="_blank" rel="noopener">SmartRecruiters $0.50/1k</a>
+      </div>
+    </section>
+
     <div class="toolbar">
       <div id="resultSummary">Loading live salary dataset...</div>
       <div>Direct ATS links &middot; Updated from verified boards</div>
@@ -472,7 +584,7 @@
     <section class="funnel-section">
       <h2>Need This Data Live via API, Custom Target Domains, or Daily Alerts?</h2>
       <p>
-        This free page shows a snapshot of remote salary-disclosing roles. Use our lightweight pure-HTTP Apify Actors to pull all <strong>59,000+ live jobs across 735 verified boards</strong> (including Greenhouse, Workable &amp; SmartRecruiters), auto-detect ATS from any company domain, or run zero-duplicate daily monitoring.
+        This free page shows a snapshot of remote salary-disclosing roles. Use our lightweight pure-HTTP Apify Actors to pull all <strong>71,900+ live jobs across 750 verified boards</strong> (including Fortune 500 Workday, Greenhouse, Workable &amp; SmartRecruiters), auto-detect ATS from any company domain, or run zero-duplicate daily monitoring.
       </p>
       <div class="funnel-grid">
         <div class="funnel-card">
@@ -578,9 +690,27 @@
       $('resultSummary').innerHTML = `Showing <strong>${slice.length ? start + 1 : 0}–${start + slice.length}</strong> of <strong>${total.toLocaleString()}</strong> matching remote salary jobs`;
 
       if (slice.length === 0) {
-        $('jobsBody').innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:36px;">No matching roles found. Try clearing filters or lowering the salary threshold.</td></tr>';
+        const qLabel = state.search.trim() ? ` for "${esc(state.search.trim())}"` : '';
+        $('jobsBody').innerHTML = `
+          <tr>
+            <td colspan="6" style="padding:28px 16px;">
+              <div class="empty-upsell">
+                <h3>No matching remote salary roles${qLabel} in this 232-company snapshot</h3>
+                <p>
+                  Looking for <strong>Workday</strong> (NVIDIA, Salesforce, Boeing, Capital One, Intel), <strong>Greenhouse</strong> (Stripe, Anthropic, Databricks, Figma), <strong>SmartRecruiters</strong> (Canva, Bosch, Wise), or <strong>any custom company domain</strong>? Query all <strong>750 live boards (71,900+ jobs)</strong> directly via our pure-HTTP API ($5 free Apify tier = 5,000–10,000 jobs).
+                </p>
+                <div class="empty-upsell-actions">
+                  <a class="btn btn-sm btn-apify" href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/auto-detect-ats-scrape-jobs-from-domains-zero-slugs-needed?utm_source=github_pages&utm_medium=zero_result&utm_campaign=ph_launch" target="_blank" rel="noopener">Auto-Detect Any Domain ($1/1k) &rarr;</a>
+                  <a class="btn btn-sm btn-accent" href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api?utm_source=github_pages&utm_medium=zero_result_all&utm_campaign=ph_launch" target="_blank" rel="noopener">All 750 Boards (7 ATS) &rarr;</a>
+                  <a class="btn btn-sm" href="https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper?utm_source=github_pages&utm_medium=zero_result_sr&utm_campaign=ph_launch" target="_blank" rel="noopener">SmartRecruiters ($0.50/1k) &rarr;</a>
+                </div>
+              </div>
+            </td>
+          </tr>`;
       } else {
-        $('jobsBody').innerHTML = slice.map((j) => `
+        const rowsHtml = [];
+        slice.forEach((j, idx) => {
+          rowsHtml.push(`
           <tr>
             <td>
               <div class="company-cell">${esc(j.company)}</div>
@@ -595,7 +725,27 @@
             <td class="date-cell">${esc(fmtDate(j.publishedAt))}</td>
             <td><a class="apply-btn" href="${esc(j.jobUrl)}" target="_blank" rel="noopener">Apply &rarr;</a></td>
           </tr>
-        `).join('');
+        `);
+          if (state.page === 1 && idx === 11 && slice.length > 12) {
+            rowsHtml.push(`
+          <tr class="mid-cta-row">
+            <td colspan="6">
+              <div class="mid-cta-inner">
+                <div>
+                  <strong style="color:var(--accent);">Building a job board, recruiting CRM, or AI hiring feed?</strong>
+                  <span style="color:var(--muted);"> Pull all <strong>71,900+ live jobs across 7 ATS</strong> (Workday, Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee) in 1 pure-HTTP run — <strong>$1/1k</strong> ($0 start fee, $5 free Apify credit).</span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <a class="btn btn-sm btn-apify" href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api?utm_source=github_pages&utm_medium=mid_table&utm_campaign=ph_launch" target="_blank" rel="noopener">Try on Apify Free &rarr;</a>
+                  <a class="btn btn-sm" href="https://apify.com/fastdata-studio/ashby-jobs-compensation-api-scraper?utm_source=github_pages&utm_medium=mid_table_ashby&utm_campaign=ph_launch" target="_blank" rel="noopener">Ashby Salaries $0.90/1k</a>
+                </div>
+              </div>
+            </td>
+          </tr>
+        `);
+          }
+        });
+        $('jobsBody').innerHTML = rowsHtml.join('');
       }
 
       const pg = $('pagination');
