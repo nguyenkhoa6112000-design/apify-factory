@@ -1,0 +1,83 @@
+name: 24/7 Automated Customer Care (GitHub Issues)
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  auto-reply:
+    runs-on: ubuntu-latest
+    if: github.event.issue.user.type != 'Bot'
+    steps:
+      - name: Post instant tailored technical support & setup guide
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const text = `${issue.title || ''} ${issue.body || ''}`.toLowerCase();
+
+            let extra = '';
+            if (text.includes('workday') || text.includes('myworkday')) {
+              extra = [
+                '### Workday Quick Start (Pure HTTP, 41MB RAM, $1/1k)',
+                'Pass either `"companyPreset": "fortune-500-workday"` (15 Fortune 500 boards) OR any custom portal URL inside `"workdayCompanies"`:',
+                '```json',
+                '{',
+                '  "companyPreset": "custom",',
+                '  "workdayCompanies": ["https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"],',
+                '  "searchQuery": "Engineer, AI",',
+                '  "maxItems": 100',
+                '}',
+                '```',
+                '- Live Workday run example: https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/fortune-500-workday-jobs-1-1k-nvidia-salesforce-boeing',
+              ].join('\n');
+            } else if (text.includes('mcp') || text.includes('claude') || text.includes('cursor')) {
+              extra = [
+                '### 30-Second Claude Desktop / Cursor MCP Setup',
+                '```json',
+                '{',
+                '  "mcpServers": {',
+                '    "apify-jobs": {',
+                '      "url": "https://mcp.apify.com/?tools=fastdata-studio/multi-ats-jobs-aggregator-api"',
+                '    }',
+                '  }',
+                '}',
+                '```',
+              ].join('\n');
+            } else if (text.includes('n8n') || text.includes('clay') || text.includes('slack')) {
+              extra = [
+                '### Ready-to-Import 25-Node AI Hiring-Signal n8n Workflow',
+                '- Download JSON: https://nguyenkhoa6112000-design.github.io/apify-factory/n8n-multi-ats-hiring-signals.json',
+                '- Uses `companyDomains` auto-detect + stateful `onlyNewJobs: true` so daily runs never emit duplicate alerts.',
+              ].join('\n');
+            } else if (text.includes('smartrecruiters') || text.includes('greenhouse') || text.includes('ashby') || text.includes('lever')) {
+              extra = [
+                '### Lowest-Cost Single-ATS Pure-HTTP Actors ($0 start fee, $5/mo free Apify credit)',
+                '- **SmartRecruiters (`$0.50/1k`):** https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper',
+                '- **Greenhouse (`$0.75/1k`):** https://apify.com/fastdata-studio/greenhouse-jobs-api-scraper',
+                '- **Lever (`$0.75/1k`):** https://apify.com/fastdata-studio/lever-jobs-api-scraper',
+                '- **Ashby Salaries (`$0.90/1k`):** https://apify.com/fastdata-studio/ashby-jobs-compensation-api-scraper',
+              ].join('\n');
+            }
+
+            const body = [
+              `Hi @${issue.user.login} — thanks for reaching out to **FastData Studio**!`,
+              '',
+              'We logged your request and will follow up directly. In the meantime, here are the fastest self-serve links and pure-HTTP Actor endpoints (Apify includes **$5/mo free credit** = 5,000–10,000 jobs at `$0` start fee):',
+              '',
+              '- **Workday & Multi-ATS Jobs API v2.1 (`$1.00/1k`, 750 boards, 7 ATS):** https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api',
+              '- **Free Daily Remote Salary Explorer + CSV:** https://nguyenkhoa6112000-design.github.io/apify-factory/',
+              extra ? `\n${extra}` : '',
+              '',
+              'If you are requesting a new company board, custom Workday tenant URL, or custom scraping pipeline, drop the exact domain/URL here and we will test & add it!',
+            ].join('\n');
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              body,
+            });

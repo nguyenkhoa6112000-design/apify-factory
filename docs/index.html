@@ -462,6 +462,126 @@
       color: var(--muted);
       font-size: 12.5px;
     }
+
+    /* 24/7 Interactive API & Setup Concierge Widget */
+    .concierge-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+      color: #04131d;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .concierge-fab:hover { opacity: 0.94; transform: translateY(-1px); }
+    .concierge-panel {
+      position: fixed;
+      right: 20px;
+      bottom: 74px;
+      width: min(410px, calc(100vw - 28px));
+      max-height: 78vh;
+      display: none;
+      flex-direction: column;
+      background: #101624;
+      border: 1px solid var(--border-hi);
+      border-radius: 14px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+      z-index: 95;
+      overflow: hidden;
+    }
+    .concierge-panel.open { display: flex; }
+    .concierge-head {
+      padding: 13px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .concierge-head strong { font-size: 14px; color: var(--text); }
+    .concierge-head span { display: block; font-size: 11.5px; color: var(--green); }
+    .concierge-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .concierge-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .c-msg {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+    }
+    .c-msg.user {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      align-self: flex-end;
+      max-width: 88%;
+    }
+    .c-msg pre {
+      margin: 8px 0 0;
+      padding: 8px;
+      border-radius: 6px;
+      background: #080c14;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      color: #bae6fd;
+    }
+    .c-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 14px 10px;
+    }
+    .c-qbtn {
+      font-size: 11.5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .c-qbtn:hover { border-color: var(--accent); }
+    .concierge-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .concierge-form input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
@@ -623,6 +743,36 @@
       <a href="https://github.com/nguyenkhoa6112000-design/apify-factory" target="_blank" rel="noopener">GitHub Repo</a>
     </footer>
   </div>
+
+  <button class="concierge-fab" id="conciergeToggle" type="button" aria-label="Open 24/7 API & Setup Assistant">
+    &#9889; 24/7 API &amp; Setup Helper
+  </button>
+  <aside class="concierge-panel" id="conciergePanel" aria-label="24/7 FastData Studio Support Assistant">
+    <div class="concierge-head">
+      <div>
+        <strong>FastData Studio Assistant</strong>
+        <span>&#9679; Online 24/7 &middot; Instant JSON, MCP &amp; Pricing</span>
+      </div>
+      <button class="concierge-close" id="conciergeClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="concierge-body" id="conciergeMsgs">
+      <div class="c-msg">
+        Hi! Need live jobs via API, custom domains, Fortune 500 Workday, Claude/Cursor MCP, or a 25-node n8n workflow? Pick a quick topic below or type your target company / question!
+      </div>
+    </div>
+    <div class="c-quick" id="conciergeQuick">
+      <button class="c-qbtn" type="button" data-q="workday">Workday Fortune 500</button>
+      <button class="c-qbtn" type="button" data-q="domains">Auto-Detect Domains</button>
+      <button class="c-qbtn" type="button" data-q="mcp">Claude / Cursor MCP</button>
+      <button class="c-qbtn" type="button" data-q="n8n">25-Node n8n Workflow</button>
+      <button class="c-qbtn" type="button" data-q="pricing">Pricing &amp; Free $5 Tier</button>
+      <button class="c-qbtn" type="button" data-q="request">Request Company / Support</button>
+    </div>
+    <form class="concierge-form" id="conciergeForm">
+      <input type="text" id="conciergeInput" placeholder="Ask e.g. 'stripe.com', 'Workday', 'MCP', 'pricing'..." autocomplete="off" />
+      <button class="btn btn-sm btn-apify" type="submit">Ask</button>
+    </form>
+  </aside>
 
   <script>
     const state = {
@@ -819,6 +969,80 @@
       .catch(() => {
         $('resultSummary').textContent = 'Failed to load jobs.json — make sure the page is served over HTTP/GitHub Pages.';
       });
+
+    // 24/7 Instant API & Setup Concierge Logic
+    (function initConcierge() {
+      const panel = $('conciergePanel');
+      const msgs = $('conciergeMsgs');
+      const input = $('conciergeInput');
+
+      function addMsg(html, isUser) {
+        const div = document.createElement('div');
+        div.className = 'c-msg' + (isUser ? ' user' : '');
+        div.innerHTML = html;
+        msgs.appendChild(div);
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+
+      function answerQuery(raw) {
+        const q = String(raw || '').trim();
+        const low = q.toLowerCase();
+        if (!q) return;
+
+        if (low.includes('workday') || low.includes('nvidia') || low.includes('salesforce') || low.includes('boeing') || low.includes('fortune')) {
+          addMsg(
+            '<strong>Workday Fortune 500 (Pure HTTP, 41MB RAM, $1/1k):</strong><br/>Run 15 verified Fortune 500 Workday boards or pass any <code>myworkdayjobs.com</code> URL with zero Playwright/proxies:<pre>{\n  "companyPreset": "fortune-500-workday",\n  "searchQuery": "AI, Engineer",\n  "maxItems": 150\n}</pre><br/><a href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/fortune-500-workday-jobs-1-1k-nvidia-salesforce-boeing?utm_source=concierge" target="_blank" rel="noopener">Inspect live Workday run (15s, 41MB RAM) &rarr;</a>'
+          );
+          return;
+        }
+        if (low.includes('mcp') || low.includes('claude') || low.includes('cursor') || low.includes('agent')) {
+          addMsg(
+            '<strong>30-Second Claude Desktop / Cursor MCP Setup:</strong><br/>Paste into <code>claude_desktop_config.json</code> or <code>.cursor/mcp.json</code>:<pre>{\n  "mcpServers": {\n    "apify-jobs": {\n      "url": "https://mcp.apify.com/?tools=fastdata-studio/multi-ats-jobs-aggregator-api"\n    }\n  }\n}</pre><br/><a href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api?utm_source=concierge_mcp" target="_blank" rel="noopener">Open 7-ATS Actor on Apify ($5 free tier = 5k jobs) &rarr;</a>'
+          );
+          return;
+        }
+        if (low.includes('n8n') || low.includes('clay') || low.includes('slack') || low.includes('alert') || low.includes('daily')) {
+          addMsg(
+            '<strong>25-Node AI B2B Hiring-Signal n8n Workflow (Free):</strong><br/>Reads ICP accounts from Sheets &rarr; pulls 7 ATS with <code>onlyNewJobs: true</code> &rarr; scores buying intent 0–100 &rarr; drafts Gmail outreach + Slack alerts.<br/><br/><a href="./n8n-multi-ats-hiring-signals.json" download="n8n-multi-ats-hiring-signals.json">Download 25-Node n8n JSON &darr;</a> &middot; <a href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api?utm_source=concierge_n8n" target="_blank" rel="noopener">Get Apify Token ($5 free) &rarr;</a>'
+          );
+          return;
+        }
+        if (low.includes('price') || low.includes('pricing') || low.includes('cost') || low.includes('free') || low.includes('cheap') || low.includes('smartrecruiters')) {
+          addMsg(
+            '<strong>Transparent Pure-HTTP PPE Pricing ($0 start fee):</strong><br/>Every Apify account includes <strong>$5/mo free credit</strong> (= 5,000 to 10,000 jobs free!):<br/>&bull; <a href="https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper?utm_source=concierge" target="_blank" rel="noopener">SmartRecruiters Enterprise: <strong>$0.50 / 1k</strong></a><br/>&bull; <a href="https://apify.com/fastdata-studio/greenhouse-jobs-api-scraper?utm_source=concierge" target="_blank" rel="noopener">Greenhouse: <strong>$0.75 / 1k</strong></a> &middot; <a href="https://apify.com/fastdata-studio/lever-jobs-api-scraper?utm_source=concierge" target="_blank" rel="noopener">Lever: <strong>$0.75 / 1k</strong></a><br/>&bull; <a href="https://apify.com/fastdata-studio/ashby-jobs-compensation-api-scraper?utm_source=concierge" target="_blank" rel="noopener">Ashby Salaries: <strong>$0.90 / 1k</strong></a><br/>&bull; <a href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api?utm_source=concierge" target="_blank" rel="noopener">All 7 ATS + Workday (750 boards): <strong>$1.00 / 1k</strong></a>'
+          );
+          return;
+        }
+        if (low.includes('request') || low.includes('support') || low.includes('bug') || low.includes('help') || low.includes('custom')) {
+          addMsg(
+            '<strong>24/7 Automated Support &amp; Custom Board Requests:</strong><br/>Open a quick issue on GitHub with your target company domain or Workday URL — our automated support responds within 30 seconds and our team tests &amp; adds verified boards fast:<br/><br/><a href="https://github.com/nguyenkhoa6112000-design/apify-factory/issues/new?title=Request%20Company%20Board%20or%20Custom%20Setup" target="_blank" rel="noopener">Open Support / Board Request on GitHub &rarr;</a>'
+          );
+          return;
+        }
+        const domainMatch = q.match(/[a-z0-9-]+(?:\.[a-z]{2,})+/i);
+        const sampleDomains = domainMatch ? `["${domainMatch[0].toLowerCase()}", "stripe.com", "openai.com"]` : '["stripe.com", "openai.com", "canva.com", "bunq.com"]';
+        addMsg(
+          `<strong>Auto-Detect ATS From Any Company Domain:</strong><br/>Pass raw domains directly (zero ATS slug lookup required) with stateful <code>onlyNewJobs: true</code>:<pre>{\n  "companyPreset": "custom",\n  "companyDomains": ${esc(sampleDomains)},\n  "onlyNewJobs": true,\n  "maxItems": 200\n}</pre><br/><a href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/auto-detect-ats-scrape-jobs-from-domains-zero-slugs-needed?utm_source=concierge_dom" target="_blank" rel="noopener">Run Domain Auto-Detect on Apify ($5 free) &rarr;</a>`
+        );
+      }
+
+      $('conciergeToggle').addEventListener('click', () => panel.classList.toggle('open'));
+      $('conciergeClose').addEventListener('click', () => panel.classList.remove('open'));
+      $('conciergeQuick').addEventListener('click', (e) => {
+        const btn = e.target.closest('.c-qbtn');
+        if (!btn) return;
+        addMsg(esc(btn.textContent), true);
+        answerQuery(btn.dataset.q);
+      });
+      $('conciergeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) return;
+        addMsg(esc(val), true);
+        input.value = '';
+        answerQuery(val);
+      });
+    })();
   </script>
 </body>
 </html>
