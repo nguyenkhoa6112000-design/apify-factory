@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nguyenkhoa6112000-design/workday-multi-ats-jobs-api",
+  "title": "Workday & Multi-ATS Jobs API (MCP)",
+  "description": "Pure-HTTP 7-ATS jobs & salary MCP API (Workday, Greenhouse, Ashby, Lever, SmartRecruiters).",
+  "websiteUrl": "https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api",
+  "repository": {
+    "url": "https://github.com/nguyenkhoa6112000-design/apify-factory",
+    "source": "github"
+  },
+  "version": "2.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=fastdata-studio/multi-ats-jobs-aggregator-api",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer token (`Bearer <APIFY_API_TOKEN>`) for non-OAuth MCP clients; Apify MCP also supports interactive OAuth.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

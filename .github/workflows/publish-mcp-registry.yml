@@ -1,0 +1,44 @@
+name: Publish Remote MCP Server to Official MCP Registry
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "server.json"
+      - ".github/workflows/publish-mcp-registry.yml"
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.41
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download official mcp-publisher CLI
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          curl --fail --location --silent --show-error \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/${archive}" \
+            --output "${archive}"
+          tar -xzf "${archive}" mcp-publisher
+          chmod +x ./mcp-publisher
+          ./mcp-publisher --version
+
+      - name: Validate server.json against Official MCP Registry
+        run: ./mcp-publisher validate server.json
+
+      - name: Authenticate via GitHub OIDC (zero stored secrets)
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server.json to Official MCP Registry
+        run: ./mcp-publisher publish --skip-existing server.json
