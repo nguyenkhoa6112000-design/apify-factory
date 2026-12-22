@@ -10,7 +10,19 @@ Extract global enterprise job openings from SmartRecruiters career sites (**Bosc
 - **Accepts Slugs or Full URLs:** Pass company identifiers (e.g. `Wise`, `Canva`, `BoschGroup`, `ServiceNow`) or paste full `jobs.smartrecruiters.com/...` URLs.
 - **Built-In Enterprise Directory:** Leave `companies` empty to scan 15 verified Fortune/global enterprise boards automatically.
 - **Powerful Filtering:** Filter by keywords, excluded title terms, locations, departments, remote-only, and recency (`postedWithinDays`).
-- **Need 6 ATS Platforms at Once?** Check out our [Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs API (735 verified boards)](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api).
+- **Need 7 ATS Platforms (incl. Fortune 500 Workday) + 750 Boards + Domain Auto-Detect?** Check out our [Workday, Greenhouse, Ashby, Lever, SmartRecruiters & Multi-ATS Jobs API (v2.1, $1/1k)](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api).
+
+## Connect to Claude Desktop / Cursor via Apify MCP (5 Lines)
+
+```json
+{
+  "mcpServers": {
+    "smartrecruiters-jobs-api": {
+      "url": "https://mcp.apify.com/?tools=fastdata-studio/smartrecruiters-jobs-api-scraper"
+    }
+  }
+}
+```
 
 ## Input Example
 

@@ -1,24 +1,39 @@
-# Greenhouse Jobs API Scraper — Fast JSON Career Board Extractor
+# Greenhouse Jobs API Scraper — $0.75 / 1,000 Jobs (Pure HTTP JSON)
 
-Extract live job postings from any Greenhouse career board (Stripe, Anthropic, Databricks, Cloudflare, Coinbase & more) via public JSON API with keyword, location, remote & date filters.
+Extract live job postings from any Greenhouse career board (**Stripe, Anthropic, Databricks, Cloudflare, Coinbase, Figma, Scale AI & any custom board**) via Greenhouse's official public JSON API — with keyword, location, department, remote & recency filters.
 
-Built directly on Greenhouse's official public JSON job board endpoints — **zero headless browser overhead, ultra-fast 128 MB RAM runs, no proxy failures, and clean AI/MCP-ready JSON output**.
+**$0.75 per 1,000 jobs** · **$0 Actor Start fee** · **Zero headless browser / proxy overhead** · **128 MB RAM** · **Claude / Cursor MCP & n8n ready**
+
+> **Free live sample:** Browse **4,300+ live Remote Tech & AI roles with verified salaries** (auto-updated daily + free CSV + free 25-node n8n workflow): [Remote Tech & AI Salaries Live Explorer](https://nguyenkhoa6112000-design.github.io/apify-factory/)
 
 ## Why Use This Actor?
 
-- **Direct Public JSON API**: Fast, reliable, and lightweight compared to brittle browser scrapers.
-- **Accepts Slugs or Full URLs**: Pass company slugs (e.g. `stripe`) or paste full Greenhouse career board URLs.
-- **Built-In Curated Directory**: Leave `companies` empty to scan a live, verified list of top companies automatically.
-- **Powerful Filtering**: Filter by keywords, excluded title terms, locations, departments, remote-only, and recency (`postedWithinDays`).
-- **AI Agent & MCP Ready**: Flat, standardized JSON schema ready for Claude MCP, Cursor, n8n, Make, LangChain, and recruiting pipelines.
+- **Lowest Pure-HTTP Pricing ($0.75 / 1k):** Apify's free `$5/mo` credit pulls **6,600+ live Greenhouse jobs** with zero proxy spend or start fees.
+- **Accepts Slugs or Full URLs:** Pass company board tokens (e.g. `stripe`, `anthropic`) or paste full `boards.greenhouse.io/...` / `job-boards.greenhouse.io/...` URLs.
+- **Built-In Verified Directory:** Leave `companies` empty to scan a live, verified list of flagship tech & AI companies immediately.
+- **Powerful Filtering:** Filter by `keywords`, `excludeKeywords`, `locations`, `departments`, `remoteOnly`, and `postedWithinDays`.
+- **Need 7 ATS Platforms (incl. Fortune 500 Workday) + Domain Auto-Detect + `onlyNewJobs` Diff?** Check out our [Workday, Greenhouse, Ashby, Lever, SmartRecruiters & Multi-ATS Jobs API (750 boards, $1/1k)](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api).
+
+## Connect to Claude Desktop / Cursor via Apify MCP (5 Lines)
+
+```json
+{
+  "mcpServers": {
+    "greenhouse-jobs-api": {
+      "url": "https://mcp.apify.com/?tools=fastdata-studio/greenhouse-jobs-api-scraper"
+    }
+  }
+}
+```
 
 ## Input Example
 
 ```json
 {
-  "companies": ["stripe","anthropic","databricks","cloudflare"],
+  "companies": ["stripe", "anthropic", "databricks", "cloudflare"],
   "keywords": ["engineer", "ai"],
   "remoteOnly": false,
+  "postedWithinDays": 14,
   "maxItems": 100
 }
 ```
@@ -30,29 +45,29 @@ Built directly on Greenhouse's official public JSON job board endpoints — **ze
   "ats": "greenhouse",
   "companySlug": "stripe",
   "companyName": "stripe",
-  "jobId": "123456",
-  "title": "Senior Software Engineer",
+  "jobId": "6391842",
+  "title": "Senior Software Engineer, Payments Infrastructure",
   "department": "Engineering",
   "team": "Platform",
-  "location": "San Francisco, CA",
+  "location": "San Francisco, CA / Remote",
   "country": "United States",
   "workplaceType": "remote",
   "employmentType": "FullTime",
   "compensation": null,
-  "publishedAt": "2026-12-10T14:22:00.000Z",
-  "updatedAt": "2026-12-10T14:22:00.000Z",
-  "jobUrl": "https://example.com/jobs/123456",
-  "applyUrl": "https://example.com/jobs/123456",
+  "publishedAt": "2026-12-18T14:22:00.000Z",
+  "updatedAt": "2026-12-18T14:22:00.000Z",
+  "jobUrl": "https://boards.greenhouse.io/stripe/jobs/6391842",
+  "applyUrl": "https://boards.greenhouse.io/stripe/jobs/6391842#app",
   "descriptionText": null,
-  "scrapedAt": "2026-12-15T04:00:00.000Z"
+  "scrapedAt": "2026-12-20T04:00:00.000Z"
 }
 ```
 
-## Use with AI Agents (MCP) & Automation
+## Use with AI Agents & Automation
 
-- **Claude / Cursor / MCP**: Connect via Apify MCP Server (`https://mcp.apify.com`) and prompt your agent to search live Greenhouse roles.
-- **n8n / Make / Zapier**: Schedule daily runs with `postedWithinDays: 1` to stream fresh openings into Slack, Airtable, or your CRM.
+- **n8n / Make / Clay:** Schedule daily runs with `postedWithinDays: 1` to stream fresh hiring signals into Slack, Airtable, or your CRM (free 25-node n8n template available on our [GitHub Pages site](https://nguyenkhoa6112000-design.github.io/apify-factory/)).
+- **Single-ATS Specialist Pricing:** [SmartRecruiters ($0.50/1k)](https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper) · [Greenhouse ($0.75/1k)](https://apify.com/fastdata-studio/greenhouse-jobs-api-scraper) · [Lever ($0.75/1k)](https://apify.com/fastdata-studio/lever-jobs-api-scraper) · [Ashby ($0.90/1k)](https://apify.com/fastdata-studio/ashby-jobs-api-scraper) · [7-ATS Workday + Multi-ATS ($1.00/1k)](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api).
 
 ## Data Ethics & Scope
 
-This Actor collects strictly **publicly listed job postings** exposed via public career board endpoints. It never accesses private accounts or personal candidate data.
+This Actor collects strictly **publicly listed job postings** exposed via official public Greenhouse job board endpoints. It never accesses private accounts or personal candidate data.

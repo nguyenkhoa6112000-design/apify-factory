@@ -12,7 +12,19 @@ Scrape live job listings, **explicit salary/compensation bands**, remote flags, 
 - **Unbeatable $0.90 / 1k Pricing:** Apify's free `$5` credit pulls over **5,500 live AI startup jobs & salary bands**.
 - **Built-In 48 Verified AI & Tech Boards:** Leave `companies` empty to scan 48 pre-verified flagship Ashby boards immediately, or pass custom slugs / full `jobs.ashbyhq.com/...` URLs.
 - **Powerful Filtering:** Filter by `keywords`, `excludeKeywords`, `locations`, `departments`, `remoteOnly`, and `postedWithinDays`.
-- **Need 6 ATS Platforms + 735 Boards + Domain Auto-Detect?** Upgrade to our [Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs API (v2.0)](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api).
+- **Need 7 ATS Platforms (incl. Fortune 500 Workday) + 750 Boards + Domain Auto-Detect?** Upgrade to our [Workday, Greenhouse, Ashby, Lever, SmartRecruiters & Multi-ATS Jobs API (v2.1, $1/1k)](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api).
+
+## Connect to Claude Desktop / Cursor via Apify MCP (5 Lines)
+
+```json
+{
+  "mcpServers": {
+    "ashby-jobs-api": {
+      "url": "https://mcp.apify.com/?tools=fastdata-studio/ashby-jobs-api-scraper"
+    }
+  }
+}
+```
 
 ## Input Example
 
