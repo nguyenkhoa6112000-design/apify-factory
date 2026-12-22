@@ -1,168 +1,42 @@
 {
-  "name": "AI B2B Hiring-Signal Engine: 7-ATS Monitoring, Intent Scoring, Gmail Drafts & Slack Alerts",
+  "name": "Daily B2B Hiring Signals & AI Jobs Monitor (Multi-ATS API -> Digest)",
   "nodes": [
     {
       "parameters": {
-        "content": "### How it works\nThis end-to-end B2B Revenue Operations workflow monitors your ICP target accounts every weekday morning across **7 ATS platforms — Workday (Fortune 500), Greenhouse, Ashby, Lever, SmartRecruiters, Workable, and Recruitee** — using direct public ATS JSON APIs (no headless browser or proxies), scores buying intent, drafts personalized outbound emails in Gmail for hot accounts, and routes tiered alerts to Slack and Google Sheets.\n\n1. **Read Active ICP Accounts:** Loads active target accounts (`Domain`, `AccountOwner`, `Tier`, `ICPNotes`) from your Google Sheets CRM list instead of hardcoding domains.\n2. **Auto-Detect 7 ATS & Stateful Diff:** Calls the pure-HTTP Multi-ATS Jobs API v2.1 (`onlyNewJobs: true`) to auto-detect each domain's ATS and return only brand-new openings since the previous run. Failed API calls route cleanly to an Ops Slack error alert.\n3. **Intent Scoring & Priority Switch:** Scores every new posting (0–100) based on seniority (`VP/Head/Director/Staff`), buying-signal keywords, salary transparency, and multi-role hiring surge velocity, archives every row to Google Sheets, and branches by priority (`HOT`, `WARM`, or `LOG_ONLY`).\n4. **HOT Branch (AI Analysis + Gmail Draft):** Groups all HOT openings per account, uses an LLM chain with Structured Output Parser to generate a buying thesis + personalized outbound email, saves a human-in-the-loop **Gmail Draft**, and posts an urgent `#hot-buying-signals` Slack alert tagging the account owner.\n5. **WARM Branch (Daily Digest):** Compiles medium-priority signals into a single clean account-grouped `#hiring-signals` Slack digest.\n\n### Setup\n1. **Google Sheets:** Create a spreadsheet with two tabs: `TargetAccounts` (columns: `Domain`, `AccountOwner`, `Tier`, `ICPNotes`, `Status`) and `HiringSignals` (columns: `ScrapedAt`, `IntentScore`, `PriorityTier`, `AccountOwner`, `ATS`, `Company`, `Title`, `Department`, `Location`, `Workplace`, `Compensation`, `PublishedAt`, `JobURL`). Replace `REPLACE_WITH_YOUR_SPREADSHEET_ID` in both Google Sheets nodes.\n2. **Apify Header Auth:** Create an Apify account (`$5/mo` free tier covers 5,000 jobs at `$1/1k`), copy your token (`Settings -> API & Integrations`), and attach a Header Auth credential (`Authorization: Bearer YOUR_APIFY_TOKEN`) to **Fetch New 7-ATS Roles (HTTP)**.\n3. **OpenAI, Gmail & Slack:** Connect your OpenAI credential to **OpenAI Chat Model (gpt-4o-mini)**, Gmail OAuth to **Create Personalized Gmail Draft**, and Slack credentials to the Slack alert nodes (`#hot-buying-signals`, `#hiring-signals`, `#revops-alerts`).\n4. **Activate:** Run once manually to verify sheet mapping, then toggle the workflow Active.\n\n### Customization\n- Adjust scoring weights or buying-intent keywords inside **Score Buying Intent & Attach Owner**.\n- Swap `companyPreset: \"custom\"` for `\"fortune-500-workday\"` or `\"all-verified-750\"` inside **Prepare Domain Batch & Filters** to scan pre-verified boards without maintaining a target list.\n- Replace **Create Personalized Gmail Draft** with HubSpot, Salesforce, or Clay webhook enrichment.",
-        "height": 860,
-        "width": 540,
-        "color": 3
-      },
-      "id": "note-overview-yellow",
-      "name": "Overview & Setup Guide",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [40, 40]
-    },
-    {
-      "parameters": {
-        "content": "## Stage 1: Trigger & ICP Account List\nRuns every weekday at 08:30, reads active accounts from Google Sheets (`TargetAccounts`), and prepares a clean domain batch + owner lookup table.",
+        "content": "## Daily Multi-ATS Hiring Signals (735 Verified Boards, 6 ATS)\n\nMonitors **59,000+ live jobs & 8,300+ salaries** across **Greenhouse, Ashby, Lever, SmartRecruiters, Workable & Recruitee** every morning with zero proxies, zero duplicates (`onlyNewJobs`), and optional `companyDomains` auto-detect.\n\n### Quick Setup (2 minutes)\n1. Create a free or paid Apify account and open [Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs API](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api).\n2. Open **Fetch Fresh ATS Jobs (Apify)** -> set Header Auth credential `Authorization: Bearer YOUR_APIFY_API_TOKEN`.\n3. Edit `searchQuery` (e.g. `AI Engineer, Machine Learning` or `Account Executive, VP Sales`) and `companyPreset` (`all-verified-735`, `salary-transparent`, `top-ai-tech`, `ai-devtools`, `fintech-saas`, `enterprise-global`, `eu-scaleups`, or `custom` + `companyDomains`).\n4. Connect your Slack / Telegram / Google Sheets node at the end and activate!",
         "height": 340,
-        "width": 860,
-        "color": 7
-      },
-      "id": "note-stage-1",
-      "name": "Stage 1 Note",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [620, 140]
-    },
-    {
-      "parameters": {
-        "content": "## Stage 2: 7-ATS Delta Extraction & Error Guardrail\nQueries Workday, Greenhouse, Ashby, Lever, SmartRecruiters, Workable & Recruitee (`onlyNewJobs: true`). API failures route cleanly to `#revops-alerts`.",
-        "height": 540,
-        "width": 560,
-        "color": 5
-      },
-      "id": "note-stage-2",
-      "name": "Stage 2 Note",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [1520, 140]
-    },
-    {
-      "parameters": {
-        "content": "## Stage 3: Intent Scoring, Archive & Priority Switch\nScores buying intent (0–100) using seniority, department surge velocity & salary bands, logs every row to `HiringSignals`, and routes `HOT` vs `WARM` accounts.",
-        "height": 540,
-        "width": 600,
-        "color": 7
-      },
-      "id": "note-stage-3",
-      "name": "Stage 3 Note",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [2120, 140]
-    },
-    {
-      "parameters": {
-        "content": "## Stage 4: HOT Accounts — AI Thesis, Gmail Draft & Urgent Slack\nAggregates HOT roles per company, runs an LLM chain with Structured Output Parser, saves a human-in-the-loop Gmail Draft, and alerts the account owner in Slack.",
-        "height": 520,
-        "width": 1060,
+        "width": 460,
         "color": 4
       },
-      "id": "note-stage-4",
-      "name": "Stage 4 Note",
+      "id": "note-setup-guide",
+      "name": "Setup Guide",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [2760, 20]
-    },
-    {
-      "parameters": {
-        "content": "## Stage 5: WARM Accounts — Daily Grouped Slack Digest\nCombines medium-intent openings into one clean company-grouped digest and suppresses empty runs.",
-        "height": 300,
-        "width": 840,
-        "color": 6
-      },
-      "id": "note-stage-5",
-      "name": "Stage 5 Note",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [2760, 580]
+      "position": [
+        180,
+        80
+      ]
     },
     {
       "parameters": {
         "rule": {
           "interval": [
             {
-              "field": "cronExpression",
-              "expression": "30 8 * * 1-5"
+              "field": "hours",
+              "hoursInterval": 24,
+              "triggerAtHour": 8
             }
           ]
         }
       },
-      "id": "node-schedule-trigger",
-      "name": "Weekday Morning Trigger (08:30)",
+      "id": "trigger-daily-0800",
+      "name": "Every Morning 08:00",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [660, 280]
-    },
-    {
-      "parameters": {
-        "operation": "read",
-        "documentId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "REPLACE_WITH_YOUR_SPREADSHEET_ID"
-        },
-        "sheetName": {
-          "__rl": true,
-          "mode": "name",
-          "value": "TargetAccounts"
-        },
-        "options": {}
-      },
-      "id": "node-read-icp-accounts",
-      "name": "Read ICP Target Accounts (Sheets)",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [880, 280]
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": false,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
-            {
-              "id": "cond-domain-present",
-              "leftValue": "={{ $json.Domain }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty"
-              }
-            },
-            {
-              "id": "cond-status-active",
-              "leftValue": "={{ ($json.Status || 'Active').toString().trim().toLowerCase() }}",
-              "rightValue": "active",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
-            }
-          ],
-          "combinator": "and"
-        }
-      },
-      "id": "node-filter-active-accounts",
-      "name": "Filter Active ICP Accounts",
-      "type": "n8n-nodes-base.filter",
-      "typeVersion": 2.2,
-      "position": [1080, 280]
-    },
-    {
-      "parameters": {
-        "jsCode": "const rows = $input.all().map((i) => i.json);\nconst domainSet = new Set();\nconst accountLookup = {};\n\nfor (const row of rows) {\n  const rawDomain = String(row.Domain || '').trim().toLowerCase()\n    .replace(/^https?:\\/\\//, '')\n    .replace(/^www\\./, '')\n    .replace(/\\/.*$/, '');\n  if (!rawDomain) continue;\n  domainSet.add(rawDomain);\n  const stem = rawDomain.split('.')[0].replace(/[^a-z0-9]/g, '');\n  accountLookup[stem] = {\n    domain: rawDomain,\n    owner: String(row.AccountOwner || 'Unassigned').trim(),\n    ownerEmail: String(row.OwnerEmail || '').trim(),\n    tier: String(row.Tier || 'Tier 2').trim(),\n    icpNotes: String(row.ICPNotes || '').trim()\n  };\n}\n\nconst companyDomains = [...domainSet];\nif (companyDomains.length === 0) {\n  // Safe fallback sample domains for first-time test runs\n  companyDomains.push('stripe.com', 'linear.app', 'palantir.com', 'canva.com', 'bunq.com');\n}\n\nreturn [{\n  json: {\n    companyPreset: 'custom',\n    companyDomains,\n    searchQuery: 'AI Engineer, Machine Learning, Head of, Director, VP, Account Executive, Revenue Operations, Security',\n    excludeKeywords: ['Intern', 'Internship', 'Student'],\n    includeDescription: true,\n    onlyNewJobs: true,\n    stateStoreName: 'n8n-b2b-hiring-signals-seen',\n    stateRecordName: 'icp_seen_v2',\n    sortBy: 'newest',\n    maxItems: 200,\n    accountLookup\n  }\n}];"
-      },
-      "id": "node-prepare-batch",
-      "name": "Prepare Domain Batch & Filters",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [1280, 280]
+      "position": [
+        200,
+        480
+      ]
     },
     {
       "parameters": {
@@ -181,36 +55,19 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ companyPreset: $json.companyPreset, companyDomains: $json.companyDomains, searchQuery: $json.searchQuery, excludeKeywords: $json.excludeKeywords, includeDescription: $json.includeDescription, onlyNewJobs: $json.onlyNewJobs, stateStoreName: $json.stateStoreName, stateRecordName: $json.stateRecordName, sortBy: $json.sortBy, maxItems: $json.maxItems }) }}",
+        "jsonBody": "{\n  \"companyPreset\": \"all-verified-735\",\n  \"searchQuery\": \"AI Engineer, Machine Learning, LLM\",\n  \"excludeKeywords\": [\"Intern\", \"Internship\"],\n  \"remoteOnly\": false,\n  \"hasSalaryOnly\": false,\n  \"postedWithinDays\": 1,\n  \"onlyNewJobs\": true,\n  \"stateStoreName\": \"n8n-daily-hiring-signals\",\n  \"sortBy\": \"newest\",\n  \"maxItems\": 100\n}",
         "options": {
           "timeout": 120000
         }
       },
-      "id": "node-http-fetch",
-      "name": "Fetch New 7-ATS Roles (HTTP)",
+      "id": "http-apify-multi-ats",
+      "name": "Fetch Fresh ATS Jobs (Apify)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [1580, 280],
-      "onError": "continueErrorOutput"
-    },
-    {
-      "parameters": {
-        "select": "channel",
-        "channelId": {
-          "__rl": true,
-          "mode": "name",
-          "value": "#revops-alerts"
-        },
-        "text": "={{ ':warning: *B2B Hiring Signals Pipeline Error*\\n• Node: Fetch New 7-ATS Roles (HTTP)\\n• Error: ' + ($json.error?.message || $json.message || 'Unknown HTTP failure') + '\\n• Time: ' + $now.toISO() }}",
-        "otherOptions": {
-          "includeLinkToWorkflow": true
-        }
-      },
-      "id": "node-slack-error",
-      "name": "Send Pipeline Error Alert (Slack)",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.3,
-      "position": [1840, 480]
+      "position": [
+        460,
+        480
+      ]
     },
     {
       "parameters": {
@@ -222,7 +79,7 @@
           },
           "conditions": [
             {
-              "id": "cond-valid-title",
+              "id": "cond-title",
               "leftValue": "={{ $json.title }}",
               "rightValue": "",
               "operator": {
@@ -231,7 +88,7 @@
               }
             },
             {
-              "id": "cond-valid-url",
+              "id": "cond-url",
               "leftValue": "={{ $json.jobUrl }}",
               "rightValue": "",
               "operator": {
@@ -243,342 +100,100 @@
           "combinator": "and"
         }
       },
-      "id": "node-filter-valid",
-      "name": "Filter Valid Unseen Roles",
+      "id": "filter-valid-jobs",
+      "name": "Keep Valid Open Roles",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.2,
-      "position": [1840, 260]
+      "position": [
+        720,
+        480
+      ]
     },
     {
       "parameters": {
-        "jsCode": "const jobs = $input.all().map((item) => item.json);\nif (jobs.length === 0) return [];\n\nconst batchMeta = $('Prepare Domain Batch & Filters').first()?.json || {};\nconst accountLookup = batchMeta.accountLookup || {};\n\n// Count hiring velocity per normalized company key\nconst countsByCompany = {};\nfor (const job of jobs) {\n  const key = String(job.companySlug || job.companyName || 'unknown').toLowerCase().replace(/[^a-z0-9]/g, '');\n  countsByCompany[key] = (countsByCompany[key] || 0) + 1;\n}\n\nconst execRegex = /\\b(vp|vice president|head of|director|chief|principal|staff|lead|founding)\\b/i;\nconst highIntentRegex = /\\b(ai|machine learning|llm|revops|revenue operations|enterprise account executive|security|platform|data engineering)\\b/i;\n\nreturn jobs.map((job) => {\n  const title = String(job.title || '');\n  const dept = String(job.department || '');\n  const comp = String(job.compensation || '');\n  const normKey = String(job.companySlug || job.companyName || '').toLowerCase().replace(/[^a-z0-9]/g, '');\n  const meta = accountLookup[normKey] || { domain: '', owner: 'Unassigned', ownerEmail: '', tier: 'Tier 2', icpNotes: '' };\n  const companyNewRoleCount = countsByCompany[normKey] || 1;\n\n  let intentScore = 15;\n  const scoreReasons = [];\n\n  if (execRegex.test(title)) {\n    intentScore += 35;\n    scoreReasons.push('Leadership / Senior role (+35)');\n  }\n  if (highIntentRegex.test(`${title} ${dept}`)) {\n    intentScore += 25;\n    scoreReasons.push('High-intent function (+25)');\n  }\n  if (comp && /\\d{3}[,.]?\\d{3}|\\$\\d{3}k/i.test(comp)) {\n    intentScore += 15;\n    scoreReasons.push('Explicit salary band (+15)');\n  }\n  if (companyNewRoleCount >= 3) {\n    intentScore += 25;\n    scoreReasons.push(`Hiring surge: ${companyNewRoleCount} new roles (+25)`);\n  } else if (companyNewRoleCount === 2) {\n    intentScore += 10;\n    scoreReasons.push('Multi-role expansion (+10)');\n  }\n  if (meta.tier.toLowerCase().includes('1')) {\n    intentScore += 10;\n    scoreReasons.push('Tier 1 target account (+10)');\n  }\n\n  intentScore = Math.min(100, intentScore);\n  const priorityTier = intentScore >= 70 ? 'HOT' : intentScore >= 40 ? 'WARM' : 'LOG_ONLY';\n  const descriptionSnippet = String(job.descriptionText || '').replace(/\\s+/g, ' ').trim().slice(0, 600);\n\n  return {\n    json: {\n      ...job,\n      accountDomain: meta.domain,\n      accountOwner: meta.owner,\n      ownerEmail: meta.ownerEmail,\n      accountTier: meta.tier,\n      icpNotes: meta.icpNotes,\n      companyNewRoleCount,\n      intentScore,\n      priorityTier,\n      scoreReasons: scoreReasons.join('; '),\n      descriptionSnippet\n    }\n  };\n});"
+        "jsCode": "const jobs = $input.all().map((i) => i.json);\nif (!jobs.length) {\n  return [{ json: { count: 0, summaryText: 'No matching new ATS roles posted in the last 24h.', jobs: [] } }];\n}\n\nconst top = jobs.slice(0, 20);\nconst lines = top.map((j, idx) => {\n  const sal = j.compensation ? ` | ${j.compensation}` : '';\n  const wp = j.workplaceType && j.workplaceType !== 'unspecified' ? ` [${j.workplaceType}]` : '';\n  return `${idx + 1}. **${j.companyName}** (${j.ats}) — ${j.title}${wp}${sal}\\n   Location: ${j.location || 'N/A'} | Apply: ${j.jobUrl}`;\n});\n\nreturn [{\n  json: {\n    count: jobs.length,\n    companiesMatched: [...new Set(jobs.map((j) => j.companyName))].length,\n    summaryText: `Fresh Multi-ATS Hiring Signals (${jobs.length} new roles)\\n\\n` + lines.join('\\n\\n'),\n    generatedAt: new Date().toISOString()\n  }\n}];"
       },
-      "id": "node-score-intent",
-      "name": "Score Buying Intent & Attach Owner",
+      "id": "code-format-digest",
+      "name": "Build Daily Hiring Digest",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [2180, 260]
+      "position": [
+        980,
+        480
+      ]
     },
     {
       "parameters": {
-        "operation": "append",
-        "documentId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "REPLACE_WITH_YOUR_SPREADSHEET_ID"
-        },
-        "sheetName": {
-          "__rl": true,
-          "mode": "name",
-          "value": "HiringSignals"
-        },
-        "columns": {
-          "mappingMode": "defineBelow",
-          "value": {
-            "ScrapedAt": "={{ $json.scrapedAt }}",
-            "IntentScore": "={{ $json.intentScore }}",
-            "PriorityTier": "={{ $json.priorityTier }}",
-            "AccountOwner": "={{ $json.accountOwner }}",
-            "ATS": "={{ $json.ats }}",
-            "Company": "={{ $json.companyName }}",
-            "Title": "={{ $json.title }}",
-            "Department": "={{ $json.department }}",
-            "Location": "={{ $json.location }}",
-            "Workplace": "={{ $json.workplaceType }}",
-            "Compensation": "={{ $json.compensation }}",
-            "PublishedAt": "={{ $json.publishedAt }}",
-            "JobURL": "={{ $json.jobUrl }}"
-          }
-        },
-        "options": {}
+        "content": "## Connect Your Destination Here\nAttach **Slack**, **Telegram**, **Discord**, **Gmail**, or **Google Sheets** to `Build Daily Hiring Digest` (for a single digest) or directly to `Keep Valid Open Roles` (for 1 row per job in Google Sheets / Airtable / HubSpot).",
+        "height": 180,
+        "width": 360,
+        "color": 5
       },
-      "id": "node-sheets-log",
-      "name": "Log Scored Signals (Google Sheets)",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [2440, 480]
-    },
-    {
-      "parameters": {
-        "rules": {
-          "values": [
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict"
-                },
-                "conditions": [
-                  {
-                    "id": "rule-hot",
-                    "leftValue": "={{ $json.priorityTier }}",
-                    "rightValue": "HOT",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    }
-                  }
-                ],
-                "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "HOT"
-            },
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict"
-                },
-                "conditions": [
-                  {
-                    "id": "rule-warm",
-                    "leftValue": "={{ $json.priorityTier }}",
-                    "rightValue": "WARM",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    }
-                  }
-                ],
-                "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "WARM"
-            }
-          ]
-        },
-        "options": {
-          "fallbackOutput": "none"
-        }
-      },
-      "id": "node-priority-switch",
-      "name": "Route by Buying-Intent Priority",
-      "type": "n8n-nodes-base.switch",
-      "typeVersion": 3.2,
-      "position": [2440, 260]
-    },
-    {
-      "parameters": {
-        "jsCode": "const hotJobs = $input.all().map((i) => i.json);\nif (hotJobs.length === 0) return [];\n\nconst grouped = {};\nfor (const job of hotJobs) {\n  const key = job.companyName || job.companySlug || 'Unknown';\n  if (!grouped[key]) grouped[key] = [];\n  grouped[key].push(job);\n}\n\nreturn Object.entries(grouped).map(([company, roles]) => {\n  roles.sort((a, b) => (b.intentScore || 0) - (a.intentScore || 0));\n  const top = roles[0];\n  const roleBullets = roles.slice(0, 5).map((r) => {\n    const salary = r.compensation ? ` | Comp: ${r.compensation}` : '';\n    return `- ${r.title} (${r.department || 'General'} | ${r.location || 'Unspecified'}${salary}) — ${r.jobUrl}`;\n  }).join('\\n');\n  const jdHighlights = roles.slice(0, 2)\n    .map((r) => r.descriptionSnippet ? `[${r.title}]: ${r.descriptionSnippet}` : '')\n    .filter(Boolean)\n    .join('\\n\\n');\n\n  return {\n    json: {\n      company,\n      ats: top.ats || 'ats',\n      accountDomain: top.accountDomain || '',\n      accountOwner: top.accountOwner || 'Unassigned',\n      ownerEmail: top.ownerEmail || '',\n      accountTier: top.accountTier || 'Tier 2',\n      icpNotes: top.icpNotes || '',\n      topIntentScore: top.intentScore || 70,\n      hotRoleCount: roles.length,\n      scoreReasons: top.scoreReasons || '',\n      roleBullets,\n      jdHighlights\n    }\n  };\n});"
-      },
-      "id": "node-aggregate-hot",
-      "name": "Aggregate HOT Roles by Account",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [2820, 180]
-    },
-    {
-      "parameters": {
-        "promptType": "define",
-        "text": "={{ 'Analyze this live B2B hiring signal and draft a concise, non-generic outbound email for the account owner.\\n\\nCompany: ' + $json.company + ' (' + ($json.accountDomain || 'domain unknown') + ')\\nATS: ' + $json.ats + '\\nAccount Owner: ' + $json.accountOwner + ' | Tier: ' + $json.accountTier + '\\nICP Notes: ' + ($json.icpNotes || 'None') + '\\nTop Intent Score: ' + $json.topIntentScore + '/100 (' + $json.scoreReasons + ')\\n\\nNew HOT Roles (' + $json.hotRoleCount + '):\\n' + $json.roleBullets + '\\n\\nJob Description Excerpts:\\n' + ($json.jdHighlights || 'Not provided') }}",
-        "hasOutputParser": true,
-        "messages": {
-          "messageValues": [
-            {
-              "message": "You are a sharp B2B Revenue Operations analyst. Write concise, factual buying-signal summaries and plain-text cold email drafts (under 110 words, zero fluff, referencing specific job titles and technical details from the job descriptions)."
-            }
-          ]
-        }
-      },
-      "id": "node-ai-chain",
-      "name": "Analyze Signal & Draft Outreach (AI)",
-      "type": "@n8n/n8n-nodes-langchain.chainLlm",
-      "typeVersion": 1.6,
-      "position": [3060, 180]
-    },
-    {
-      "parameters": {
-        "model": {
-          "__rl": true,
-          "value": "gpt-4o-mini",
-          "mode": "list",
-          "cachedResultName": "gpt-4o-mini"
-        },
-        "options": {
-          "temperature": 0.3
-        }
-      },
-      "id": "node-openai-chat",
-      "name": "OpenAI Chat Model (gpt-4o-mini)",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.2,
-      "position": [3000, 380]
-    },
-    {
-      "parameters": {
-        "jsonSchemaExample": "{\n  \"buyingThesis\": \"Company is expanding its AI platform engineering team with 3 senior hires, indicating active budget for data and automation infrastructure.\",\n  \"targetPersona\": \"VP of Engineering or Head of Revenue Operations\",\n  \"emailSubject\": \"Noticed your Staff AI Engineer & RevOps build-out\",\n  \"personalizedEmailBody\": \"Hi [Name],\\n\\nSaw you just opened Staff AI Engineer and RevOps roles on your team...\",\n  \"slackCallout\": \"High-urgency build-out across AI & RevOps — recommended immediate outreach.\"\n}"
-      },
-      "id": "node-structured-parser",
-      "name": "Structured Output Parser",
-      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
-      "typeVersion": 1.2,
-      "position": [3220, 380]
-    },
-    {
-      "parameters": {
-        "resource": "draft",
-        "operation": "create",
-        "subject": "={{ $json.output.emailSubject || ('Hiring signal: ' + $('Aggregate HOT Roles by Account').item.json.company) }}",
-        "emailType": "text",
-        "message": "={{ $json.output.personalizedEmailBody + '\\n\\n---\\n[Internal Context for ' + $('Aggregate HOT Roles by Account').item.json.accountOwner + ']\\nBuying Thesis: ' + $json.output.buyingThesis + '\\nTarget Persona: ' + $json.output.targetPersona + '\\nMatched Roles:\\n' + $('Aggregate HOT Roles by Account').item.json.roleBullets }}",
-        "options": {
-          "sendTo": "={{ $('Aggregate HOT Roles by Account').item.json.ownerEmail || '' }}"
-        }
-      },
-      "id": "node-gmail-draft",
-      "name": "Create Personalized Gmail Draft",
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.1,
-      "position": [3360, 120]
-    },
-    {
-      "parameters": {
-        "select": "channel",
-        "channelId": {
-          "__rl": true,
-          "mode": "name",
-          "value": "#hot-buying-signals"
-        },
-        "text": "={{ ':fire: *HOT Hiring Signal — ' + $('Aggregate HOT Roles by Account').item.json.company + '* (' + $('Aggregate HOT Roles by Account').item.json.ats + ' | Score: *' + $('Aggregate HOT Roles by Account').item.json.topIntentScore + '/100*)\\n*Owner:* ' + $('Aggregate HOT Roles by Account').item.json.accountOwner + ' (' + $('Aggregate HOT Roles by Account').item.json.accountTier + ')\\n*Buying Thesis:* ' + $json.output.buyingThesis + '\\n*Target Persona:* ' + $json.output.targetPersona + '\\n\\n*New Roles:*\\n' + $('Aggregate HOT Roles by Account').item.json.roleBullets + '\\n\\n:envelope: _Personalized Gmail draft created & ready for review._' }}",
-        "otherOptions": {
-          "includeLinkToWorkflow": false
-        }
-      },
-      "id": "node-slack-hot",
-      "name": "Send Urgent HOT Account Alert (Slack)",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.3,
-      "position": [3600, 180]
-    },
-    {
-      "parameters": {
-        "jsCode": "const jobs = $input.all().map((item) => item.json);\nif (jobs.length === 0) {\n  return [{ json: { hasWarmRoles: false, totalWarmRoles: 0, slackText: '' } }];\n}\n\nconst grouped = {};\nfor (const job of jobs) {\n  const company = job.companyName || job.companySlug || 'Unknown';\n  if (!grouped[company]) grouped[company] = [];\n  grouped[company].push(job);\n}\n\nconst sections = Object.entries(grouped).map(([company, roles]) => {\n  const ats = roles[0].ats || 'ats';\n  const owner = roles[0].accountOwner || 'Unassigned';\n  const lines = roles.slice(0, 5).map((r) => {\n    const salary = r.compensation ? ` | ${r.compensation}` : '';\n    const workplace = r.workplaceType && r.workplaceType !== 'unspecified' ? ` [${r.workplaceType}]` : '';\n    return `• <${r.jobUrl}|${r.title}>${workplace}${salary} (Score ${r.intentScore}) — ${r.location || 'Unspecified'}`;\n  });\n  const extra = roles.length > 5 ? `\\n  _+${roles.length - 5} more roles_` : '';\n  return `*${company}* (${ats} · Owner: ${owner} · ${roles.length} new)\\n${lines.join('\\n')}${extra}`;\n});\n\nreturn [{\n  json: {\n    hasWarmRoles: true,\n    totalWarmRoles: jobs.length,\n    accountsHiring: Object.keys(grouped).length,\n    slackText: `:radar: *Daily WARM B2B Hiring Digest* — ${jobs.length} new roles across ${Object.keys(grouped).length} accounts\\n\\n${sections.join('\\n\\n')}`,\n    generatedAt: new Date().toISOString()\n  }\n}];"
-      },
-      "id": "node-build-warm-digest",
-      "name": "Build Daily WARM Hiring Digest",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [2820, 700]
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
-            {
-              "id": "cond-has-warm",
-              "leftValue": "={{ $json.hasWarmRoles }}",
-              "rightValue": true,
-              "operator": {
-                "type": "boolean",
-                "operation": "equals"
-              }
-            }
-          ],
-          "combinator": "and"
-        }
-      },
-      "id": "node-if-warm",
-      "name": "Only Post If WARM Roles Exist",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [3080, 700]
-    },
-    {
-      "parameters": {
-        "select": "channel",
-        "channelId": {
-          "__rl": true,
-          "mode": "name",
-          "value": "#hiring-signals"
-        },
-        "text": "={{ $json.slackText }}",
-        "otherOptions": {
-          "includeLinkToWorkflow": false
-        }
-      },
-      "id": "node-slack-warm",
-      "name": "Post Daily WARM Digest (Slack)",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.3,
-      "position": [3360, 700]
+      "id": "note-destination",
+      "name": "Next Step: Alert / CRM",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1220,
+        440
+      ]
     }
   ],
   "connections": {
-    "Weekday Morning Trigger (08:30)": {
-      "main": [[{ "node": "Read ICP Target Accounts (Sheets)", "type": "main", "index": 0 }]]
-    },
-    "Read ICP Target Accounts (Sheets)": {
-      "main": [[{ "node": "Filter Active ICP Accounts", "type": "main", "index": 0 }]]
-    },
-    "Filter Active ICP Accounts": {
-      "main": [[{ "node": "Prepare Domain Batch & Filters", "type": "main", "index": 0 }]]
-    },
-    "Prepare Domain Batch & Filters": {
-      "main": [[{ "node": "Fetch New 7-ATS Roles (HTTP)", "type": "main", "index": 0 }]]
-    },
-    "Fetch New 7-ATS Roles (HTTP)": {
+    "Every Morning 08:00": {
       "main": [
-        [{ "node": "Filter Valid Unseen Roles", "type": "main", "index": 0 }],
-        [{ "node": "Send Pipeline Error Alert (Slack)", "type": "main", "index": 0 }]
+        [
+          {
+            "node": "Fetch Fresh ATS Jobs (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
-    "Filter Valid Unseen Roles": {
-      "main": [[{ "node": "Score Buying Intent & Attach Owner", "type": "main", "index": 0 }]]
-    },
-    "Score Buying Intent & Attach Owner": {
-      "main": [[
-        { "node": "Route by Buying-Intent Priority", "type": "main", "index": 0 },
-        { "node": "Log Scored Signals (Google Sheets)", "type": "main", "index": 0 }
-      ]]
-    },
-    "Route by Buying-Intent Priority": {
+    "Fetch Fresh ATS Jobs (Apify)": {
       "main": [
-        [{ "node": "Aggregate HOT Roles by Account", "type": "main", "index": 0 }],
-        [{ "node": "Build Daily WARM Hiring Digest", "type": "main", "index": 0 }]
+        [
+          {
+            "node": "Keep Valid Open Roles",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
-    "Aggregate HOT Roles by Account": {
-      "main": [[{ "node": "Analyze Signal & Draft Outreach (AI)", "type": "main", "index": 0 }]]
-    },
-    "OpenAI Chat Model (gpt-4o-mini)": {
-      "ai_languageModel": [[{ "node": "Analyze Signal & Draft Outreach (AI)", "type": "ai_languageModel", "index": 0 }]]
-    },
-    "Structured Output Parser": {
-      "ai_outputParser": [[{ "node": "Analyze Signal & Draft Outreach (AI)", "type": "ai_outputParser", "index": 0 }]]
-    },
-    "Analyze Signal & Draft Outreach (AI)": {
-      "main": [[
-        { "node": "Create Personalized Gmail Draft", "type": "main", "index": 0 },
-        { "node": "Send Urgent HOT Account Alert (Slack)", "type": "main", "index": 0 }
-      ]]
-    },
-    "Build Daily WARM Hiring Digest": {
-      "main": [[{ "node": "Only Post If WARM Roles Exist", "type": "main", "index": 0 }]]
-    },
-    "Only Post If WARM Roles Exist": {
+    "Keep Valid Open Roles": {
       "main": [
-        [{ "node": "Post Daily WARM Digest (Slack)", "type": "main", "index": 0 }],
-        []
+        [
+          {
+            "node": "Build Daily Hiring Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
   "active": false,
-  "settings": { "executionOrder": "v1" },
-  "versionId": "2.1.0",
-  "meta": { "templateCredsSetupCompleted": false },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1.0.0",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
   "tags": [
-    { "name": "B2B Sales" },
-    { "name": "AI" },
-    { "name": "Lead Generation" },
-    { "name": "HR & Recruiting" },
-    { "name": "Apify" }
+    {
+      "name": "apify"
+    },
+    {
+      "name": "jobs"
+    },
+    {
+      "name": "hiring-signals"
+    },
+    {
+      "name": "b2b-leads"
+    }
   ]
 }
