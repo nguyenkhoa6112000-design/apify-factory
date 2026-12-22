@@ -1,15 +1,30 @@
 {
-  "title": "Workday, Greenhouse, Ashby, Lever, Workable & Multi-ATS API Input",
+  "title": "B2B Tech Stack, Hiring Signals & Multi-ATS Jobs API v3.0 Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "outputMode": {
+      "sectionCaption": "Quick Start — Jobs or B2B Company Buying Signals (TheirStack Alternative)",
+      "sectionDescription": "Export individual job openings OR aggregated Company Buying-Intent & Tech-Stack rows ready for Clay, HubSpot, n8n, and Recruiting.",
+      "title": "Output Mode",
+      "type": "string",
+      "editor": "select",
+      "description": "'jobs' outputs individual job postings enriched with detectedTechStack & companyBuyingIntentScore. 'companies' outputs 1 aggregated row per company ranked by Buying Intent Score (0-100) + full detected tech stack.",
+      "default": "jobs",
+      "enum": [
+        "jobs",
+        "companies"
+      ],
+      "enumTitles": [
+        "Individual Job Listings (enriched with Tech Stack & Company Intent)",
+        "Company Buying-Intent & Tech-Stack Signals (1 row/company — Clay/CRM ready)"
+      ]
+    },
     "companyPreset": {
-      "sectionCaption": "Quick Start (Zero-Config Search)",
-      "sectionDescription": "Pick a pre-verified company directory OR paste target company domains below, enter optional keywords, and click Start.",
       "title": "Company Directory Preset",
       "type": "string",
       "editor": "select",
-      "description": "Search live jobs across 750+ verified boards across 7 ATS (including Fortune 500 Workday) — or pick 'custom' to scan only your own companyDomains / Workday URLs / slugs.",
+      "description": "Search live jobs & tech stacks across 750+ verified boards across 7 ATS (including Fortune 500 Workday) — or pick 'custom' to scan only your own companyDomains / Workday URLs / slugs.",
       "default": "top-ai-tech",
       "enum": [
         "top-ai-tech",
@@ -47,8 +62,29 @@
       "title": "Quick Keyword Search",
       "type": "string",
       "editor": "textfield",
-      "description": "Comma-separated keywords (e.g. 'AI Engineer, Machine Learning' or 'Account Executive'). Leave blank for all open roles.",
+      "description": "Comma-separated keywords (e.g. 'AI Engineer, Machine Learning' or 'Account Executive, SDR'). Leave blank for all open roles.",
       "prefill": ""
+    },
+    "techStackFilter": {
+      "title": "Filter by Tech Stack Mentioned in JDs (e.g. Snowflake, Salesforce, HubSpot)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "TheirStack-style filter: return only jobs/companies whose job descriptions mention at least one of these tools (70+ supported: Salesforce, HubSpot, Snowflake, Databricks, AWS, GCP, Kubernetes, Stripe, Gong, Marketo, PyTorch, LangChain, dbt, Airflow, Kafka, etc.).",
+      "prefill": []
+    },
+    "minBuyingIntentScore": {
+      "title": "Minimum Company Buying Intent Score (0-100)",
+      "type": "integer",
+      "description": "Keep only companies/jobs with Hiring Velocity & Buying Intent Score >= N (e.g. 70 for HIGH INTENT expanding accounts, 0 for all).",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100
+    },
+    "extractTechStack": {
+      "title": "Detect 70+ Tech Stack Tools & Role Categories",
+      "type": "boolean",
+      "description": "Automatically extracts SaaS, CRM, Cloud, Data & AI tech stacks from live JDs (keeps output lean unless Include Full Job Description is also enabled).",
+      "default": true
     },
     "remoteOnly": {
       "title": "Remote Jobs Only",
@@ -63,9 +99,9 @@
       "default": false
     },
     "maxItems": {
-      "title": "Maximum Total Jobs to Return",
+      "title": "Maximum Total Records to Return",
       "type": "integer",
-      "description": "Hard cap on total output records (controls PPE cost: 200 jobs = $0.20, 1,000 jobs = $1.00 — $0 start fee).",
+      "description": "Hard cap on output records (controls PPE cost: 200 records = $0.20, 1,000 records = $1.00 — $0 start fee).",
       "default": 200,
       "minimum": 1,
       "maximum": 50000
@@ -162,7 +198,7 @@
     "includeDescription": {
       "title": "Include Full Job Description (where supported)",
       "type": "boolean",
-      "description": "Include clean plain-text job description for Greenhouse, Ashby, Lever, Workable, and Recruitee.",
+      "description": "Include full plain-text job description in output records (not required for Tech Stack detection).",
       "default": false
     },
     "workdayCompanies": {

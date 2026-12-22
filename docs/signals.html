@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live B2B Hiring Intent & Tech Stack Signals — Free CSV Sample (TheirStack Alternative)</title>
+  <meta name="description" content="Live B2B buying-intent scores (0-100), 14-day hiring velocity, public salaries & 70+ detected tech stack tools (Salesforce, Snowflake, HubSpot, AWS, Kubernetes, PyTorch) extracted straight from official company ATS boards. Free CSV export for Clay, HubSpot, GTM & Recruiting teams." />
+  <meta property="og:title" content="Live B2B Hiring Intent & Tech Stack Signals — Free CSV Sample" />
+  <meta property="og:description" content="100+ high-growth tech & SaaS companies ranked by 14-day hiring velocity + detected tech stack from live job descriptions. Download free Clay/CRM CSV." />
+  <meta property="og:image" content="https://nguyenkhoa6112000-design.github.io/apify-factory/ph/gallery-3-architecture.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg:#070b14; --card:#101726; --card2:#162033; --border:#23314d; --text:#eef2ff; --muted:#94a3b8; --accent:#38bdf8; --green:#10b981; --amber:#f59e0b; --rose:#f43f5e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:1280px; margin:0 auto; padding:24px 18px 70px; }
+    .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+    .brand { font-weight:800; font-size:15px; letter-spacing:-0.01em; color:#f8fafc; text-decoration:none; }
+    .nav { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .nav a { color:var(--muted); text-decoration:none; font-size:13.5px; font-weight:600; padding:6px 11px; border-radius:8px; border:1px solid transparent; }
+    .nav a:hover { color:#fff; border-color:var(--border); }
+    .nav a.cta { background:linear-gradient(135deg,#10b981,#0ea5e9); color:#04131c; font-weight:700; }
+    .hero { background:linear-gradient(180deg,#111a2e 0%,#0b1120 100%); border:1px solid var(--border); border-radius:16px; padding:26px 24px; margin-bottom:20px; }
+    .eyebrow { display:inline-block; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#34d399; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.3); padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 8px; font-size:28px; line-height:1.2; letter-spacing:-0.02em; }
+    .lead { margin:0 0 18px; color:#cbd5e1; font-size:15px; max-width:900px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .btn { display:inline-flex; align-items:center; gap:7px; padding:10px 16px; border-radius:9px; font-size:13.5px; font-weight:700; text-decoration:none; cursor:pointer; border:1px solid var(--border); background:var(--card2); color:#f8fafc; }
+    .btn-primary { background:#10b981; color:#042016; border-color:#10b981; }
+    .btn-blue { background:#0284c7; color:#fff; border-color:#0284c7; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:18px 0; }
+    .stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+    .stat .k { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    .stat .v { font-size:24px; font-weight:800; color:#f8fafc; margin-top:2px; }
+    .controls { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:16px; display:flex; flex-direction:column; gap:12px; }
+    .ctrl-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .search { flex:1; min-width:240px; background:#090f1d; border:1px solid var(--border); color:#fff; padding:9px 12px; border-radius:8px; font-size:13.5px; }
+    select { background:#090f1d; border:1px solid var(--border); color:#fff; padding:9px 11px; border-radius:8px; font-size:13px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .chip-label { font-size:12px; color:var(--muted); margin-right:4px; font-weight:600; }
+    .chip { background:#0b1324; border:1px solid var(--border); color:#cbd5e1; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; }
+    .chip.active { background:#0284c7; border-color:#38bdf8; color:#fff; }
+    .table-wrap { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th { text-align:left; padding:12px 12px; background:#0d1424; color:#94a3b8; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--border); white-space:nowrap; }
+    td { padding:12px 12px; border-bottom:1px solid #1b263d; vertical-align:top; }
+    tr:hover td { background:rgba(56,189,248,.04); }
+    .score { display:inline-flex; align-items:center; gap:5px; font-weight:800; padding:3px 9px; border-radius:7px; font-family:ui-monospace,monospace; font-size:12px; }
+    .score.HIGH { background:rgba(16,185,129,.16); color:#34d399; border:1px solid rgba(16,185,129,.35); }
+    .score.MEDIUM { background:rgba(245,158,11,.16); color:#fbbf24; border:1px solid rgba(245,158,11,.35); }
+    .score.STANDARD { background:rgba(148,163,184,.14); color:#cbd5e1; border:1px solid rgba(148,163,184,.28); }
+    .co-name { font-weight:700; font-size:14px; color:#f8fafc; text-transform:capitalize; }
+    .co-sub { font-size:11.5px; color:var(--muted); margin-top:2px; }
+    .tags { display:flex; flex-wrap:wrap; gap:4px; max-width:340px; }
+    .tag { font-size:11px; padding:2px 7px; border-radius:5px; background:#172238; border:1px solid #283a5c; color:#e2e8f0; white-space:nowrap; }
+    .tag.hit { background:rgba(56,189,248,.22); border-color:#38bdf8; color:#fff; font-weight:700; }
+    .roles-mini { font-size:12px; color:#cbd5e1; max-width:310px; }
+    .roles-mini a { color:#38bdf8; text-decoration:none; }
+    .roles-mini a:hover { text-decoration:underline; }
+    .sal { color:#34d399; font-weight:600; font-size:12px; white-space:nowrap; }
+    .footer-cta { margin-top:24px; background:linear-gradient(135deg,#0f1f3a,#0c2224); border:1px solid rgba(52,211,153,.35); border-radius:14px; padding:22px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+    .footer-cta h2 { margin:0 0 6px; font-size:19px; }
+    .footer-cta p { margin:0; color:#cbd5e1; font-size:13.5px; max-width:720px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./index.html">⚡ FastData Studio · B2B Hiring Signals & ATS API</a>
+      <div class="nav">
+        <a href="./index.html">Remote Salary Explorer (4,300+ jobs)</a>
+        <a href="./n8n-multi-ats-hiring-signals.json" download>Free 25-Node n8n JSON</a>
+        <a class="cta" href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api" target="_blank" rel="noopener">Run API ($1/1k · $5 Free) →</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <span class="eyebrow">Live B2B Sample · Direct Official ATS JSON (Zero LinkedIn Scraping)</span>
+      <h1>B2B Buying Intent & Tech Stack Signals — Live Company Dataset</h1>
+      <p class="lead">
+        Built for <b>Outbound Agencies, Clay Workflows, GTM Teams & Tech Recruiters</b>. Instead of paying <b>$59–$499/mo</b> for TheirStack or burning Clay waterfalls, pull <b>70+ detected tech stack tools</b>, <b>14-day hiring velocity</b>, <b>Sales/AI expansion counts</b>, and <b>public salary bands</b> directly from 750+ official ATS boards at <b>$1.00 / 1,000 records</b> (Apify's free $5 tier covers 5,000 records).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./b2b-hiring-intent-sample.csv" download>⬇ Download Free CSV (Clay / HubSpot Ready)</a>
+        <a class="btn btn-blue" href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api" target="_blank" rel="noopener">⚡ Run on Your Target Domains ($1/1k)</a>
+        <a class="btn" href="./n8n-multi-ats-hiring-signals.json" download>🧩 Download 25-Node n8n AI Workflow</a>
+      </div>
+    </section>
+
+    <div class="stats" id="statsRow">
+      <div class="stat"><div class="k">Live Companies Scanned</div><div class="v" id="stCompanies">...</div></div>
+      <div class="stat"><div class="k">Total Open Roles</div><div class="v" id="stRoles">...</div></div>
+      <div class="stat"><div class="k">Active Sales / GTM Roles</div><div class="v" id="stSales">...</div></div>
+      <div class="stat"><div class="k">Active AI / ML Roles</div><div class="v" id="stAi">...</div></div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-row">
+        <input class="search" id="q" placeholder="Search company, tech stack (Snowflake, Salesforce, HubSpot, AWS, PyTorch) or role..." />
+        <select id="tierFilter">
+          <option value="ALL">All Intent Tiers</option>
+          <option value="HIGH">HIGH Intent (70–100)</option>
+          <option value="MEDIUM">MEDIUM Intent (48–69)</option>
+        </select>
+        <select id="roleFocus">
+          <option value="ALL">All Departments</option>
+          <option value="SALES">Hiring Sales / GTM</option>
+          <option value="AI">Hiring AI / ML</option>
+          <option value="SALARY">Has Public Salaries</option>
+        </select>
+      </div>
+      <div class="chips" id="techChips">
+        <span class="chip-label">1-Click Tech Stack Filter:</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Intent Score</th>
+            <th>Company & ATS</th>
+            <th>14d Velocity / Counts</th>
+            <th>Detected Tech Stack (from live JDs)</th>
+            <th>Sample Salary</th>
+            <th>Newest Open Roles</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr><td colspan="6" style="padding:26px;text-align:center;color:#94a3b8;">Loading live B2B company signals...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer-cta">
+      <div>
+        <h2>Want this refreshed daily on YOUR target account list?</h2>
+        <p>Pass any list of target company domains (<code>companyDomains</code>) + optional <code>techStackFilter</code> (e.g. <code>["Salesforce", "Snowflake"]</code>) with <code>outputMode: "companies"</code> on Apify ($1/1k, $0 start fee, $5 free credit = 5,000 records) — or wire directly into Clay, n8n, Slack, or Claude MCP.</p>
+      </div>
+      <a class="btn btn-primary" href="https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api" target="_blank" rel="noopener">Open v3.0 API on Apify →</a>
+    </div>
+  </div>
+
+  <script>
+    const FEATURED_TECH = ['Salesforce', 'HubSpot', 'Snowflake', 'Databricks', 'AWS', 'GCP', 'Kubernetes', 'Terraform', 'Stripe', 'PyTorch', 'dbt', 'Kafka', 'Airflow', 'Datadog', 'Gong', 'OpenAI'];
+    let DATA = { companies: [] };
+    let selectedTech = '';
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function renderChips() {
+      const wrap = document.getElementById('techChips');
+      wrap.innerHTML = '<span class="chip-label">1-Click Tech Stack Filter:</span>' +
+        `<button class="chip ${selectedTech === '' ? 'active' : ''}" onclick="setTech('')">All Stacks</button>` +
+        FEATURED_TECH.map((t) => `<button class="chip ${selectedTech === t ? 'active' : ''}" onclick="setTech('${t}')">${esc(t)}</button>`).join('');
+    }
+
+    window.setTech = (t) => {
+      selectedTech = selectedTech === t ? '' : t;
+      renderChips();
+      renderTable();
+    };
+
+    function renderTable() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const tier = document.getElementById('tierFilter').value;
+      const focus = document.getElementById('roleFocus').value;
+
+      const rows = (DATA.companies || []).filter((c) => {
+        if (tier !== 'ALL' && c.buyingIntentTier !== tier) return false;
+        if (focus === 'SALES' && !(c.salesRoles > 0)) return false;
+        if (focus === 'AI' && !(c.aiRoles > 0)) return false;
+        if (focus === 'SALARY' && !(c.rolesWithSalary > 0)) return false;
+        if (selectedTech && !(c.detectedTechStack || []).includes(selectedTech)) return false;
+        if (q) {
+          const blob = `${c.companyName} ${c.ats} ${(c.detectedTechStack || []).join(' ')} ${(c.topOpenRoles || []).map(r => r.title).join(' ')}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('tbody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="padding:26px;text-align:center;color:#94a3b8;">No matching companies in this 100-company sample — run the full 750-board v3.0 API on Apify with custom companyDomains!</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map((c) => {
+        const stackHtml = (c.detectedTechStack || []).slice(0, 12).map((t) =>
+          `<span class="tag ${selectedTech === t ? 'hit' : ''}">${esc(t)}</span>`
+        ).join('');
+        const rolesHtml = (c.topOpenRoles || []).slice(0, 3).map((r) =>
+          `<div>• <a href="${esc(r.jobUrl || c.boardUrl || '#')}" target="_blank" rel="noopener">${esc(r.title)}</a></div>`
+        ).join('');
+        return `
+          <tr>
+            <td><span class="score ${esc(c.buyingIntentTier)}">${c.buyingIntentScore}/100 · ${esc(c.buyingIntentTier)}</span></td>
+            <td>
+              <div class="co-name">${esc(c.companyName)}</div>
+              <div class="co-sub">${esc(c.ats.toUpperCase())} · ${c.openRoles} open roles</div>
+            </td>
+            <td style="white-space:nowrap;">
+              <div><b>+${c.recentRoles14d}</b> new (14d) · ${c.hiringVelocityPct}%</div>
+              <div class="co-sub">Sales/GTM: <b>${c.salesRoles}</b> · AI/ML: <b>${c.aiRoles}</b> · Eng: <b>${c.engRoles}</b></div>
+            </td>
+            <td><div class="tags">${stackHtml || '<span class="co-sub">Title-only board</span>'}</div></td>
+            <td><span class="sal">${esc(c.sampleSalary || '—')}</span></td>
+            <td><div class="roles-mini">${rolesHtml}</div></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('q').addEventListener('input', renderTable);
+    document.getElementById('tierFilter').addEventListener('change', renderTable);
+    document.getElementById('roleFocus').addEventListener('change', renderTable);
+
+    fetch('./data/b2b-signals-sample.json')
+      .then((r) => r.json())
+      .then((d) => {
+        DATA = d;
+        document.getElementById('stCompanies').textContent = (d.companyCount || 0).toLocaleString();
+        document.getElementById('stRoles').textContent = (d.totalOpenRoles || 0).toLocaleString();
+        document.getElementById('stSales').textContent = (d.totalSalesRoles || 0).toLocaleString();
+        document.getElementById('stAi').textContent = (d.totalAiRoles || 0).toLocaleString();
+        renderChips();
+        renderTable();
+      })
+      .catch(() => {
+        document.getElementById('tbody').innerHTML = '<tr><td colspan="6" style="padding:26px;text-align:center;color:#f87171;">Failed to load live sample JSON.</td></tr>';
+      });
+  </script>
+</body>
+</html>

@@ -1,153 +1,62 @@
 {
   "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
   "actorSpecification": 1,
-  "title": "Workday, Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs Dataset",
-  "description": "Normalized live job listings extracted from 7 public ATS career board APIs (Workday, Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee).",
+  "title": "B2B Tech Stack, Hiring Signals & Multi-ATS Jobs Dataset",
+  "description": "Normalized live job listings & company-level B2B buying intent + tech stack signals across 7 public ATS APIs.",
   "fields": {
     "type": "object",
     "properties": {
-      "ats": {
-        "type": "string",
-        "title": "ATS Platform",
-        "description": "Source ATS identifier (workday, greenhouse, ashby, lever, smartrecruiters, workable, recruitee)."
-      },
-      "companySlug": {
-        "type": "string",
-        "title": "Company Slug",
-        "description": "Board slug identifier."
-      },
-      "companyName": {
-        "type": "string",
-        "title": "Company Name",
-        "description": "Employer display name."
-      },
-      "jobId": {
-        "type": "string",
-        "title": "Job ID",
-        "description": "Unique job identifier on the ATS."
-      },
-      "title": {
-        "type": "string",
-        "title": "Job Title",
-        "description": "Role title."
-      },
-      "department": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "title": "Department",
-        "description": "Primary department if provided."
-      },
-      "team": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "title": "Team",
-        "description": "Team or sub-department if provided."
-      },
-      "location": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "title": "Location",
-        "description": "Job location string."
-      },
-      "country": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "title": "Country",
-        "description": "Country code or name if provided."
-      },
-      "workplaceType": {
-        "type": "string",
-        "title": "Workplace Type",
-        "description": "Normalized workplace type: remote, hybrid, onsite, or unspecified."
-      },
-      "employmentType": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "title": "Employment Type",
-        "description": "Full-time, part-time, contract, intern, etc."
-      },
-      "compensation": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "title": "Compensation",
-        "description": "Salary or compensation summary when published by the board."
-      },
-      "publishedAt": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "title": "Published At",
-        "description": "ISO-8601 publication timestamp."
-      },
-      "updatedAt": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "title": "Updated At",
-        "description": "ISO-8601 last updated timestamp."
-      },
-      "jobUrl": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "title": "Job URL",
-        "description": "Public job listing URL."
-      },
-      "applyUrl": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "title": "Apply URL",
-        "description": "Direct application URL."
-      },
-      "descriptionText": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "title": "Description Text",
-        "description": "Plain-text job description when includeDescription is enabled."
-      },
-      "scrapedAt": {
-        "type": "string",
-        "title": "Scraped At",
-        "description": "ISO-8601 extraction timestamp."
-      }
+      "ats": { "type": "string", "title": "ATS Platform" },
+      "companySlug": { "type": "string", "title": "Company Slug" },
+      "companyName": { "type": "string", "title": "Company Name" },
+      "jobId": { "type": ["string", "null"], "title": "Job ID" },
+      "title": { "type": ["string", "null"], "title": "Job Title" },
+      "roleCategory": { "type": ["string", "null"], "title": "Role Category" },
+      "department": { "type": ["string", "null"], "title": "Department" },
+      "team": { "type": ["string", "null"], "title": "Team" },
+      "location": { "type": ["string", "null"], "title": "Location" },
+      "country": { "type": ["string", "null"], "title": "Country" },
+      "workplaceType": { "type": ["string", "null"], "title": "Workplace Type" },
+      "employmentType": { "type": ["string", "null"], "title": "Employment Type" },
+      "compensation": { "type": ["string", "null"], "title": "Compensation" },
+      "detectedTechStack": { "type": "array", "items": { "type": "string" }, "title": "Detected Tech Stack" },
+      "companyBuyingIntentScore": { "type": ["integer", "null"], "title": "Company Intent Score (0-100)" },
+      "companyBuyingIntentTier": { "type": ["string", "null"], "title": "Company Intent Tier" },
+      "companyTechStack": { "type": "array", "items": { "type": "string" }, "title": "Company Tech Stack" },
+      "companyHiringSignal": { "type": ["string", "null"], "title": "Company Hiring Signal" },
+      "buyingIntentScore": { "type": ["integer", "null"], "title": "Buying Intent Score (0-100)" },
+      "buyingIntentTier": { "type": ["string", "null"], "title": "Buying Intent Tier" },
+      "hiringSignalSummary": { "type": ["string", "null"], "title": "Hiring Signal Summary" },
+      "openRoles": { "type": ["integer", "null"], "title": "Open Roles" },
+      "recentRoles14d": { "type": ["integer", "null"], "title": "New Roles (14d)" },
+      "salesRoles": { "type": ["integer", "null"], "title": "Sales / GTM Roles" },
+      "aiRoles": { "type": ["integer", "null"], "title": "AI / ML Roles" },
+      "sampleSalary": { "type": ["string", "null"], "title": "Sample Salary" },
+      "publishedAt": { "type": ["string", "null"], "title": "Published At" },
+      "updatedAt": { "type": ["string", "null"], "title": "Updated At" },
+      "jobUrl": { "type": ["string", "null"], "title": "Job URL" },
+      "boardUrl": { "type": ["string", "null"], "title": "Board URL" },
+      "applyUrl": { "type": ["string", "null"], "title": "Apply URL" },
+      "descriptionText": { "type": ["string", "null"], "title": "Description Text" },
+      "scrapedAt": { "type": "string", "title": "Scraped At" }
     },
     "required": [
       "ats",
       "companySlug",
-      "jobId",
-      "title",
       "scrapedAt"
     ]
   },
   "views": {
     "overview": {
-      "title": "Jobs Overview",
+      "title": "Jobs & Tech Stack Overview",
       "transformation": {
         "fields": [
           "ats",
           "companyName",
           "title",
-          "department",
-          "location",
+          "roleCategory",
+          "detectedTechStack",
+          "companyBuyingIntentScore",
           "workplaceType",
           "compensation",
           "publishedAt",
@@ -157,42 +66,50 @@
       "display": {
         "component": "table",
         "properties": {
-          "ats": {
-            "label": "ATS",
-            "format": "text"
-          },
-          "companyName": {
-            "label": "Company",
-            "format": "text"
-          },
-          "title": {
-            "label": "Job Title",
-            "format": "text"
-          },
-          "department": {
-            "label": "Department",
-            "format": "text"
-          },
-          "location": {
-            "label": "Location",
-            "format": "text"
-          },
-          "workplaceType": {
-            "label": "Workplace",
-            "format": "text"
-          },
-          "compensation": {
-            "label": "Compensation",
-            "format": "text"
-          },
-          "publishedAt": {
-            "label": "Published",
-            "format": "date"
-          },
-          "jobUrl": {
-            "label": "URL",
-            "format": "link"
-          }
+          "ats": { "label": "ATS", "format": "text" },
+          "companyName": { "label": "Company", "format": "text" },
+          "title": { "label": "Job Title", "format": "text" },
+          "roleCategory": { "label": "Function", "format": "text" },
+          "detectedTechStack": { "label": "Tech Stack", "format": "array" },
+          "companyBuyingIntentScore": { "label": "Intent (0-100)", "format": "number" },
+          "workplaceType": { "label": "Workplace", "format": "text" },
+          "compensation": { "label": "Compensation", "format": "text" },
+          "publishedAt": { "label": "Published", "format": "date" },
+          "jobUrl": { "label": "URL", "format": "link" }
+        }
+      }
+    },
+    "company_signals": {
+      "title": "Company Buying Signals (Clay / CRM)",
+      "transformation": {
+        "fields": [
+          "companyName",
+          "ats",
+          "buyingIntentScore",
+          "buyingIntentTier",
+          "openRoles",
+          "recentRoles14d",
+          "salesRoles",
+          "aiRoles",
+          "detectedTechStack",
+          "sampleSalary",
+          "hiringSignalSummary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "companyName": { "label": "Company", "format": "text" },
+          "ats": { "label": "ATS", "format": "text" },
+          "buyingIntentScore": { "label": "Intent Score", "format": "number" },
+          "buyingIntentTier": { "label": "Tier", "format": "text" },
+          "openRoles": { "label": "Open Roles", "format": "number" },
+          "recentRoles14d": { "label": "New 14d", "format": "number" },
+          "salesRoles": { "label": "Sales/GTM", "format": "number" },
+          "aiRoles": { "label": "AI/ML", "format": "number" },
+          "detectedTechStack": { "label": "Detected Tech Stack", "format": "array" },
+          "sampleSalary": { "label": "Sample Salary", "format": "text" },
+          "hiringSignalSummary": { "label": "Signal Summary", "format": "text" }
         }
       }
     }

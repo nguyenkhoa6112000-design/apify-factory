@@ -12,7 +12,7 @@ const ACTOR_LIBS = {
     'ashby-jobs-api': ['runtime.mjs', 'http.mjs', 'ats-adapters.mjs'],
     'lever-jobs-api': ['runtime.mjs', 'http.mjs', 'ats-adapters.mjs'],
     'smartrecruiters-jobs-api': ['runtime.mjs', 'http.mjs', 'ats-adapters.mjs'],
-    'multi-ats-jobs-aggregator': ['runtime.mjs', 'http.mjs', 'ats-adapters.mjs', 'ats-directory.mjs'],
+    'multi-ats-jobs-aggregator': ['runtime.mjs', 'http.mjs', 'ats-adapters.mjs', 'ats-directory.mjs', 'b2b-signals.mjs'],
     'kalshi-prediction-markets-api': ['runtime.mjs', 'http.mjs', 'kalshi-adapter.mjs'],
     // Batch #2
     'polymarket-markets-api': ['runtime.mjs', 'http.mjs', 'polymarket-adapter.mjs'],

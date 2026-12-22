@@ -1,27 +1,78 @@
-# Workday, Greenhouse, Ashby, Lever, Workable & Multi-ATS Jobs API (v2.1)
+# B2B Hiring Signals, Tech Stack & Multi-ATS Jobs API (v3.0 — TheirStack Alternative)
 
 ![Workday & Multi-ATS Pure-HTTP Architecture — 750 Live Boards, 41MB RAM, $1/1k](https://nguyenkhoa6112000-design.github.io/apify-factory/ph/gallery-3-architecture.png)
 
-Extract **71,900+ live job openings & 8,300+ explicit salary bands** across **750 pre-verified company career boards** on **7 major ATS platforms — Workday (Fortune 500), Greenhouse, Ashby, Lever, SmartRecruiters, Workable, and Recruitee** — OR pass any Workday portal URL (`myworkdayjobs.com`) or raw company domains (`stripe.com`, `openai.com`, `canva.com`, `bunq.com`) to **auto-detect their ATS automatically**.
+**Stop paying `$59–$499/mo` for TheirStack or burning Clay enrichment credits.** Turn **750+ live company career boards** across **7 ATS platforms (Workday Fortune 500, Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee)** into **B2B Buying-Intent Scores (`0–100`)**, **70+ Detected Tech Stack Tools** (`Salesforce`, `HubSpot`, `Snowflake`, `Databricks`, `AWS`, `Kubernetes`, `Stripe`, `Gong`, `PyTorch`...), and **8,300+ explicit salary bands** — at **`$1.00 / 1,000 records` (`$0` start fee)**.
 
-**$1.00 per 1,000 jobs (50% cheaper than $2/1k scrapers, 80% cheaper than browser scrapers)** · **$0 Actor Start fee** · **Apify free $5/mo tier = 5,000 live jobs** · **Pure HTTP JSON (41–110 MB RAM, 3–15s runs)** · **Stateful `onlyNewJobs` delta monitoring**
+**`$1.00 / 1k` (`$0.70/1k` Business)** · **Apify free `$5/mo` tier = 5,000 records** · **Company Signal Mode (`outputMode: "companies"`)** · **Filter by Tech Stack (`techStackFilter`)** · **Pure HTTP JSON (Zero Playwright/Proxies)** · **Official MCP Registry + n8n Ready**
 
-> **Test real output free (zero signup):** Browse **4,388 Live Remote Tech & AI Jobs with Verified Published Salaries** (232 companies, median `$217k`, instant CSV export) powered by this Actor: **[Open Live Explorer](https://nguyenkhoa6112000-design.github.io/apify-factory/)**
+> **Free live B2B sample (zero signup):** Browse **4,300+ Live Remote Salaries + B2B Hiring Intent & Tech Stack Sample CSV** powered by this Actor: **[Open Live Explorer](https://nguyenkhoa6112000-design.github.io/apify-factory/)**
 
-## Why Teams Switch From Playwright Job Scrapers to Pure HTTP
+## Why GTM, Recruiting & Outbound Teams Choose v3.0 Over TheirStack & Browser Scrapers
 
-| Metric | Typical Browser / Playwright Scraper | **Workday & Multi-ATS API v2.1 (This Actor)** |
-|---|---|---|
-| **Cost per 1,000 jobs** | `$2.00 – $10.00 / 1k` + proxy bills | **`$1.00 / 1k`** (`$0.70/1k` Business, `$0` start fee) |
-| **Memory & Speed (15 Fortune 500 Workday boards)** | `1,500–2,000 MB RAM`, 60–180s | **`41.3 MB RAM`**, **`15 seconds`** (`15/15` pass) |
-| **Residential Proxies Needed?** | Usually required | **Zero proxies** (direct public ATS JSON endpoints) |
-| **Domain Auto-Detect (`companyDomains`)** | Manual ATS slug lookup | **Built-in** (`stripe.com`, `linear.app`, `canva.com`) |
-| **Zero-Duplicate Daily Alerts (`onlyNewJobs`)** | DIY database required | **Built-in Apify KV Store diffing** |
-| **Claude Desktop / Cursor MCP Speed** | Often times out | **3–15s** (native `mcp.apify.com` ready) |
+| Capability | Typical ATS Scraper | TheirStack / Clay Credits | **This Actor v3.0 (Pure HTTP)** |
+|---|---|---|---|
+| **Pricing** | `$2 – $10 / 1k` + proxies | `$59 – $499 / month` | **`$1.00 / 1k`** (`$0` start fee, `$5` free tier) |
+| **Tech Stack Detection (70+ tools from JDs)** | None (raw titles only) | Paid tier | **Built-in (`detectedTechStack` + `techStackFilter`)** |
+| **Company Buying-Intent Score (`0–100`)** | None | Paid tier | **Built-in (`outputMode: "companies"`)** |
+| **7 ATS Unified incl. Fortune 500 Workday** | 1–3 ATS | Aggregated (stale) | **750 live boards (direct official JSON)** |
+| **Domain Auto-Detect (`companyDomains`)** | Manual slugs | Yes | **Built-in across all 7 ATS** |
+| **Zero-Duplicate Daily Alerts (`onlyNewJobs`)** | DIY DB needed | Webhook plan | **Built-in Apify KV Store diffing** |
 
-## Connect to Claude Desktop or Cursor in 30 Seconds (Apify MCP)
+## What's New in v3.0 (Built for B2B Outbound, Clay, Recruiting & AI Agents)
 
-Paste 5 lines into `claude_desktop_config.json` or `.cursor/mcp.json` to let your AI agent query 750 live job boards & Fortune 500 Workday openings directly:
+- **70+ Tech Stack Detection (`detectedTechStack` & `techStackFilter`):** Automatically scans live job descriptions for CRM/GTM (`Salesforce`, `HubSpot`, `Marketo`, `Gong`, `Outreach`, `Segment`, `Zendesk`), Data (`Snowflake`, `Databricks`, `BigQuery`, `dbt`, `Airflow`, `Kafka`, `ClickHouse`), Cloud (`AWS`, `GCP`, `Azure`, `Kubernetes`, `Terraform`, `Datadog`), and AI (`PyTorch`, `LangChain`, `OpenAI`, `Anthropic`, `CUDA`, `vLLM`, `MCP`). Filter directly with `"techStackFilter": ["Snowflake", "Salesforce"]`.
+- **Company Buying-Intent Mode (`outputMode: "companies"`):** Outputs **1 clean CRM/Clay-ready row per company** ranked by **`buyingIntentScore` (`0–100`)** — combining 14-day hiring velocity, Sales/GTM expansion, AI/Data team growth, salary transparency, and detected tech stack (`hiringSignalSummary`).
+- **Role Function Classifier (`roleCategory`):** Tags every role cleanly (`AI / ML`, `Sales / GTM`, `Engineering`, `Data / Analytics`, `Security / IT`, `Marketing / Growth`, `Product / Design`, `Customer Success`, `Recruiting / HR`, `Finance / Ops`).
+- **Fortune 500 Workday Pure-HTTP (`wday/cxs` JSON):** 15 live-verified Fortune 500 Workday boards (`NVIDIA, Salesforce, Capital One, Wells Fargo, Boeing, Fidelity, Intel, Nike, Broadcom, Pfizer, PayPal, Mastercard, BlackRock, Snap, Sony`) + any custom `myworkdayjobs.com` URL.
+- **Official MCP Registry Verified (`io.github.nguyenkhoa6112000-design/workday-multi-ats-jobs-api`):** Connects to Claude Desktop or Cursor in 5 lines of JSON.
+
+## Ready-to-Run B2B Playbooks (Copy & Paste Input)
+
+### 1. Find High-Intent Companies Using Salesforce or Snowflake (TheirStack Alternative)
+```json
+{
+  "outputMode": "companies",
+  "companyPreset": "top-ai-tech",
+  "techStackFilter": ["Snowflake", "Salesforce", "HubSpot"],
+  "minBuyingIntentScore": 65,
+  "maxItems": 50
+}
+```
+
+### 2. Company-Level Hiring Velocity & Tech Stack Table (Clay / HubSpot / Recruiting)
+```json
+{
+  "outputMode": "companies",
+  "companyPreset": "fintech-saas",
+  "maxItems": 100
+}
+```
+
+### 3. Monitor Specific Target Accounts by Domain (Zero-Duplicate Daily Alerts)
+```json
+{
+  "outputMode": "jobs",
+  "companyPreset": "custom",
+  "companyDomains": ["stripe.com", "linear.app", "palantir.com", "canva.com", "bunq.com"],
+  "onlyNewJobs": true,
+  "stateStoreName": "daily-account-signals",
+  "maxItems": 100
+}
+```
+
+### 4. Fortune 500 Workday Jobs (NVIDIA, Salesforce, Capital One, Boeing, Intel...)
+```json
+{
+  "outputMode": "jobs",
+  "companyPreset": "fortune-500-workday",
+  "searchQuery": "Engineer, AI",
+  "maxItems": 150
+}
+```
+👉 [Inspect real live Workday run output (145 jobs, 41.3 MB RAM, 15s)](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/fortune-500-workday-jobs-1-1k-nvidia-salesforce-boeing)
+
+## Connect to Claude Desktop or Cursor via Official Apify MCP (5 Lines)
 
 ```json
 {
@@ -33,60 +84,6 @@ Paste 5 lines into `claude_desktop_config.json` or `.cursor/mcp.json` to let you
 }
 ```
 
-## What's Included in v2.1
-
-- **Fortune 500 Workday Pure-HTTP (`wday/cxs` JSON — Zero Browser):** Includes **15 live-verified Fortune 500 Workday boards** (`NVIDIA, Salesforce, Capital One, Wells Fargo, Boeing, Fidelity, Intel, Nike, Broadcom, Pfizer, PayPal, Mastercard, BlackRock, Snap, Sony` — **12,600+ enterprise roles**) plus support for any custom `myworkdayjobs.com` / `myworkdaysite.com` portal URL.
-- **7 ATS Platforms Unified (`750` Verified Boards · `71,900+` Live Jobs):** Workday (`15`), Greenhouse (`131`), Ashby (`488`), Lever (`71`), SmartRecruiters (`28`), Recruitee (`15`), and Workable (`2`).
-- **Auto-Detect ATS From Company Domains (`companyDomains`):** Pass raw domains from Clay, HubSpot, or Google Sheets — automatically detects the ATS across all 7 platforms.
-- **Stateful Incremental Monitoring (`onlyNewJobs` + Apify KV Store):** Scheduled daily/hourly runs emit **only net-new postings** with zero duplicate Slack/CRM alerts.
-
-## Ready-to-Run Input Examples
-
-### 1. Fortune 500 Workday Jobs (NVIDIA, Salesforce, Capital One, Boeing, Intel, PayPal...)
-```json
-{
-  "companyPreset": "fortune-500-workday",
-  "searchQuery": "Engineer, AI",
-  "maxItems": 150
-}
-```
-👉 [Inspect real live run output (145 jobs, 41.3 MB RAM, 15s)](https://apify.com/fastdata-studio/multi-ats-jobs-aggregator-api/examples/fortune-500-workday-jobs-1-1k-nvidia-salesforce-boeing)
-
-### 2. Custom Workday Portal URLs
-```json
-{
-  "companyPreset": "custom",
-  "workdayCompanies": [
-    "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
-    "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site",
-    "https://capitalone.wd12.myworkdayjobs.com/Capital_One"
-  ],
-  "maxItems": 200
-}
-```
-
-### 3. Auto-Detect ATS From Target Company Domains (Clay / n8n / B2B Outbound)
-```json
-{
-  "companyPreset": "custom",
-  "companyDomains": ["stripe.com", "linear.app", "palantir.com", "canva.com", "bunq.com"],
-  "onlyNewJobs": true,
-  "stateStoreName": "daily-account-signals",
-  "maxItems": 100
-}
-```
-
-### 4. Remote Tech & AI Roles With Verified Published Salaries (319 Salary Boards)
-```json
-{
-  "companyPreset": "salary-transparent",
-  "remoteOnly": true,
-  "hasSalaryOnly": true,
-  "sortBy": "newest",
-  "maxItems": 500
-}
-```
-
 ## Single-ATS Ultra-Low-Cost Scrapers (128 MB RAM)
 Need just one ATS at an even lower rate?
 - **SmartRecruiters Enterprise Jobs (`$0.50 / 1k` — lowest on Store):** [SmartRecruiters Jobs API Scraper](https://apify.com/fastdata-studio/smartrecruiters-jobs-api-scraper)
@@ -95,5 +92,5 @@ Need just one ATS at an even lower rate?
 - **Ashby AI Startups & Salaries (`$0.90 / 1k`):** [Ashby Jobs & Salaries API Scraper](https://apify.com/fastdata-studio/ashby-jobs-compensation-api-scraper)
 
 ## Free Open-Source Resources
-- **Live Remote Salary Explorer + Daily CSV:** [nguyenkhoa6112000-design.github.io/apify-factory](https://nguyenkhoa6112000-design.github.io/apify-factory/)
+- **Live B2B Tech Stack & Remote Salary Explorer + Daily CSV:** [nguyenkhoa6112000-design.github.io/apify-factory](https://nguyenkhoa6112000-design.github.io/apify-factory/)
 - **25-Node AI Hiring-Signal n8n Workflow & Source Repo:** [github.com/nguyenkhoa6112000-design/apify-factory](https://github.com/nguyenkhoa6112000-design/apify-factory)
