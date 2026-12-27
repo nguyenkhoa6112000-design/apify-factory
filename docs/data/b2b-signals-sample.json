@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T06:34:59.680Z",
-  "companyCount": 117,
-  "totalOpenRoles": 20543,
-  "totalSalesRoles": 4253,
-  "totalAiRoles": 1417,
+  "generatedAt": "2026-12-27T06:35:16.037Z",
+  "companyCount": 119,
+  "totalOpenRoles": 20632,
+  "totalSalesRoles": 4257,
+  "totalAiRoles": 1424,
   "topTech": [
     {
       "name": "Python",
@@ -62,12 +62,12 @@
       "count": 38
     },
     {
-      "name": "Docker",
+      "name": "C++",
       "count": 36
     },
     {
-      "name": "C++",
-      "count": 35
+      "name": "Docker",
+      "count": 36
     },
     {
       "name": "NetSuite",
@@ -206,7 +206,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/openai/0681fa01-76c2-47da-9ebd-b4677521e049"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.051Z"
+      "scrapedAt": "2026-12-27T06:35:10.804Z"
     },
     {
       "recordType": "company_signal",
@@ -312,7 +312,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/harvey/d41d17e9-729f-4c85-9b8f-75179f88c6b7"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.216Z"
+      "scrapedAt": "2026-12-27T06:35:10.062Z"
     },
     {
       "recordType": "company_signal",
@@ -417,7 +417,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/cognition/f55e74f3-2b89-4bf9-8f06-5cd79c4b1369"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:54.392Z"
+      "scrapedAt": "2026-12-27T06:35:09.879Z"
     },
     {
       "recordType": "company_signal",
@@ -429,7 +429,7 @@
       "buyingIntentTier": "HIGH",
       "hiringSignalSummary": "HIGH INTENT (100/100): 398 open roles (56 new in 14d · 94 Sales/GTM · 47 AI/ML) · Stack: Snowflake, Python, AWS, Azure, GCP, Java",
       "openRoles": 398,
-      "recentRoles7d": 20,
+      "recentRoles7d": 19,
       "recentRoles14d": 56,
       "hiringVelocityPct": 14,
       "salesRoles": 94,
@@ -522,7 +522,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/snowflake/bc8d96ce-77fe-43df-8a40-312dd9de0300"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.945Z"
+      "scrapedAt": "2026-12-27T06:35:11.449Z"
     },
     {
       "recordType": "company_signal",
@@ -628,7 +628,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/airwallex/cf955566-4762-4190-90b3-bcaf4910e1af"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.020Z"
+      "scrapedAt": "2026-12-27T06:35:12.797Z"
     },
     {
       "recordType": "company_signal",
@@ -638,11 +638,11 @@
       "boardUrl": "https://jobs.ashbyhq.com/cohere/5fbbddd8-3eb1-484e-8bf5-9c2a3f42606d",
       "buyingIntentScore": 100,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (100/100): 141 open roles (42 new in 14d · 29 Sales/GTM · 16 AI/ML) · Stack: Python, Kubernetes, AWS, Azure, GCP, PyTorch",
+      "hiringSignalSummary": "HIGH INTENT (100/100): 141 open roles (39 new in 14d · 29 Sales/GTM · 16 AI/ML) · Stack: Python, Kubernetes, AWS, Azure, GCP, PyTorch",
       "openRoles": 141,
       "recentRoles7d": 11,
-      "recentRoles14d": 42,
-      "hiringVelocityPct": 30,
+      "recentRoles14d": 39,
+      "hiringVelocityPct": 28,
       "salesRoles": 29,
       "aiRoles": 16,
       "engRoles": 37,
@@ -734,7 +734,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/cohere/d4503b09-8e9b-4628-a574-f69cab777572"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:54.486Z"
+      "scrapedAt": "2026-12-27T06:35:10.187Z"
     },
     {
       "recordType": "company_signal",
@@ -746,7 +746,7 @@
       "buyingIntentTier": "HIGH",
       "hiringSignalSummary": "HIGH INTENT (100/100): 243 open roles (38 new in 14d · 19 Sales/GTM · 9 AI/ML) · Stack: Python, Kubernetes, AWS, GCP, Azure, Rust",
       "openRoles": 243,
-      "recentRoles7d": 18,
+      "recentRoles7d": 17,
       "recentRoles14d": 38,
       "hiringVelocityPct": 16,
       "salesRoles": 19,
@@ -839,7 +839,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/Crusoe/b4dbc9a3-8392-4da0-b144-4456218d2d49"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.784Z"
+      "scrapedAt": "2026-12-27T06:35:11.625Z"
     },
     {
       "recordType": "company_signal",
@@ -943,7 +943,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/clickhouse/16b96ca8-b2a7-4fdb-9e59-f289edcd3a23"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.639Z"
+      "scrapedAt": "2026-12-27T06:35:11.266Z"
     },
     {
       "recordType": "company_signal",
@@ -1048,7 +1048,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/legora/2d594de7-188f-4072-8915-fba1a89e2e19"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.514Z"
+      "scrapedAt": "2026-12-27T06:35:12.418Z"
     },
     {
       "recordType": "company_signal",
@@ -1151,7 +1151,113 @@
           "jobUrl": "https://jobs.ashbyhq.com/maintainx/7e5a2073-4b5a-4fb3-91f9-d3cde4732802"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.170Z"
+      "scrapedAt": "2026-12-27T06:35:12.912Z"
+    },
+    {
+      "recordType": "company_signal",
+      "ats": "ashby",
+      "companySlug": "perplexity",
+      "companyName": "perplexity",
+      "boardUrl": "https://jobs.ashbyhq.com/Perplexity/d5bc2302-202f-4596-9c4d-8720d1e79064",
+      "buyingIntentScore": 100,
+      "buyingIntentTier": "HIGH",
+      "hiringSignalSummary": "HIGH INTENT (100/100): 153 open roles (17 new in 14d · 26 Sales/GTM · 39 AI/ML) · Stack: Python, Rust, AWS, Kubernetes, TypeScript, C++",
+      "openRoles": 153,
+      "recentRoles7d": 4,
+      "recentRoles14d": 17,
+      "hiringVelocityPct": 11,
+      "salesRoles": 26,
+      "aiRoles": 39,
+      "engRoles": 25,
+      "dataRoles": 3,
+      "marketingRoles": 19,
+      "remoteRoles": 74,
+      "rolesWithSalary": 130,
+      "sampleSalary": "$190K – $250K • Offers Equity",
+      "detectedTechStack": [
+        "Python",
+        "Rust",
+        "AWS",
+        "Kubernetes",
+        "TypeScript",
+        "C++",
+        "React",
+        "Salesforce",
+        "PostgreSQL",
+        "Snowflake",
+        "dbt",
+        "Java",
+        "Next.js",
+        "Okta",
+        "PyTorch",
+        "Terraform",
+        "CUDA",
+        "Databricks",
+        "RAG",
+        "TensorFlow"
+      ],
+      "roleBreakdown": {
+        "Sales / GTM": 26,
+        "AI / ML": 39,
+        "Marketing / Growth": 19,
+        "Security / IT": 12,
+        "Engineering": 25,
+        "Customer Success": 3,
+        "Other": 8,
+        "Data / Analytics": 3,
+        "Product / Design": 6,
+        "Recruiting / HR": 5,
+        "Finance / Ops": 7
+      },
+      "newestPublishedAt": "2026-12-26T23:09:57.263Z",
+      "topOpenRoles": [
+        {
+          "title": "AI Insights Lead",
+          "roleCategory": "AI / ML",
+          "location": "San Francisco",
+          "workplaceType": "remote",
+          "compensation": "$250K – $350K • Offers Equity",
+          "publishedAt": "2026-12-26T23:09:57.263Z",
+          "jobUrl": "https://jobs.ashbyhq.com/Perplexity/e0a58c4c-aabe-47c5-b5da-d5ce9ee657c2"
+        },
+        {
+          "title": "Regional Sales Director, Enterprise Expansion",
+          "roleCategory": "Sales / GTM",
+          "location": "San Francisco",
+          "workplaceType": "unspecified",
+          "compensation": "$400K – $450K • Offers Equity",
+          "publishedAt": "2026-12-23T20:25:23.915Z",
+          "jobUrl": "https://jobs.ashbyhq.com/Perplexity/d11aa34e-9b71-4246-a528-bc8ee1d87f66"
+        },
+        {
+          "title": "Commercial Account Executive",
+          "roleCategory": "Sales / GTM",
+          "location": "Austin",
+          "workplaceType": "remote",
+          "compensation": "$180K – $230K • Offers Equity • Offers Commission",
+          "publishedAt": "2026-12-23T17:31:24.337Z",
+          "jobUrl": "https://jobs.ashbyhq.com/Perplexity/bc417600-17a8-4af7-b8e7-c7f8316a10d4"
+        },
+        {
+          "title": "Commercial Account Executive",
+          "roleCategory": "Sales / GTM",
+          "location": "New York City",
+          "workplaceType": "remote",
+          "compensation": "$180K – $230K • Offers Equity • Offers Commission",
+          "publishedAt": "2026-12-23T17:28:48.225Z",
+          "jobUrl": "https://jobs.ashbyhq.com/Perplexity/073ac241-0218-40c6-a250-bb03394236e5"
+        },
+        {
+          "title": "Strategic Account Executive",
+          "roleCategory": "Sales / GTM",
+          "location": "San Francisco",
+          "workplaceType": "remote",
+          "compensation": "$370K – $400K • Offers Equity • Offers Commission",
+          "publishedAt": "2026-12-18T22:59:13.600Z",
+          "jobUrl": "https://jobs.ashbyhq.com/Perplexity/3fbe6afb-ef01-470f-92ad-ed77aab0b7cd"
+        }
+      ],
+      "scrapedAt": "2026-12-27T06:35:09.468Z"
     },
     {
       "recordType": "company_signal",
@@ -1163,7 +1269,7 @@
       "buyingIntentTier": "HIGH",
       "hiringSignalSummary": "HIGH INTENT (100/100): 178 open roles (16 new in 14d · 87 Sales/GTM · 7 AI/ML) · Stack: Salesforce, NetSuite, Python, Looker, React, AWS",
       "openRoles": 178,
-      "recentRoles7d": 5,
+      "recentRoles7d": 1,
       "recentRoles14d": 16,
       "hiringVelocityPct": 9,
       "salesRoles": 87,
@@ -1256,113 +1362,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/ramp/a6f959cb-1076-40d5-bfd1-7293cc77826b"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.476Z"
-    },
-    {
-      "recordType": "company_signal",
-      "ats": "ashby",
-      "companySlug": "perplexity",
-      "companyName": "perplexity",
-      "boardUrl": "https://jobs.ashbyhq.com/Perplexity/d5bc2302-202f-4596-9c4d-8720d1e79064",
-      "buyingIntentScore": 100,
-      "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (100/100): 152 open roles (16 new in 14d · 26 Sales/GTM · 38 AI/ML) · Stack: Python, Rust, AWS, Kubernetes, TypeScript, C++",
-      "openRoles": 152,
-      "recentRoles7d": 3,
-      "recentRoles14d": 16,
-      "hiringVelocityPct": 11,
-      "salesRoles": 26,
-      "aiRoles": 38,
-      "engRoles": 25,
-      "dataRoles": 3,
-      "marketingRoles": 19,
-      "remoteRoles": 73,
-      "rolesWithSalary": 129,
-      "sampleSalary": "$190K – $250K • Offers Equity",
-      "detectedTechStack": [
-        "Python",
-        "Rust",
-        "AWS",
-        "Kubernetes",
-        "TypeScript",
-        "C++",
-        "React",
-        "Salesforce",
-        "PostgreSQL",
-        "Snowflake",
-        "dbt",
-        "Java",
-        "Next.js",
-        "Okta",
-        "PyTorch",
-        "Terraform",
-        "CUDA",
-        "Databricks",
-        "RAG",
-        "TensorFlow"
-      ],
-      "roleBreakdown": {
-        "Sales / GTM": 26,
-        "AI / ML": 38,
-        "Marketing / Growth": 19,
-        "Security / IT": 12,
-        "Engineering": 25,
-        "Customer Success": 3,
-        "Other": 8,
-        "Data / Analytics": 3,
-        "Product / Design": 6,
-        "Recruiting / HR": 5,
-        "Finance / Ops": 7
-      },
-      "newestPublishedAt": "2026-12-23T20:25:23.915Z",
-      "topOpenRoles": [
-        {
-          "title": "Regional Sales Director, Enterprise Expansion",
-          "roleCategory": "Sales / GTM",
-          "location": "San Francisco",
-          "workplaceType": "unspecified",
-          "compensation": "$400K – $450K • Offers Equity",
-          "publishedAt": "2026-12-23T20:25:23.915Z",
-          "jobUrl": "https://jobs.ashbyhq.com/Perplexity/d11aa34e-9b71-4246-a528-bc8ee1d87f66"
-        },
-        {
-          "title": "Commercial Account Executive",
-          "roleCategory": "Sales / GTM",
-          "location": "Austin",
-          "workplaceType": "remote",
-          "compensation": "$180K – $230K • Offers Equity • Offers Commission",
-          "publishedAt": "2026-12-23T17:31:24.337Z",
-          "jobUrl": "https://jobs.ashbyhq.com/Perplexity/bc417600-17a8-4af7-b8e7-c7f8316a10d4"
-        },
-        {
-          "title": "Commercial Account Executive",
-          "roleCategory": "Sales / GTM",
-          "location": "New York City",
-          "workplaceType": "remote",
-          "compensation": "$180K – $230K • Offers Equity • Offers Commission",
-          "publishedAt": "2026-12-23T17:28:48.225Z",
-          "jobUrl": "https://jobs.ashbyhq.com/Perplexity/073ac241-0218-40c6-a250-bb03394236e5"
-        },
-        {
-          "title": "Strategic Account Executive",
-          "roleCategory": "Sales / GTM",
-          "location": "San Francisco",
-          "workplaceType": "remote",
-          "compensation": "$370K – $400K • Offers Equity • Offers Commission",
-          "publishedAt": "2026-12-18T22:59:13.600Z",
-          "jobUrl": "https://jobs.ashbyhq.com/Perplexity/3fbe6afb-ef01-470f-92ad-ed77aab0b7cd"
-        },
-        {
-          "title": "Member of Technical Staff (Detection & Response Engineer)",
-          "roleCategory": "Security / IT",
-          "location": "Remote (United States)",
-          "workplaceType": "remote",
-          "compensation": "$220K – $405K",
-          "publishedAt": "2026-12-18T16:39:57.152Z",
-          "jobUrl": "https://jobs.ashbyhq.com/Perplexity/0449ca60-747a-4791-8c9b-75cd372c5938"
-        }
-      ],
-      "scrapedAt": "2026-12-26T06:34:54.307Z"
+      "scrapedAt": "2026-12-27T06:35:11.080Z"
     },
     {
       "recordType": "company_signal",
@@ -1468,7 +1468,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/plaid/9d0ec2aa-bed2-4575-9e5d-27d9f36f81af"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.320Z"
+      "scrapedAt": "2026-12-27T06:35:12.004Z"
     },
     {
       "recordType": "company_signal",
@@ -1478,14 +1478,14 @@
       "boardUrl": "https://boards.greenhouse.io/andurilindustries/jobs/5261731007?gh_jid=5261731007",
       "buyingIntentScore": 96,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (96/100): 2649 open roles (322 new in 14d · 44 Sales/GTM · 46 AI/ML) · Stack: Python, C++, Jira, Rust, Sentry, React",
-      "openRoles": 2649,
-      "recentRoles7d": 104,
+      "hiringSignalSummary": "HIGH INTENT (96/100): 2646 open roles (322 new in 14d · 44 Sales/GTM · 46 AI/ML) · Stack: Python, C++, Jira, Rust, Sentry, React",
+      "openRoles": 2646,
+      "recentRoles7d": 101,
       "recentRoles14d": 322,
       "hiringVelocityPct": 12,
       "salesRoles": 44,
       "aiRoles": 46,
-      "engRoles": 1528,
+      "engRoles": 1526,
       "dataRoles": 24,
       "marketingRoles": 15,
       "remoteRoles": 22,
@@ -1515,10 +1515,10 @@
       ],
       "roleBreakdown": {
         "Sales / GTM": 44,
-        "Engineering": 1528,
+        "Engineering": 1526,
         "Finance / Ops": 396,
         "Product / Design": 40,
-        "Other": 390,
+        "Other": 389,
         "AI / ML": 46,
         "Data / Analytics": 24,
         "Security / IT": 76,
@@ -1574,7 +1574,7 @@
           "jobUrl": "https://boards.greenhouse.io/andurilindustries/jobs/5331555007?gh_jid=5331555007"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:51.654Z"
+      "scrapedAt": "2026-12-27T06:35:08.779Z"
     },
     {
       "recordType": "company_signal",
@@ -1584,25 +1584,25 @@
       "boardUrl": "https://careers.toasttab.com/jobs?gh_jid=8502121",
       "buyingIntentScore": 96,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (96/100): 307 open roles (110 new in 14d · 198 Sales/GTM · 6 AI/ML) · Stack: Salesforce, Kotlin, Java, AWS, GraphQL, PostgreSQL",
+      "hiringSignalSummary": "HIGH INTENT (96/100): 307 open roles (111 new in 14d · 198 Sales/GTM · 6 AI/ML) · Stack: Salesforce, Kotlin, Java, GraphQL, AWS, PostgreSQL",
       "openRoles": 307,
       "recentRoles7d": 19,
-      "recentRoles14d": 110,
+      "recentRoles14d": 111,
       "hiringVelocityPct": 36,
       "salesRoles": 198,
       "aiRoles": 6,
       "engRoles": 48,
       "dataRoles": 3,
       "marketingRoles": 6,
-      "remoteRoles": 76,
+      "remoteRoles": 75,
       "rolesWithSalary": 0,
       "sampleSalary": null,
       "detectedTechStack": [
         "Salesforce",
         "Kotlin",
         "Java",
-        "AWS",
         "GraphQL",
+        "AWS",
         "PostgreSQL",
         "React",
         "Anthropic",
@@ -1680,7 +1680,7 @@
           "jobUrl": "https://careers.toasttab.com/jobs?gh_jid=8495179"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:52.984Z"
+      "scrapedAt": "2026-12-27T06:35:05.596Z"
     },
     {
       "recordType": "company_signal",
@@ -1690,16 +1690,16 @@
       "boardUrl": "https://job-boards.greenhouse.io/anthropic/jobs/4461450008",
       "buyingIntentScore": 96,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (96/100): 736 open roles (89 new in 14d · 154 Sales/GTM · 173 AI/ML) · Stack: Anthropic, Python, AWS, GCP, Rust, TypeScript",
-      "openRoles": 736,
-      "recentRoles7d": 31,
-      "recentRoles14d": 89,
-      "hiringVelocityPct": 12,
+      "hiringSignalSummary": "HIGH INTENT (96/100): 738 open roles (93 new in 14d · 154 Sales/GTM · 174 AI/ML) · Stack: Anthropic, Python, AWS, GCP, Rust, TypeScript",
+      "openRoles": 738,
+      "recentRoles7d": 34,
+      "recentRoles14d": 93,
+      "hiringVelocityPct": 13,
       "salesRoles": 154,
-      "aiRoles": 173,
-      "engRoles": 113,
+      "aiRoles": 174,
+      "engRoles": 114,
       "dataRoles": 3,
-      "marketingRoles": 28,
+      "marketingRoles": 27,
       "remoteRoles": 62,
       "rolesWithSalary": 0,
       "sampleSalary": null,
@@ -1727,18 +1727,54 @@
       ],
       "roleBreakdown": {
         "Sales / GTM": 154,
-        "Finance / Ops": 79,
+        "Finance / Ops": 80,
         "Other": 54,
-        "AI / ML": 173,
-        "Marketing / Growth": 28,
+        "AI / ML": 174,
+        "Marketing / Growth": 27,
         "Recruiting / HR": 6,
         "Security / IT": 115,
         "Product / Design": 11,
-        "Engineering": 113,
+        "Engineering": 114,
         "Data / Analytics": 3
       },
-      "newestPublishedAt": "2026-12-23T21:33:44.000Z",
+      "newestPublishedAt": "2026-12-26T21:01:37.000Z",
       "topOpenRoles": [
+        {
+          "title": "Compute & Infrastructure Counsel, Hardware",
+          "roleCategory": "Engineering",
+          "location": "San Francisco, CA | New York City, NY; Seattle, WA",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-26T21:01:37.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5519901008"
+        },
+        {
+          "title": "Commercial Counsel, EMEA",
+          "roleCategory": "Finance / Ops",
+          "location": "Dublin, IE",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-26T18:06:03.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5519911008"
+        },
+        {
+          "title": "Commercial Counsel, Japan",
+          "roleCategory": "Finance / Ops",
+          "location": "Tokyo, Japan",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-26T17:04:03.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5519906008"
+        },
+        {
+          "title": "Legal Program Manager, AI Model Development",
+          "roleCategory": "AI / ML",
+          "location": "San Francisco, CA | New York City, NY",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-26T15:59:09.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5516474008"
+        },
         {
           "title": "Procurement Operations Business Partner, R&D Hardware ",
           "roleCategory": "Finance / Ops",
@@ -1747,45 +1783,9 @@
           "compensation": null,
           "publishedAt": "2026-12-23T21:33:44.000Z",
           "jobUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5519125008"
-        },
-        {
-          "title": "Procurement Operations Business Partner, Life Sciences ",
-          "roleCategory": "Finance / Ops",
-          "location": "San Francisco, CA; Seattle, WA",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-23T21:32:48.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5519123008"
-        },
-        {
-          "title": "Head of Strategy & Operations, Hiring Programs",
-          "roleCategory": "Finance / Ops",
-          "location": "New York City, NY; San Francisco, CA | New York City, NY; Seattle, WA",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-23T03:31:03.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5518785008"
-        },
-        {
-          "title": "Safeguards Enforcement Analyst, Account Abuse",
-          "roleCategory": "Security / IT",
-          "location": "Boston, MA; New York City, NY; San Francisco, CA; Seattle, WA; Washington, DC",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-23T00:08:34.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5518026008"
-        },
-        {
-          "title": "Safeguards Enforcement Analyst, Child Safety",
-          "roleCategory": "Security / IT",
-          "location": "Boston, MA; New York City, NY; San Francisco, CA; Seattle, WA; Washington, DC",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-23T00:04:14.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5518018008"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:43.906Z"
+      "scrapedAt": "2026-12-27T06:35:00.039Z"
     },
     {
       "recordType": "company_signal",
@@ -1891,7 +1891,7 @@
           "jobUrl": "https://stripe.com/jobs/search?gh_jid=8501492"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:44.477Z"
+      "scrapedAt": "2026-12-27T06:34:59.197Z"
     },
     {
       "recordType": "company_signal",
@@ -1901,12 +1901,12 @@
       "boardUrl": "https://boards.greenhouse.io/cloudflare/jobs/8420352?gh_jid=8420352",
       "buyingIntentScore": 96,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (96/100): 542 open roles (63 new in 14d · 190 Sales/GTM · 19 AI/ML) · Stack: Cloudflare, Python, Salesforce, Tableau, Terraform, Rust",
-      "openRoles": 542,
+      "hiringSignalSummary": "HIGH INTENT (96/100): 541 open roles (62 new in 14d · 189 Sales/GTM · 19 AI/ML) · Stack: Cloudflare, Python, Salesforce, Tableau, Terraform, Rust",
+      "openRoles": 541,
       "recentRoles7d": 19,
-      "recentRoles14d": 63,
-      "hiringVelocityPct": 12,
-      "salesRoles": 190,
+      "recentRoles14d": 62,
+      "hiringVelocityPct": 11,
+      "salesRoles": 189,
       "aiRoles": 19,
       "engRoles": 208,
       "dataRoles": 9,
@@ -1937,7 +1937,7 @@
         "Kafka"
       ],
       "roleBreakdown": {
-        "Sales / GTM": 190,
+        "Sales / GTM": 189,
         "AI / ML": 19,
         "Marketing / Growth": 8,
         "Security / IT": 34,
@@ -1997,7 +1997,7 @@
           "jobUrl": "https://boards.greenhouse.io/cloudflare/jobs/8484836?gh_jid=8484836"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:45.650Z"
+      "scrapedAt": "2026-12-27T06:35:01.413Z"
     },
     {
       "recordType": "company_signal",
@@ -2103,14 +2103,14 @@
           "jobUrl": "https://www.mongodb.com/careers/job/?gh_jid=8511228"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:47.380Z"
+      "scrapedAt": "2026-12-27T06:35:02.680Z"
     },
     {
       "recordType": "company_signal",
       "ats": "greenhouse",
       "companySlug": "airbnb",
       "companyName": "Airbnb",
-      "boardUrl": "https://careers.airbnb.com/positions/8485116?gh_jid=8485116",
+      "boardUrl": "https://careers.airbnb.com/positions/8485054?gh_jid=8485054",
       "buyingIntentScore": 96,
       "buyingIntentTier": "HIGH",
       "hiringSignalSummary": "HIGH INTENT (96/100): 198 open roles (56 new in 14d · 15 Sales/GTM · 18 AI/ML) · Stack: Salesforce, Python, Java, Kotlin, Spark, Kubernetes",
@@ -2208,7 +2208,7 @@
           "jobUrl": "https://careers.airbnb.com/positions/8507404?gh_jid=8507404"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:46.199Z"
+      "scrapedAt": "2026-12-27T06:35:01.870Z"
     },
     {
       "recordType": "company_signal",
@@ -2218,13 +2218,13 @@
       "boardUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8578146002",
       "buyingIntentScore": 96,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (96/100): 719 open roles (46 new in 14d · 137 Sales/GTM · 60 AI/ML) · Stack: Databricks, AWS, Python, Azure, GCP, Spark",
-      "openRoles": 719,
+      "hiringSignalSummary": "HIGH INTENT (96/100): 717 open roles (46 new in 14d · 137 Sales/GTM · 58 AI/ML) · Stack: Databricks, AWS, Python, Azure, GCP, Spark",
+      "openRoles": 717,
       "recentRoles7d": 19,
       "recentRoles14d": 46,
       "hiringVelocityPct": 6,
       "salesRoles": 137,
-      "aiRoles": 60,
+      "aiRoles": 58,
       "engRoles": 310,
       "dataRoles": 0,
       "marketingRoles": 17,
@@ -2246,8 +2246,8 @@
         "Kafka",
         "Kubernetes",
         "LangChain",
-        "PyTorch",
         "Docker",
+        "PyTorch",
         "Terraform",
         "PostgreSQL",
         "Hugging Face",
@@ -2257,7 +2257,7 @@
         "Other": 76,
         "Sales / GTM": 137,
         "Finance / Ops": 57,
-        "AI / ML": 60,
+        "AI / ML": 58,
         "Engineering": 310,
         "Recruiting / HR": 10,
         "Security / IT": 27,
@@ -2313,7 +2313,7 @@
           "jobUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8963292002"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:44.992Z"
+      "scrapedAt": "2026-12-27T06:35:00.620Z"
     },
     {
       "recordType": "company_signal",
@@ -2323,8 +2323,8 @@
       "boardUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7992071",
       "buyingIntentScore": 96,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (96/100): 314 open roles (45 new in 14d · 51 Sales/GTM · 9 AI/ML) · Stack: Okta, AWS, Java, Kubernetes, Python, Auth0",
-      "openRoles": 314,
+      "hiringSignalSummary": "HIGH INTENT (96/100): 313 open roles (45 new in 14d · 51 Sales/GTM · 9 AI/ML) · Stack: Okta, AWS, Java, Kubernetes, Python, Auth0",
+      "openRoles": 313,
       "recentRoles7d": 12,
       "recentRoles14d": 45,
       "hiringVelocityPct": 14,
@@ -2364,7 +2364,7 @@
         "Other": 44,
         "Finance / Ops": 14,
         "Marketing / Growth": 20,
-        "Security / IT": 22,
+        "Security / IT": 21,
         "Customer Success": 3,
         "Engineering": 136,
         "Recruiting / HR": 3,
@@ -2419,119 +2419,14 @@
           "jobUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8508640"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:51.908Z"
-    },
-    {
-      "recordType": "company_signal",
-      "ats": "greenhouse",
-      "companySlug": "brex",
-      "companyName": "Brex",
-      "boardUrl": "https://www.brex.com/careers/8987132002?gh_jid=8987132002",
-      "buyingIntentScore": 96,
-      "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (96/100): 283 open roles (36 new in 14d · 99 Sales/GTM · 6 AI/ML) · Stack: Salesforce, Python, Looker, NetSuite, Kotlin, AWS",
-      "openRoles": 283,
-      "recentRoles7d": 21,
-      "recentRoles14d": 36,
-      "hiringVelocityPct": 13,
-      "salesRoles": 99,
-      "aiRoles": 6,
-      "engRoles": 43,
-      "dataRoles": 5,
-      "marketingRoles": 28,
-      "remoteRoles": 0,
-      "rolesWithSalary": 0,
-      "sampleSalary": null,
-      "detectedTechStack": [
-        "Salesforce",
-        "Python",
-        "Looker",
-        "NetSuite",
-        "Kotlin",
-        "AWS",
-        "Snowflake",
-        "Java",
-        "GCP",
-        "Okta",
-        "React",
-        "Terraform",
-        "Workday",
-        "Anthropic",
-        "Azure",
-        "GraphQL",
-        "Kafka",
-        "Marketo",
-        "PostgreSQL",
-        "TypeScript"
-      ],
-      "roleBreakdown": {
-        "Sales / GTM": 99,
-        "AI / ML": 6,
-        "Marketing / Growth": 28,
-        "Other": 21,
-        "Finance / Ops": 42,
-        "Product / Design": 20,
-        "Data / Analytics": 5,
-        "Security / IT": 8,
-        "Recruiting / HR": 11,
-        "Engineering": 43
-      },
-      "newestPublishedAt": "2026-12-24T20:01:47.000Z",
-      "topOpenRoles": [
-        {
-          "title": "Senior Product Marketing Manager",
-          "roleCategory": "Marketing / Growth",
-          "location": "San Francisco, California, United States",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-24T20:01:47.000Z",
-          "jobUrl": "https://www.brex.com/careers/8999765002?gh_jid=8999765002"
-        },
-        {
-          "title": "Senior Manager, Enterprise Customer Success",
-          "roleCategory": "Sales / GTM",
-          "location": "Vancouver, British Columbia, Canada",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-24T17:01:01.000Z",
-          "jobUrl": "https://www.brex.com/careers/8999727002?gh_jid=8999727002"
-        },
-        {
-          "title": "Senior Manager, Enterprise Customer Success",
-          "roleCategory": "Sales / GTM",
-          "location": "Seattle, Washington, United States",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-24T17:00:23.000Z",
-          "jobUrl": "https://www.brex.com/careers/8999726002?gh_jid=8999726002"
-        },
-        {
-          "title": "Senior Manager, Enterprise Customer Success",
-          "roleCategory": "Sales / GTM",
-          "location": "New York, New York, United States",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-24T16:59:45.000Z",
-          "jobUrl": "https://www.brex.com/careers/8999721002?gh_jid=8999721002"
-        },
-        {
-          "title": "Senior Manager, Enterprise Customer Success",
-          "roleCategory": "Sales / GTM",
-          "location": "San Francisco, California, United States",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-24T16:59:43.000Z",
-          "jobUrl": "https://www.brex.com/careers/8999725002?gh_jid=8999725002"
-        }
-      ],
-      "scrapedAt": "2026-12-26T06:34:47.846Z"
+      "scrapedAt": "2026-12-27T06:35:04.681Z"
     },
     {
       "recordType": "company_signal",
       "ats": "greenhouse",
       "companySlug": "intercom",
       "companyName": "Fin",
-      "boardUrl": "https://job-boards.greenhouse.io/intercom/jobs/7247950",
+      "boardUrl": "https://job-boards.greenhouse.io/intercom/jobs/7254820",
       "buyingIntentScore": 96,
       "buyingIntentTier": "HIGH",
       "hiringSignalSummary": "HIGH INTENT (96/100): 168 open roles (36 new in 14d · 45 Sales/GTM · 21 AI/ML) · Stack: Intercom, Salesforce, Python, AWS, Anthropic, Zendesk",
@@ -2630,7 +2525,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/intercom/jobs/8512278"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:52.162Z"
+      "scrapedAt": "2026-12-27T06:35:04.301Z"
     },
     {
       "recordType": "company_signal",
@@ -2736,7 +2631,7 @@
           "jobUrl": "https://careers.datadoghq.com/detail/8444707/?gh_jid=8444707"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:47.643Z"
+      "scrapedAt": "2026-12-27T06:35:02.368Z"
     },
     {
       "recordType": "company_signal",
@@ -2841,7 +2736,7 @@
           "jobUrl": "https://www.fivetran.com/careers/job?gh_jid=8241085003"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:52.584Z"
+      "scrapedAt": "2026-12-27T06:35:05.105Z"
     },
     {
       "recordType": "company_signal",
@@ -2945,7 +2840,112 @@
           "jobUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=8510405"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:53.139Z"
+      "scrapedAt": "2026-12-27T06:35:05.786Z"
+    },
+    {
+      "recordType": "company_signal",
+      "ats": "greenhouse",
+      "companySlug": "brex",
+      "companyName": "Brex",
+      "boardUrl": "https://www.brex.com/careers/8983539002?gh_jid=8983539002",
+      "buyingIntentScore": 96,
+      "buyingIntentTier": "HIGH",
+      "hiringSignalSummary": "HIGH INTENT (96/100): 283 open roles (33 new in 14d · 99 Sales/GTM · 6 AI/ML) · Stack: Salesforce, Python, Looker, NetSuite, Kotlin, AWS",
+      "openRoles": 283,
+      "recentRoles7d": 21,
+      "recentRoles14d": 33,
+      "hiringVelocityPct": 12,
+      "salesRoles": 99,
+      "aiRoles": 6,
+      "engRoles": 43,
+      "dataRoles": 5,
+      "marketingRoles": 28,
+      "remoteRoles": 0,
+      "rolesWithSalary": 0,
+      "sampleSalary": null,
+      "detectedTechStack": [
+        "Salesforce",
+        "Python",
+        "Looker",
+        "NetSuite",
+        "Kotlin",
+        "AWS",
+        "Snowflake",
+        "Java",
+        "GCP",
+        "Okta",
+        "React",
+        "Terraform",
+        "Workday",
+        "Anthropic",
+        "Azure",
+        "GraphQL",
+        "Kafka",
+        "Marketo",
+        "PostgreSQL",
+        "TypeScript"
+      ],
+      "roleBreakdown": {
+        "Sales / GTM": 99,
+        "AI / ML": 6,
+        "Marketing / Growth": 28,
+        "Other": 21,
+        "Finance / Ops": 42,
+        "Product / Design": 20,
+        "Data / Analytics": 5,
+        "Security / IT": 8,
+        "Recruiting / HR": 11,
+        "Engineering": 43
+      },
+      "newestPublishedAt": "2026-12-24T20:01:47.000Z",
+      "topOpenRoles": [
+        {
+          "title": "Senior Product Marketing Manager",
+          "roleCategory": "Marketing / Growth",
+          "location": "San Francisco, California, United States",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-24T20:01:47.000Z",
+          "jobUrl": "https://www.brex.com/careers/8999765002?gh_jid=8999765002"
+        },
+        {
+          "title": "Senior Manager, Enterprise Customer Success",
+          "roleCategory": "Sales / GTM",
+          "location": "Vancouver, British Columbia, Canada",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-24T17:01:01.000Z",
+          "jobUrl": "https://www.brex.com/careers/8999727002?gh_jid=8999727002"
+        },
+        {
+          "title": "Senior Manager, Enterprise Customer Success",
+          "roleCategory": "Sales / GTM",
+          "location": "Seattle, Washington, United States",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-24T17:00:23.000Z",
+          "jobUrl": "https://www.brex.com/careers/8999726002?gh_jid=8999726002"
+        },
+        {
+          "title": "Senior Manager, Enterprise Customer Success",
+          "roleCategory": "Sales / GTM",
+          "location": "New York, New York, United States",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-24T16:59:45.000Z",
+          "jobUrl": "https://www.brex.com/careers/8999721002?gh_jid=8999721002"
+        },
+        {
+          "title": "Senior Manager, Enterprise Customer Success",
+          "roleCategory": "Sales / GTM",
+          "location": "San Francisco, California, United States",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-24T16:59:43.000Z",
+          "jobUrl": "https://www.brex.com/careers/8999725002?gh_jid=8999725002"
+        }
+      ],
+      "scrapedAt": "2026-12-27T06:35:02.894Z"
     },
     {
       "recordType": "company_signal",
@@ -3050,14 +3050,14 @@
           "jobUrl": "https://app.careerpuck.com/job-board/lyft/job/8971712002?gh_jid=8971712002"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:53.378Z"
+      "scrapedAt": "2026-12-27T06:35:06.041Z"
     },
     {
       "recordType": "company_signal",
       "ats": "greenhouse",
       "companySlug": "flexport",
       "companyName": "Flexport",
-      "boardUrl": "https://job-boards.greenhouse.io/flexport/jobs/8009198",
+      "boardUrl": "https://job-boards.greenhouse.io/flexport/jobs/8397662",
       "buyingIntentScore": 96,
       "buyingIntentTier": "HIGH",
       "hiringSignalSummary": "HIGH INTENT (96/100): 232 open roles (32 new in 14d · 61 Sales/GTM · 1 AI/ML) · Stack: Salesforce, Python, Java, TypeScript, AWS, Kotlin",
@@ -3155,112 +3155,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/flexport/jobs/8511217"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:53.951Z"
-    },
-    {
-      "recordType": "company_signal",
-      "ats": "greenhouse",
-      "companySlug": "twilio",
-      "companyName": "Twilio",
-      "boardUrl": "https://job-boards.greenhouse.io/twilio/jobs/8316035",
-      "buyingIntentScore": 96,
-      "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (96/100): 111 open roles (29 new in 14d · 38 Sales/GTM · 9 AI/ML) · Stack: Python, AWS, Java, Azure, GCP, Salesforce",
-      "openRoles": 111,
-      "recentRoles7d": 9,
-      "recentRoles14d": 29,
-      "hiringVelocityPct": 26,
-      "salesRoles": 38,
-      "aiRoles": 9,
-      "engRoles": 32,
-      "dataRoles": 3,
-      "marketingRoles": 3,
-      "remoteRoles": 109,
-      "rolesWithSalary": 0,
-      "sampleSalary": null,
-      "detectedTechStack": [
-        "Python",
-        "AWS",
-        "Java",
-        "Azure",
-        "GCP",
-        "Salesforce",
-        "Kubernetes",
-        "Node.js",
-        "Kafka",
-        "React",
-        "Spark",
-        "Jira",
-        "Zendesk",
-        "Docker",
-        "TypeScript",
-        "MCP",
-        "ClickHouse",
-        "LangChain",
-        "Terraform",
-        "Airflow"
-      ],
-      "roleBreakdown": {
-        "Engineering": 32,
-        "Finance / Ops": 5,
-        "Marketing / Growth": 3,
-        "Security / IT": 5,
-        "Sales / GTM": 38,
-        "AI / ML": 9,
-        "Other": 7,
-        "Customer Success": 3,
-        "Product / Design": 6,
-        "Data / Analytics": 3
-      },
-      "newestPublishedAt": "2026-12-24T11:56:35.000Z",
-      "topOpenRoles": [
-        {
-          "title": "Strategic Account Executive",
-          "roleCategory": "Sales / GTM",
-          "location": "Remote - United Kingdom",
-          "workplaceType": "remote",
-          "compensation": null,
-          "publishedAt": "2026-12-24T11:56:35.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/twilio/jobs/8511690"
-        },
-        {
-          "title": "Digital Sales Representative",
-          "roleCategory": "Sales / GTM",
-          "location": "Remote - UK, Spain, Ireland",
-          "workplaceType": "remote",
-          "compensation": null,
-          "publishedAt": "2026-12-23T12:53:41.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/twilio/jobs/8506509"
-        },
-        {
-          "title": "Software Engineer (L3)",
-          "roleCategory": "Engineering",
-          "location": "Remote - US",
-          "workplaceType": "remote",
-          "compensation": null,
-          "publishedAt": "2026-12-23T00:56:08.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/twilio/jobs/8476928"
-        },
-        {
-          "title": "AV & Event Engineer",
-          "roleCategory": "Engineering",
-          "location": "Remote - US",
-          "workplaceType": "remote",
-          "compensation": null,
-          "publishedAt": "2026-12-22T18:16:07.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/twilio/jobs/8495226"
-        },
-        {
-          "title": "Director, New Business Sales North",
-          "roleCategory": "Sales / GTM",
-          "location": "Remote - United Kingdom",
-          "workplaceType": "remote",
-          "compensation": null,
-          "publishedAt": "2026-12-22T16:13:43.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/twilio/jobs/8508409"
-        }
-      ],
-      "scrapedAt": "2026-12-26T06:34:52.378Z"
+      "scrapedAt": "2026-12-27T06:35:09.029Z"
     },
     {
       "recordType": "company_signal",
@@ -3366,7 +3261,112 @@
           "jobUrl": "https://job-boards.greenhouse.io/gusto/jobs/8512289"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:49.009Z"
+      "scrapedAt": "2026-12-27T06:35:04.137Z"
+    },
+    {
+      "recordType": "company_signal",
+      "ats": "greenhouse",
+      "companySlug": "twilio",
+      "companyName": "Twilio",
+      "boardUrl": "https://job-boards.greenhouse.io/twilio/jobs/8316035",
+      "buyingIntentScore": 96,
+      "buyingIntentTier": "HIGH",
+      "hiringSignalSummary": "HIGH INTENT (96/100): 111 open roles (26 new in 14d · 38 Sales/GTM · 9 AI/ML) · Stack: Python, AWS, Java, Azure, GCP, Salesforce",
+      "openRoles": 111,
+      "recentRoles7d": 9,
+      "recentRoles14d": 26,
+      "hiringVelocityPct": 23,
+      "salesRoles": 38,
+      "aiRoles": 9,
+      "engRoles": 32,
+      "dataRoles": 3,
+      "marketingRoles": 3,
+      "remoteRoles": 109,
+      "rolesWithSalary": 0,
+      "sampleSalary": null,
+      "detectedTechStack": [
+        "Python",
+        "AWS",
+        "Java",
+        "Azure",
+        "GCP",
+        "Salesforce",
+        "Kubernetes",
+        "Node.js",
+        "Kafka",
+        "React",
+        "Spark",
+        "Jira",
+        "Zendesk",
+        "Docker",
+        "TypeScript",
+        "MCP",
+        "ClickHouse",
+        "LangChain",
+        "Terraform",
+        "Airflow"
+      ],
+      "roleBreakdown": {
+        "Engineering": 32,
+        "Finance / Ops": 5,
+        "Marketing / Growth": 3,
+        "Security / IT": 5,
+        "Sales / GTM": 38,
+        "AI / ML": 9,
+        "Other": 7,
+        "Customer Success": 3,
+        "Product / Design": 6,
+        "Data / Analytics": 3
+      },
+      "newestPublishedAt": "2026-12-24T11:56:35.000Z",
+      "topOpenRoles": [
+        {
+          "title": "Strategic Account Executive",
+          "roleCategory": "Sales / GTM",
+          "location": "Remote - United Kingdom",
+          "workplaceType": "remote",
+          "compensation": null,
+          "publishedAt": "2026-12-24T11:56:35.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/twilio/jobs/8511690"
+        },
+        {
+          "title": "Digital Sales Representative",
+          "roleCategory": "Sales / GTM",
+          "location": "Remote - UK, Spain, Ireland",
+          "workplaceType": "remote",
+          "compensation": null,
+          "publishedAt": "2026-12-23T12:53:41.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/twilio/jobs/8506509"
+        },
+        {
+          "title": "Software Engineer (L3)",
+          "roleCategory": "Engineering",
+          "location": "Remote - US",
+          "workplaceType": "remote",
+          "compensation": null,
+          "publishedAt": "2026-12-23T00:56:08.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/twilio/jobs/8476928"
+        },
+        {
+          "title": "AV & Event Engineer",
+          "roleCategory": "Engineering",
+          "location": "Remote - US",
+          "workplaceType": "remote",
+          "compensation": null,
+          "publishedAt": "2026-12-22T18:16:07.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/twilio/jobs/8495226"
+        },
+        {
+          "title": "Director, New Business Sales North",
+          "roleCategory": "Sales / GTM",
+          "location": "Remote - United Kingdom",
+          "workplaceType": "remote",
+          "compensation": null,
+          "publishedAt": "2026-12-22T16:13:43.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/twilio/jobs/8508409"
+        }
+      ],
+      "scrapedAt": "2026-12-27T06:35:04.901Z"
     },
     {
       "recordType": "company_signal",
@@ -3463,7 +3463,7 @@
           "jobUrl": "https://jobs.lever.co/veeva/c237dcf2-c39a-41a4-b3fd-c4604a613a8d"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.950Z"
+      "scrapedAt": "2026-12-27T06:35:15.087Z"
     },
     {
       "recordType": "company_signal",
@@ -3569,27 +3569,27 @@
           "jobUrl": "https://job-boards.greenhouse.io/verkada/jobs/5328173007"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:54.240Z"
+      "scrapedAt": "2026-12-27T06:35:09.769Z"
     },
     {
       "recordType": "company_signal",
       "ats": "greenhouse",
       "companySlug": "samsara",
       "companyName": "Samsara",
-      "boardUrl": "https://www.samsara.com/company/careers/roles/8332753?gh_jid=8332753",
+      "boardUrl": "https://www.samsara.com/company/careers/roles/8207928?gh_jid=8207928",
       "buyingIntentScore": 96,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (96/100): 311 open roles (24 new in 14d · 133 Sales/GTM · 23 AI/ML) · Stack: Salesforce, Python, AWS, TypeScript, Databricks, NetSuite",
-      "openRoles": 311,
+      "hiringSignalSummary": "HIGH INTENT (96/100): 324 open roles (24 new in 14d · 138 Sales/GTM · 23 AI/ML) · Stack: Salesforce, Python, AWS, TypeScript, Databricks, NetSuite",
+      "openRoles": 324,
       "recentRoles7d": 8,
       "recentRoles14d": 24,
-      "hiringVelocityPct": 8,
-      "salesRoles": 133,
+      "hiringVelocityPct": 7,
+      "salesRoles": 138,
       "aiRoles": 23,
       "engRoles": 40,
       "dataRoles": 3,
-      "marketingRoles": 6,
-      "remoteRoles": 273,
+      "marketingRoles": 7,
+      "remoteRoles": 284,
       "rolesWithSalary": 0,
       "sampleSalary": null,
       "detectedTechStack": [
@@ -3600,8 +3600,8 @@
         "Databricks",
         "NetSuite",
         "Salesloft",
-        "ZoomInfo",
         "GCP",
+        "ZoomInfo",
         "Anthropic",
         "React",
         "Azure",
@@ -3615,14 +3615,14 @@
         "BigQuery"
       ],
       "roleBreakdown": {
-        "Other": 54,
-        "Sales / GTM": 133,
-        "Finance / Ops": 13,
+        "Other": 60,
+        "Sales / GTM": 138,
+        "Finance / Ops": 14,
         "AI / ML": 23,
         "Security / IT": 8,
         "Engineering": 40,
         "Customer Success": 23,
-        "Marketing / Growth": 6,
+        "Marketing / Growth": 7,
         "Data / Analytics": 3,
         "Product / Design": 5,
         "Recruiting / HR": 3
@@ -3675,7 +3675,7 @@
           "jobUrl": "https://www.samsara.com/company/careers/roles/8438515?gh_jid=8438515"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:53.773Z"
+      "scrapedAt": "2026-12-27T06:35:09.394Z"
     },
     {
       "recordType": "company_signal",
@@ -3779,7 +3779,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/affirm/jobs/8040406003"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:48.005Z"
+      "scrapedAt": "2026-12-27T06:35:03.065Z"
     },
     {
       "recordType": "company_signal",
@@ -3789,12 +3789,12 @@
       "boardUrl": "https://www.klaviyo.com/careers/jobs/8237785003?gh_jid=8237785003",
       "buyingIntentScore": 96,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (96/100): 114 open roles (21 new in 14d · 38 Sales/GTM · 19 AI/ML) · Stack: Salesforce, Python, AWS, Terraform, Kubernetes, React",
-      "openRoles": 114,
+      "hiringSignalSummary": "HIGH INTENT (96/100): 113 open roles (21 new in 14d · 37 Sales/GTM · 19 AI/ML) · Stack: Salesforce, Python, AWS, Terraform, Kubernetes, React",
+      "openRoles": 113,
       "recentRoles7d": 7,
       "recentRoles14d": 21,
-      "hiringVelocityPct": 18,
-      "salesRoles": 38,
+      "hiringVelocityPct": 19,
+      "salesRoles": 37,
       "aiRoles": 19,
       "engRoles": 14,
       "dataRoles": 3,
@@ -3825,7 +3825,7 @@
         "6sense"
       ],
       "roleBreakdown": {
-        "Sales / GTM": 38,
+        "Sales / GTM": 37,
         "Customer Success": 8,
         "Finance / Ops": 7,
         "Engineering": 14,
@@ -3884,7 +3884,7 @@
           "jobUrl": "https://www.klaviyo.com/careers/jobs/8242018003?gh_jid=8242018003"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:52.024Z"
+      "scrapedAt": "2026-12-27T06:35:04.435Z"
     },
     {
       "recordType": "company_signal",
@@ -3988,7 +3988,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/reddit/jobs/8316020"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:53.271Z"
+      "scrapedAt": "2026-12-27T06:35:05.931Z"
     },
     {
       "recordType": "company_signal",
@@ -4094,7 +4094,7 @@
           "jobUrl": "https://www.asana.com/jobs/apply/8304422?gh_jid=8304422"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:52.270Z"
+      "scrapedAt": "2026-12-27T06:35:04.791Z"
     },
     {
       "recordType": "company_signal",
@@ -4104,11 +4104,11 @@
       "boardUrl": "https://www.coinbase.com/careers/positions/8173991?gh_jid=8173991",
       "buyingIntentScore": 96,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (96/100): 214 open roles (18 new in 14d · 11 Sales/GTM · 9 AI/ML) · Stack: Python, Java, AWS, React, Kotlin, Swift",
+      "hiringSignalSummary": "HIGH INTENT (96/100): 214 open roles (16 new in 14d · 11 Sales/GTM · 9 AI/ML) · Stack: Python, Java, AWS, React, Kotlin, Swift",
       "openRoles": 214,
       "recentRoles7d": 6,
-      "recentRoles14d": 18,
-      "hiringVelocityPct": 8,
+      "recentRoles14d": 16,
+      "hiringVelocityPct": 7,
       "salesRoles": 11,
       "aiRoles": 9,
       "engRoles": 56,
@@ -4199,7 +4199,7 @@
           "jobUrl": "https://www.coinbase.com/careers/positions/8508296?gh_jid=8508296"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:46.331Z"
+      "scrapedAt": "2026-12-27T06:35:01.685Z"
     },
     {
       "recordType": "company_signal",
@@ -4305,7 +4305,7 @@
           "jobUrl": "https://boards.greenhouse.io/figma/jobs/6291572004?gh_jid=6291572004"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:45.903Z"
+      "scrapedAt": "2026-12-27T06:35:01.540Z"
     },
     {
       "recordType": "company_signal",
@@ -4315,10 +4315,10 @@
       "boardUrl": "https://jobs.lever.co/zoox/8befaec7-bb9f-4cf3-a48c-46b5e3886bf3",
       "buyingIntentScore": 94,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (94/100): 286 open roles (43 new in 14d · 1 Sales/GTM · 27 AI/ML) · Stack: C++, CUDA, Kubernetes, Salesforce, Airflow, AWS",
-      "openRoles": 286,
+      "hiringSignalSummary": "HIGH INTENT (94/100): 284 open roles (42 new in 14d · 1 Sales/GTM · 27 AI/ML) · Stack: C++, CUDA, Kubernetes, Salesforce, Airflow, AWS",
+      "openRoles": 284,
       "recentRoles7d": 19,
-      "recentRoles14d": 43,
+      "recentRoles14d": 42,
       "hiringVelocityPct": 15,
       "salesRoles": 1,
       "aiRoles": 27,
@@ -4326,7 +4326,7 @@
       "dataRoles": 12,
       "marketingRoles": 6,
       "remoteRoles": 0,
-      "rolesWithSalary": 260,
+      "rolesWithSalary": 258,
       "sampleSalary": "USD 123000-168000 per-year-salary",
       "detectedTechStack": [
         "C++",
@@ -4344,7 +4344,7 @@
         "Other": 42,
         "AI / ML": 27,
         "Engineering": 109,
-        "Finance / Ops": 64,
+        "Finance / Ops": 62,
         "Data / Analytics": 12,
         "Marketing / Growth": 6,
         "Security / IT": 8,
@@ -4400,7 +4400,7 @@
           "jobUrl": "https://jobs.lever.co/zoox/902e4cf1-10ca-41fe-abe6-a6494a906ec0"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.540Z"
+      "scrapedAt": "2026-12-27T06:35:13.746Z"
     },
     {
       "recordType": "company_signal",
@@ -4486,7 +4486,7 @@
           "jobUrl": "https://jobs.lever.co/lyrahealth/95a7ff72-0e51-41cb-8601-9b017622c046"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:58.227Z"
+      "scrapedAt": "2026-12-27T06:35:14.806Z"
     },
     {
       "recordType": "company_signal",
@@ -4590,7 +4590,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/langchain/e4fc356c-e018-4356-8691-5e273d3b6208"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:54.575Z"
+      "scrapedAt": "2026-12-27T06:35:10.255Z"
     },
     {
       "recordType": "company_signal",
@@ -4687,7 +4687,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/n8n/12e7fd49-28e6-4156-b485-abcb14aca6ca"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.535Z"
+      "scrapedAt": "2026-12-27T06:35:11.152Z"
     },
     {
       "recordType": "company_signal",
@@ -4697,10 +4697,10 @@
       "boardUrl": "https://job-boards.greenhouse.io/rocketlab/jobs/8230199003",
       "buyingIntentScore": 91,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (91/100): 583 open roles (106 new in 14d · 15 Sales/GTM · 325 Eng) · Stack: Python, Jira, C++, Kubernetes, Docker, AWS",
+      "hiringSignalSummary": "HIGH INTENT (91/100): 583 open roles (105 new in 14d · 15 Sales/GTM · 325 Eng) · Stack: Python, Jira, C++, Kubernetes, Docker, AWS",
       "openRoles": 583,
       "recentRoles7d": 69,
-      "recentRoles14d": 106,
+      "recentRoles14d": 105,
       "hiringVelocityPct": 18,
       "salesRoles": 15,
       "aiRoles": 0,
@@ -4791,7 +4791,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/rocketlab/jobs/8242603003"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:48.601Z"
+      "scrapedAt": "2026-12-27T06:35:03.939Z"
     },
     {
       "recordType": "company_signal",
@@ -4894,7 +4894,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/pennylane/1534d4cd-d035-4450-90f5-33680b935106"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.690Z"
+      "scrapedAt": "2026-12-27T06:35:12.241Z"
     },
     {
       "recordType": "company_signal",
@@ -4904,14 +4904,14 @@
       "boardUrl": "https://boards.greenhouse.io/robinhood/jobs/8379685?t=gh_src=&gh_jid=8379685",
       "buyingIntentScore": 90,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (90/100): 218 open roles (50 new in 14d · 2 Sales/GTM · 14 AI/ML) · Stack: Spark, Python, Java, Kubernetes, AWS, PostgreSQL",
-      "openRoles": 218,
+      "hiringSignalSummary": "HIGH INTENT (90/100): 217 open roles (50 new in 14d · 2 Sales/GTM · 14 AI/ML) · Stack: Spark, Python, Java, Kubernetes, AWS, PostgreSQL",
+      "openRoles": 217,
       "recentRoles7d": 15,
       "recentRoles14d": 50,
       "hiringVelocityPct": 23,
       "salesRoles": 2,
       "aiRoles": 14,
-      "engRoles": 68,
+      "engRoles": 67,
       "dataRoles": 6,
       "marketingRoles": 12,
       "remoteRoles": 0,
@@ -4934,16 +4934,16 @@
         "Golang",
         "Airflow",
         "Anthropic",
-        "Docker",
         "Grafana",
         "Looker",
+        "Docker",
         "GCP"
       ],
       "roleBreakdown": {
         "Finance / Ops": 28,
         "Other": 47,
         "Data / Analytics": 6,
-        "Engineering": 68,
+        "Engineering": 67,
         "Product / Design": 17,
         "Security / IT": 17,
         "Marketing / Growth": 12,
@@ -4999,7 +4999,7 @@
           "jobUrl": "https://boards.greenhouse.io/robinhood/jobs/8502582?t=gh_src=&gh_jid=8502582"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:48.759Z"
+      "scrapedAt": "2026-12-27T06:35:03.260Z"
     },
     {
       "recordType": "company_signal",
@@ -5105,7 +5105,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/notion/52fd9d0c-053f-4944-9a0d-edb699c58555"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.377Z"
+      "scrapedAt": "2026-12-27T06:35:10.973Z"
     },
     {
       "recordType": "company_signal",
@@ -5209,7 +5209,112 @@
           "jobUrl": "https://instacart.careers/job/?gh_jid=8506345"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:53.427Z"
+      "scrapedAt": "2026-12-27T06:35:08.830Z"
+    },
+    {
+      "recordType": "company_signal",
+      "ats": "greenhouse",
+      "companySlug": "scaleai",
+      "companyName": "Scale AI",
+      "boardUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4753822005",
+      "buyingIntentScore": 90,
+      "buyingIntentTier": "HIGH",
+      "hiringSignalSummary": "HIGH INTENT (90/100): 150 open roles (11 new in 14d · 20 Sales/GTM · 49 AI/ML) · Stack: Python, AWS, Kubernetes, GCP, Azure, Docker",
+      "openRoles": 150,
+      "recentRoles7d": 6,
+      "recentRoles14d": 11,
+      "hiringVelocityPct": 7,
+      "salesRoles": 20,
+      "aiRoles": 49,
+      "engRoles": 25,
+      "dataRoles": 3,
+      "marketingRoles": 2,
+      "remoteRoles": 0,
+      "rolesWithSalary": 0,
+      "sampleSalary": null,
+      "detectedTechStack": [
+        "Python",
+        "AWS",
+        "Kubernetes",
+        "GCP",
+        "Azure",
+        "Docker",
+        "TypeScript",
+        "Terraform",
+        "React",
+        "RAG",
+        "OpenAI",
+        "PyTorch",
+        "Node.js",
+        "MongoDB",
+        "LangChain",
+        "MCP",
+        "Next.js",
+        "Salesforce",
+        "C++",
+        "dbt"
+      ],
+      "roleBreakdown": {
+        "Sales / GTM": 20,
+        "AI / ML": 49,
+        "Other": 30,
+        "Security / IT": 5,
+        "Engineering": 25,
+        "Finance / Ops": 7,
+        "Product / Design": 7,
+        "Recruiting / HR": 2,
+        "Marketing / Growth": 2,
+        "Data / Analytics": 3
+      },
+      "newestPublishedAt": "2026-12-27T03:50:52.000Z",
+      "topOpenRoles": [
+        {
+          "title": "Strategic Projects Lead, Superintelligence ",
+          "roleCategory": "AI / ML",
+          "location": "San Francisco, CA; New York, NY",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-27T03:50:52.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4767068005"
+        },
+        {
+          "title": "Strategic Projects Lead, Scientific Superintelligence ",
+          "roleCategory": "AI / ML",
+          "location": "San Francisco, CA; New York, NY",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-27T03:50:17.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4767074005"
+        },
+        {
+          "title": "Strategic Projects Lead, Legal Superintelligence ",
+          "roleCategory": "AI / ML",
+          "location": "San Francisco, CA; New York, NY",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-27T03:49:38.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4767070005"
+        },
+        {
+          "title": "Strategic Projects Lead, Finance Superintelligence ",
+          "roleCategory": "AI / ML",
+          "location": "San Francisco, CA; New York, NY",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-27T03:48:58.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4767072005"
+        },
+        {
+          "title": "Strategic Projects Lead, Engineering / Design / Architecture Superintelligence ",
+          "roleCategory": "AI / ML",
+          "location": "San Francisco, CA; New York, NY",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-27T03:48:05.000Z",
+          "jobUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4767076005"
+        }
+      ],
+      "scrapedAt": "2026-12-27T06:35:00.744Z"
     },
     {
       "recordType": "company_signal",
@@ -5314,7 +5419,7 @@
           "jobUrl": "https://jobs.dropbox.com/listing/8465427?gh_jid=8465427"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:52.718Z"
+      "scrapedAt": "2026-12-27T06:35:05.322Z"
     },
     {
       "recordType": "company_signal",
@@ -5414,7 +5519,7 @@
           "jobUrl": "https://jobs.lever.co/palantir/ed33f634-71ca-47d4-89c0-9bb1eaea1878"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.632Z"
+      "scrapedAt": "2026-12-27T06:35:14.044Z"
     },
     {
       "recordType": "company_signal",
@@ -5519,7 +5624,7 @@
           "jobUrl": "https://boards.greenhouse.io/faire/jobs/8993480002?gh_jid=8993480002"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:52.649Z"
+      "scrapedAt": "2026-12-27T06:35:05.243Z"
     },
     {
       "recordType": "company_signal",
@@ -5624,112 +5729,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/mercury/jobs/6291979004"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:48.869Z"
-    },
-    {
-      "recordType": "company_signal",
-      "ats": "greenhouse",
-      "companySlug": "scaleai",
-      "companyName": "Scale AI",
-      "boardUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4753822005",
-      "buyingIntentScore": 90,
-      "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (90/100): 145 open roles (6 new in 14d · 20 Sales/GTM · 44 AI/ML) · Stack: Python, AWS, Kubernetes, GCP, Azure, Docker",
-      "openRoles": 145,
-      "recentRoles7d": 1,
-      "recentRoles14d": 6,
-      "hiringVelocityPct": 4,
-      "salesRoles": 20,
-      "aiRoles": 44,
-      "engRoles": 25,
-      "dataRoles": 3,
-      "marketingRoles": 2,
-      "remoteRoles": 0,
-      "rolesWithSalary": 0,
-      "sampleSalary": null,
-      "detectedTechStack": [
-        "Python",
-        "AWS",
-        "Kubernetes",
-        "GCP",
-        "Azure",
-        "Docker",
-        "TypeScript",
-        "Terraform",
-        "React",
-        "RAG",
-        "OpenAI",
-        "PyTorch",
-        "Node.js",
-        "MongoDB",
-        "LangChain",
-        "MCP",
-        "Next.js",
-        "Salesforce",
-        "dbt",
-        "Hugging Face"
-      ],
-      "roleBreakdown": {
-        "Sales / GTM": 20,
-        "AI / ML": 44,
-        "Other": 30,
-        "Security / IT": 5,
-        "Engineering": 25,
-        "Finance / Ops": 7,
-        "Product / Design": 7,
-        "Recruiting / HR": 2,
-        "Marketing / Growth": 2,
-        "Data / Analytics": 3
-      },
-      "newestPublishedAt": "2026-12-22T18:38:42.000Z",
-      "topOpenRoles": [
-        {
-          "title": "Head of Mission Success",
-          "roleCategory": "Other",
-          "location": "Washington, DC",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-22T18:38:42.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4766564005"
-        },
-        {
-          "title": "European Enterprise Lead",
-          "roleCategory": "Sales / GTM",
-          "location": "London, UK",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-17T18:07:24.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4765385005"
-        },
-        {
-          "title": "Senior Full-Stack Software Engineer (Defense), GPS",
-          "roleCategory": "Engineering",
-          "location": "Doha, Qatar ",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-15T19:37:08.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4764342005"
-        },
-        {
-          "title": "Strategic Finance Manager, Corporate",
-          "roleCategory": "Finance / Ops",
-          "location": "San Francisco, CA",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-15T02:35:31.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4757373005"
-        },
-        {
-          "title": "Senior Cost Accountant",
-          "roleCategory": "Other",
-          "location": "San Francisco, CA",
-          "workplaceType": "unspecified",
-          "compensation": null,
-          "publishedAt": "2026-12-15T02:26:06.000Z",
-          "jobUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4764483005"
-        }
-      ],
-      "scrapedAt": "2026-12-26T06:34:45.769Z"
+      "scrapedAt": "2026-12-27T06:35:03.976Z"
     },
     {
       "recordType": "company_signal",
@@ -5739,8 +5739,8 @@
       "boardUrl": "https://jobs.ashbyhq.com/supabase/a0b46de3-5617-41cc-8623-2be9b6fd6b49",
       "buyingIntentScore": 90,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (90/100): 78 open roles (6 new in 14d · 8 Sales/GTM · 4 AI/ML) · Stack: Supabase, PostgreSQL, AWS, React, TypeScript, Kubernetes",
-      "openRoles": 78,
+      "hiringSignalSummary": "HIGH INTENT (90/100): 77 open roles (6 new in 14d · 8 Sales/GTM · 4 AI/ML) · Stack: Supabase, PostgreSQL, AWS, React, TypeScript, Kubernetes",
+      "openRoles": 77,
       "recentRoles7d": 1,
       "recentRoles14d": 6,
       "hiringVelocityPct": 8,
@@ -5748,8 +5748,8 @@
       "aiRoles": 4,
       "engRoles": 41,
       "dataRoles": 2,
-      "marketingRoles": 2,
-      "remoteRoles": 78,
+      "marketingRoles": 1,
+      "remoteRoles": 77,
       "rolesWithSalary": 0,
       "sampleSalary": null,
       "detectedTechStack": [
@@ -5782,7 +5782,7 @@
         "Product / Design": 4,
         "Sales / GTM": 8,
         "Data / Analytics": 2,
-        "Marketing / Growth": 2,
+        "Marketing / Growth": 1,
         "Security / IT": 3,
         "Recruiting / HR": 1
       },
@@ -5834,7 +5834,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/supabase/620bcab3-787c-4ffe-bd37-5d45e209925e"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.253Z"
+      "scrapedAt": "2026-12-27T06:35:10.841Z"
     },
     {
       "recordType": "company_signal",
@@ -5938,7 +5938,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/Sierra/22dd7b47-1fba-42e7-96c9-3af00eee9336"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.091Z"
+      "scrapedAt": "2026-12-27T06:35:11.791Z"
     },
     {
       "recordType": "company_signal",
@@ -6030,7 +6030,7 @@
           "jobUrl": "https://jobs.lever.co/coupa/0145c259-eeed-4fde-ba34-ce73d4f9718f"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.499Z"
+      "scrapedAt": "2026-12-27T06:35:13.758Z"
     },
     {
       "recordType": "company_signal",
@@ -6133,7 +6133,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/apollo/f9390095-7655-41fa-a05b-927f529c47bc"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.356Z"
+      "scrapedAt": "2026-12-27T06:35:12.035Z"
     },
     {
       "recordType": "company_signal",
@@ -6233,7 +6233,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/vanta/7ac110f0-8f6d-4edb-81ad-e0f8530326b2"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.979Z"
+      "scrapedAt": "2026-12-27T06:35:11.475Z"
     },
     {
       "recordType": "company_signal",
@@ -6243,11 +6243,11 @@
       "boardUrl": "https://jobs.smartrecruiters.com/Wise/744000168876195",
       "buyingIntentScore": 88,
       "buyingIntentTier": "HIGH",
-      "hiringSignalSummary": "HIGH INTENT (88/100): 120 open roles (57 new in 14d · 6 Sales/GTM · 2 AI/ML)",
+      "hiringSignalSummary": "HIGH INTENT (88/100): 120 open roles (56 new in 14d · 6 Sales/GTM · 2 AI/ML)",
       "openRoles": 120,
       "recentRoles7d": 24,
-      "recentRoles14d": 57,
-      "hiringVelocityPct": 48,
+      "recentRoles14d": 56,
+      "hiringVelocityPct": 47,
       "salesRoles": 6,
       "aiRoles": 2,
       "engRoles": 26,
@@ -6317,7 +6317,7 @@
           "jobUrl": "https://jobs.smartrecruiters.com/Wise/744000168734458"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:58.921Z"
+      "scrapedAt": "2026-12-27T06:35:15.500Z"
     },
     {
       "recordType": "company_signal",
@@ -6422,7 +6422,7 @@
           "jobUrl": "https://jobs.lever.co/pigment/6176cdc8-2a30-4e72-a4db-7a7932a6f570"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.978Z"
+      "scrapedAt": "2026-12-27T06:35:14.143Z"
     },
     {
       "recordType": "company_signal",
@@ -6439,7 +6439,7 @@
       "hiringVelocityPct": 100,
       "salesRoles": 17,
       "aiRoles": 4,
-      "engRoles": 7,
+      "engRoles": 6,
       "dataRoles": 0,
       "marketingRoles": 2,
       "remoteRoles": 4,
@@ -6450,15 +6450,15 @@
         "Tableau"
       ],
       "roleBreakdown": {
-        "Other": 7,
+        "Other": 8,
         "AI / ML": 4,
         "Sales / GTM": 17,
         "Marketing / Growth": 2,
         "Security / IT": 2,
-        "Engineering": 7,
+        "Engineering": 6,
         "Recruiting / HR": 1
       },
-      "newestPublishedAt": "2026-12-26T06:34:42.163Z",
+      "newestPublishedAt": "2026-12-26T06:34:57.878Z",
       "topOpenRoles": [
         {
           "title": "Manager, Tableau",
@@ -6466,7 +6466,7 @@
           "location": "Taiwan - Remote",
           "workplaceType": "remote",
           "compensation": null,
-          "publishedAt": "2026-12-26T06:34:42.163Z",
+          "publishedAt": "2026-12-26T06:34:57.878Z",
           "jobUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Taiwan---Remote/Manager--Tableau_JR371573-1"
         },
         {
@@ -6475,7 +6475,7 @@
           "location": "Japan - Tokyo",
           "workplaceType": "unspecified",
           "compensation": null,
-          "publishedAt": "2026-12-26T06:34:42.163Z",
+          "publishedAt": "2026-12-26T06:34:57.878Z",
           "jobUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Japan---Tokyo/Policy-Senior-Lead_JR370467"
         },
         {
@@ -6484,7 +6484,7 @@
           "location": "Israel - Tel Aviv",
           "workplaceType": "unspecified",
           "compensation": null,
-          "publishedAt": "2026-12-25T06:34:42.163Z",
+          "publishedAt": "2026-12-25T06:34:57.878Z",
           "jobUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Israel---Tel-Aviv/Lead-AI-Automation-Developer_JR353563"
         },
         {
@@ -6493,7 +6493,7 @@
           "location": "Netherlands - Amsterdam",
           "workplaceType": "unspecified",
           "compensation": null,
-          "publishedAt": "2026-12-25T06:34:42.163Z",
+          "publishedAt": "2026-12-25T06:34:57.878Z",
           "jobUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Netherlands---Amsterdam/Enterprise-Account-Executive---Mulesoft---Amsterdam_JR373465"
         },
         {
@@ -6502,11 +6502,11 @@
           "location": "Japan - Tokyo",
           "workplaceType": "unspecified",
           "compensation": null,
-          "publishedAt": "2026-12-25T06:34:42.163Z",
+          "publishedAt": "2026-12-25T06:34:57.878Z",
           "jobUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Japan---Tokyo/Engagement-Manager---Manufacturing_JR371716-1"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:42.686Z"
+      "scrapedAt": "2026-12-27T06:34:58.506Z"
     },
     {
       "recordType": "company_signal",
@@ -6518,7 +6518,7 @@
       "buyingIntentTier": "HIGH",
       "hiringSignalSummary": "HIGH INTENT (85/100): 40 open roles (30 new in 14d · 6 Sales/GTM · 2 AI/ML) · Stack: C++, Workday",
       "openRoles": 40,
-      "recentRoles7d": 14,
+      "recentRoles7d": 12,
       "recentRoles14d": 30,
       "hiringVelocityPct": 75,
       "salesRoles": 6,
@@ -6544,7 +6544,7 @@
         "Sales / GTM": 6,
         "Data / Analytics": 1
       },
-      "newestPublishedAt": "2026-12-25T06:34:42.674Z",
+      "newestPublishedAt": "2026-12-25T06:34:57.991Z",
       "topOpenRoles": [
         {
           "title": "Environmental Health & Safety (EHS) Specialist",
@@ -6552,7 +6552,7 @@
           "location": "Chandler - 300 N 56th St",
           "workplaceType": "unspecified",
           "compensation": null,
-          "publishedAt": "2026-12-25T06:34:42.674Z",
+          "publishedAt": "2026-12-25T06:34:57.991Z",
           "jobUrl": "https://wd1.myworkdaysite.com/recruiting/snapchat/snap/job/Chandler---300-N-56th-St/Environmental-Health---Safety--EHS--Specialist_R0047863-1"
         },
         {
@@ -6561,7 +6561,7 @@
           "location": "Sunnyvale - 223 N Mathilda Ave",
           "workplaceType": "unspecified",
           "compensation": null,
-          "publishedAt": "2026-12-24T06:34:42.674Z",
+          "publishedAt": "2026-12-24T06:34:57.991Z",
           "jobUrl": "https://wd1.myworkdaysite.com/recruiting/snapchat/snap/job/Sunnyvale---223-N-Mathilda-Ave/Manager--Hardware-Technical-Program-Management--SPECS_R0047746"
         },
         {
@@ -6570,7 +6570,7 @@
           "location": "4 Locations",
           "workplaceType": "unspecified",
           "compensation": null,
-          "publishedAt": "2026-12-24T06:34:42.674Z",
+          "publishedAt": "2026-12-24T06:34:57.991Z",
           "jobUrl": "https://wd1.myworkdaysite.com/recruiting/snapchat/snap/job/Los-Angeles-California/Software-Engineer--Specs-Lenses-C----Level-4_R0047852-1"
         },
         {
@@ -6579,7 +6579,7 @@
           "location": "Sydney, Australia",
           "workplaceType": "unspecified",
           "compensation": null,
-          "publishedAt": "2026-12-24T06:34:42.674Z",
+          "publishedAt": "2026-12-24T06:34:57.991Z",
           "jobUrl": "https://wd1.myworkdaysite.com/recruiting/snapchat/snap/job/Sydney-Australia/Law-Enforcement-Response-Specialist_R0047850-1"
         },
         {
@@ -6588,11 +6588,11 @@
           "location": "2 Locations",
           "workplaceType": "unspecified",
           "compensation": null,
-          "publishedAt": "2026-12-23T06:34:42.674Z",
+          "publishedAt": "2026-12-23T06:34:57.991Z",
           "jobUrl": "https://wd1.myworkdaysite.com/recruiting/snapchat/snap/job/San-Diego-California/Embedded-Software-Engineer--Device-Security--Level-3_R0047851-1"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:43.910Z"
+      "scrapedAt": "2026-12-27T06:34:58.566Z"
     },
     {
       "recordType": "company_signal",
@@ -6695,7 +6695,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/ElevenLabs/9d13a6ac-6dfc-4bd1-bd81-d341b576c44e"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:54.528Z"
+      "scrapedAt": "2026-12-27T06:35:10.104Z"
     },
     {
       "recordType": "company_signal",
@@ -6792,7 +6792,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/checkr/jobs/8494634"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:49.040Z"
+      "scrapedAt": "2026-12-27T06:35:04.052Z"
     },
     {
       "recordType": "company_signal",
@@ -6896,7 +6896,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/vercel/jobs/6293501004"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:45.945Z"
+      "scrapedAt": "2026-12-27T06:35:00.798Z"
     },
     {
       "recordType": "company_signal",
@@ -7001,7 +7001,7 @@
           "jobUrl": "https://careers.withwaymo.com/jobs?gh_jid=8501906"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:46.822Z"
+      "scrapedAt": "2026-12-27T06:35:02.069Z"
     },
     {
       "recordType": "company_signal",
@@ -7107,7 +7107,7 @@
           "jobUrl": "https://boards.greenhouse.io/chime/jobs/8996193002?gh_jid=8996193002"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:48.835Z"
+      "scrapedAt": "2026-12-27T06:35:03.343Z"
     },
     {
       "recordType": "company_signal",
@@ -7205,7 +7205,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/omni/6b7e4bde-b661-4bcc-b045-5426317a80e0"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.145Z"
+      "scrapedAt": "2026-12-27T06:35:11.818Z"
     },
     {
       "recordType": "company_signal",
@@ -7306,7 +7306,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/Ashby/80c48f2d-125c-4793-85f5-0fc019222c00"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.244Z"
+      "scrapedAt": "2026-12-27T06:35:11.922Z"
     },
     {
       "recordType": "company_signal",
@@ -7411,7 +7411,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/hex/bcd46902-43ff-4e40-ab1e-78acfedde639"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.132Z"
+      "scrapedAt": "2026-12-27T06:35:11.667Z"
     },
     {
       "recordType": "company_signal",
@@ -7500,7 +7500,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/column/e774e60a-35ff-4324-bf61-7fbe887f44ab"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.716Z"
+      "scrapedAt": "2026-12-27T06:35:12.442Z"
     },
     {
       "recordType": "company_signal",
@@ -7604,7 +7604,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/discord/jobs/8974495002"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:46.906Z"
+      "scrapedAt": "2026-12-27T06:35:01.900Z"
     },
     {
       "recordType": "company_signal",
@@ -7700,7 +7700,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/carta/jobs/8236397003"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:48.907Z"
+      "scrapedAt": "2026-12-27T06:35:04.016Z"
     },
     {
       "recordType": "company_signal",
@@ -7797,7 +7797,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/Watershed/d777ab10-d789-4674-8ac6-979bdb5e2589"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.112Z"
+      "scrapedAt": "2026-12-27T06:35:11.646Z"
     },
     {
       "recordType": "company_signal",
@@ -7898,7 +7898,7 @@
           "jobUrl": "https://careers.duolingo.com/jobs/8981476002?gh_jid=8981476002"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:53.031Z"
+      "scrapedAt": "2026-12-27T06:35:05.652Z"
     },
     {
       "recordType": "company_signal",
@@ -7999,7 +7999,7 @@
           "jobUrl": "https://jobs.lever.co/waabi/6208fb5d-264a-45c5-9cf4-72f0c6dc06c0"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.420Z"
+      "scrapedAt": "2026-12-27T06:35:13.610Z"
     },
     {
       "recordType": "company_signal",
@@ -8100,7 +8100,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/replit/8dd168e2-fba0-4e59-be11-f441ede2aca3"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.271Z"
+      "scrapedAt": "2026-12-27T06:35:10.860Z"
     },
     {
       "recordType": "company_signal",
@@ -8193,7 +8193,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/linear/c3457e89-9ac2-4017-93d5-d1a7935782a0"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.066Z"
+      "scrapedAt": "2026-12-27T06:35:10.207Z"
     },
     {
       "recordType": "company_signal",
@@ -8294,7 +8294,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/workos/efb9c3ce-a405-423f-8dc0-efa8064c0fea"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.161Z"
+      "scrapedAt": "2026-12-27T06:35:11.835Z"
     },
     {
       "recordType": "company_signal",
@@ -8372,7 +8372,7 @@
           "jobUrl": "https://jobs.lever.co/gopuff/f947b367-8618-4dfb-a5fb-06b7271e1df5"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:58.530Z"
+      "scrapedAt": "2026-12-27T06:35:14.497Z"
     },
     {
       "recordType": "company_signal",
@@ -8464,7 +8464,7 @@
           "jobUrl": "https://fastned.recruitee.com/o/category-manager-procurement"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:59.287Z"
+      "scrapedAt": "2026-12-27T06:35:15.814Z"
     },
     {
       "recordType": "company_signal",
@@ -8562,7 +8562,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/numeric/ab300c31-df75-48a7-937a-d882774be688"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.730Z"
+      "scrapedAt": "2026-12-27T06:35:12.456Z"
     },
     {
       "recordType": "company_signal",
@@ -8655,7 +8655,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/attio/22a3d38e-69f1-44a8-a7b5-10f109820518"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.057Z"
+      "scrapedAt": "2026-12-27T06:35:12.824Z"
     },
     {
       "recordType": "company_signal",
@@ -8739,7 +8739,87 @@
           "jobUrl": "https://jobs.lever.co/outreach/f1269ea2-0b24-43bb-b3ac-dce85cb0e993"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.985Z"
+      "scrapedAt": "2026-12-27T06:35:13.847Z"
+    },
+    {
+      "recordType": "company_signal",
+      "ats": "workday",
+      "companySlug": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+      "companyName": "nvidia",
+      "boardUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Israel-Yokneam/Product-RMA-Manager---NVIDIA-Networking_JR2031867",
+      "buyingIntentScore": 69,
+      "buyingIntentTier": "MEDIUM",
+      "hiringSignalSummary": "MEDIUM INTENT (69/100): 40 open roles (40 new in 14d · 2 AI/ML · 26 Eng)",
+      "openRoles": 40,
+      "recentRoles7d": 40,
+      "recentRoles14d": 40,
+      "hiringVelocityPct": 100,
+      "salesRoles": 0,
+      "aiRoles": 2,
+      "engRoles": 26,
+      "dataRoles": 1,
+      "marketingRoles": 0,
+      "remoteRoles": 4,
+      "rolesWithSalary": 0,
+      "sampleSalary": null,
+      "detectedTechStack": [],
+      "roleBreakdown": {
+        "Other": 8,
+        "Security / IT": 2,
+        "Engineering": 26,
+        "Data / Analytics": 1,
+        "AI / ML": 2,
+        "Finance / Ops": 1
+      },
+      "newestPublishedAt": "2026-12-27T06:34:58.222Z",
+      "topOpenRoles": [
+        {
+          "title": "Product RMA Manager — NVIDIA Networking",
+          "roleCategory": "Other",
+          "location": "Israel, Yokneam",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-27T06:34:58.222Z",
+          "jobUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Israel-Yokneam/Product-RMA-Manager---NVIDIA-Networking_JR2031867"
+        },
+        {
+          "title": "Senior System Software Engineer - Security",
+          "roleCategory": "Security / IT",
+          "location": "5 Locations",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-26T06:34:58.222Z",
+          "jobUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-System-Software-Engineer---Security_JR2028417-1"
+        },
+        {
+          "title": "Senior Software Engineer, Release Management Platform",
+          "roleCategory": "Engineering",
+          "location": "US, CA, Santa Clara",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-26T06:34:58.222Z",
+          "jobUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Release-Infrastructure-Architect_JR2028878"
+        },
+        {
+          "title": "Senior Software Developer, NVIDIA Mission Control integration",
+          "roleCategory": "Engineering",
+          "location": "6 Locations",
+          "workplaceType": "remote",
+          "compensation": null,
+          "publishedAt": "2026-12-26T06:34:58.222Z",
+          "jobUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Remote/Senior-Software-Developer--NVIDIA-Mission-Control---DGX-Cloud_JR2028682"
+        },
+        {
+          "title": "Senior Full-Stack Software Engineer, Storage Management Platform - DGX Cloud",
+          "roleCategory": "Engineering",
+          "location": "2 Locations",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-26T06:34:58.222Z",
+          "jobUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Software-Engineer--Kubernetes-and-Virtualization---DGX-Cloud_JR2007944"
+        }
+      ],
+      "scrapedAt": "2026-12-27T06:34:59.203Z"
     },
     {
       "recordType": "company_signal",
@@ -8842,7 +8922,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/alchemy/37fa4765-8e1d-4c61-ba52-071e2d6bead0"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.036Z"
+      "scrapedAt": "2026-12-27T06:35:12.484Z"
     },
     {
       "recordType": "company_signal",
@@ -8944,7 +9024,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/campfire/228891d2-815c-45f8-bffb-993b37cb4f76"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.745Z"
+      "scrapedAt": "2026-12-27T06:35:12.475Z"
     },
     {
       "recordType": "company_signal",
@@ -9047,7 +9127,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/launchdarkly/jobs/8231723003"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:52.408Z"
+      "scrapedAt": "2026-12-27T06:35:05.141Z"
     },
     {
       "recordType": "company_signal",
@@ -9149,7 +9229,85 @@
           "jobUrl": "http://www.squarespace.com/about/careers?gh_jid=8507626"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:52.745Z"
+      "scrapedAt": "2026-12-27T06:35:05.346Z"
+    },
+    {
+      "recordType": "company_signal",
+      "ats": "workday",
+      "companySlug": "https://intel.wd1.myworkdayjobs.com/External",
+      "companyName": "intel",
+      "boardUrl": "https://intel.wd1.myworkdayjobs.com/External/job/US-New-Mexico-Albuquerque/Sort-Test-Module-Engineering-Manager_JR0288669",
+      "buyingIntentScore": 65,
+      "buyingIntentTier": "MEDIUM",
+      "hiringSignalSummary": "MEDIUM INTENT (65/100): 40 open roles (19 new in 14d · 1 Sales/GTM · 31 Eng)",
+      "openRoles": 40,
+      "recentRoles7d": 18,
+      "recentRoles14d": 19,
+      "hiringVelocityPct": 48,
+      "salesRoles": 1,
+      "aiRoles": 0,
+      "engRoles": 31,
+      "dataRoles": 0,
+      "marketingRoles": 0,
+      "remoteRoles": 1,
+      "rolesWithSalary": 0,
+      "sampleSalary": null,
+      "detectedTechStack": [],
+      "roleBreakdown": {
+        "Other": 6,
+        "Engineering": 31,
+        "Sales / GTM": 1,
+        "Finance / Ops": 2
+      },
+      "newestPublishedAt": "2026-12-25T06:35:00.043Z",
+      "topOpenRoles": [
+        {
+          "title": "Post-silicon Validation and Debug Engineer",
+          "roleCategory": "Engineering",
+          "location": "2 Locations",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-25T06:35:00.043Z",
+          "jobUrl": "https://intel.wd1.myworkdayjobs.com/External/job/US-Oregon-Hillsboro/Post-silicon-Validation-and-Debug-Engineer_JR0290332"
+        },
+        {
+          "title": "Post-silicon Validation and Debug Engineer",
+          "roleCategory": "Engineering",
+          "location": "US, Oregon, Hillsboro",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-25T06:35:00.043Z",
+          "jobUrl": "https://intel.wd1.myworkdayjobs.com/External/job/US-Oregon-Hillsboro/Post-silicon-Validation-and-Debug-Engineer_JR0290331"
+        },
+        {
+          "title": "Assembly and Test Commodity Manager",
+          "roleCategory": "Other",
+          "location": "US, Arizona, Phoenix",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-25T06:35:00.043Z",
+          "jobUrl": "https://intel.wd1.myworkdayjobs.com/External/job/US-Arizona-Phoenix/Assembly-and-Test-Commodity-Manager_JR0290374"
+        },
+        {
+          "title": "Test Collateral Module - Module Engineer",
+          "roleCategory": "Engineering",
+          "location": "US, Arizona, Phoenix",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-25T06:35:00.043Z",
+          "jobUrl": "https://intel.wd1.myworkdayjobs.com/External/job/US-Arizona-Phoenix/Test-Collateral-Module---Module-Engineer_JR0290479"
+        },
+        {
+          "title": "Module Development Engineer MS - Intel Foundry",
+          "roleCategory": "Engineering",
+          "location": "US, Oregon, Hillsboro",
+          "workplaceType": "unspecified",
+          "compensation": null,
+          "publishedAt": "2026-12-25T06:35:00.043Z",
+          "jobUrl": "https://intel.wd1.myworkdayjobs.com/External/job/US-Oregon-Hillsboro/Module-Development-Engineer-MS---Intel-Foundry_JR0290075"
+        }
+      ],
+      "scrapedAt": "2026-12-27T06:35:00.043Z"
     },
     {
       "recordType": "company_signal",
@@ -9232,7 +9390,7 @@
           "jobUrl": "https://jobs.lever.co/ro/c1f4a9b3-b6a8-4b71-9510-624f21f3354c"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:58.085Z"
+      "scrapedAt": "2026-12-27T06:35:14.607Z"
     },
     {
       "recordType": "company_signal",
@@ -9323,7 +9481,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/revenuecat/5f454f4b-e6f1-4a63-8733-1d8f869c9b61"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.067Z"
+      "scrapedAt": "2026-12-27T06:35:12.814Z"
     },
     {
       "recordType": "company_signal",
@@ -9398,7 +9556,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/circle/c5813a45-dc1d-452c-9961-a303d902b69c"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.749Z"
+      "scrapedAt": "2026-12-27T06:35:12.460Z"
     },
     {
       "recordType": "company_signal",
@@ -9500,7 +9658,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/phantom/d64dd80a-8745-482e-9da3-797cf51b003b"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.047Z"
+      "scrapedAt": "2026-12-27T06:35:12.499Z"
     },
     {
       "recordType": "company_signal",
@@ -9579,7 +9737,7 @@
           "jobUrl": "https://jobs.smartrecruiters.com/Canva/6000000001646193"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:58.545Z"
+      "scrapedAt": "2026-12-27T06:35:15.090Z"
     },
     {
       "recordType": "company_signal",
@@ -9669,7 +9827,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/PostHog/b0362f5c-ce12-42cd-9e8d-f2d3085b00a0"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:55.385Z"
+      "scrapedAt": "2026-12-27T06:35:10.984Z"
     },
     {
       "recordType": "company_signal",
@@ -9761,7 +9919,7 @@
           "jobUrl": "https://apply.workable.com/j/1B8F37678D"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:59.075Z"
+      "scrapedAt": "2026-12-27T06:35:15.494Z"
     },
     {
       "recordType": "company_signal",
@@ -9847,7 +10005,7 @@
           "jobUrl": "https://bridgefund.recruitee.com/o/revenue-operations-manager"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:59.680Z"
+      "scrapedAt": "2026-12-27T06:35:16.036Z"
     },
     {
       "recordType": "company_signal",
@@ -9932,7 +10090,7 @@
           "jobUrl": "https://apply.workable.com/j/81B46579FE"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:58.688Z"
+      "scrapedAt": "2026-12-27T06:35:15.188Z"
     },
     {
       "recordType": "company_signal",
@@ -10013,7 +10171,7 @@
           "jobUrl": "https://adjust.recruitee.com/o/officemanager"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:59.178Z"
+      "scrapedAt": "2026-12-27T06:35:15.698Z"
     },
     {
       "recordType": "company_signal",
@@ -10092,7 +10250,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/airtable/jobs/8937075002"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:52.280Z"
+      "scrapedAt": "2026-12-27T06:35:04.911Z"
     },
     {
       "recordType": "company_signal",
@@ -10174,7 +10332,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/typeform/jobs/8184931"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:52.724Z"
+      "scrapedAt": "2026-12-27T06:35:05.606Z"
     },
     {
       "recordType": "company_signal",
@@ -10257,7 +10415,7 @@
           "jobUrl": "https://careers.bunq.com/o/tricount-growth-owner"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:59.647Z"
+      "scrapedAt": "2026-12-27T06:35:15.484Z"
     },
     {
       "recordType": "company_signal",
@@ -10333,7 +10491,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/moderntreasury/f2ff4c9c-0c2f-4bb8-b446-77cab281126a"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.701Z"
+      "scrapedAt": "2026-12-27T06:35:12.248Z"
     },
     {
       "recordType": "company_signal",
@@ -10403,7 +10561,7 @@
           "jobUrl": "https://jobs.floryn.com/o/junior-account-manager-kmu-finanzierung-mwd"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:59.526Z"
+      "scrapedAt": "2026-12-27T06:35:15.920Z"
     },
     {
       "recordType": "company_signal",
@@ -10494,7 +10652,7 @@
           "jobUrl": "https://mailerlite.recruitee.com/o/senior-technical-recruiter"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:59.449Z"
+      "scrapedAt": "2026-12-27T06:35:15.894Z"
     },
     {
       "recordType": "company_signal",
@@ -10571,7 +10729,7 @@
           "jobUrl": "https://jobs.channable.com/o/open-application-3"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:59.370Z"
+      "scrapedAt": "2026-12-27T06:35:15.709Z"
     },
     {
       "recordType": "company_signal",
@@ -10652,7 +10810,7 @@
           "jobUrl": "https://careers.multisafepay.com/o/partner-development-manager-italy"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:59.668Z"
+      "scrapedAt": "2026-12-27T06:35:16.024Z"
     },
     {
       "recordType": "company_signal",
@@ -10711,7 +10869,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/zapier/d4576c10-a27e-47fa-a056-30c898b9e672"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.061Z"
+      "scrapedAt": "2026-12-27T06:35:12.807Z"
     },
     {
       "recordType": "company_signal",
@@ -10795,7 +10953,7 @@
           "jobUrl": "https://jobs.lever.co/wealthfront/b533ad17-4c0e-4a5e-aa2c-c7f0dd93f5e6"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:58.558Z"
+      "scrapedAt": "2026-12-27T06:35:13.852Z"
     },
     {
       "recordType": "company_signal",
@@ -10871,7 +11029,7 @@
           "jobUrl": "https://jobs.lever.co/kavak/5bda78de-1d63-418f-aa97-66ec9352dd20"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:58.005Z"
+      "scrapedAt": "2026-12-27T06:35:15.997Z"
     },
     {
       "recordType": "company_signal",
@@ -10948,7 +11106,7 @@
           "jobUrl": "https://jobs.lever.co/anchorage/4a3c6769-7b61-4237-a601-2abe0b5c8234"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.691Z"
+      "scrapedAt": "2026-12-27T06:35:14.504Z"
     },
     {
       "recordType": "company_signal",
@@ -11007,7 +11165,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/uniswap/9a047e27-54dd-44df-9c0c-4ca6bc2d57bf"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:57.031Z"
+      "scrapedAt": "2026-12-27T06:35:12.487Z"
     },
     {
       "recordType": "company_signal",
@@ -11058,7 +11216,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/hightouch/7f302222-2e06-4e37-8766-87b3bf6068e6"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.246Z"
+      "scrapedAt": "2026-12-27T06:35:11.837Z"
     },
     {
       "recordType": "company_signal",
@@ -11097,7 +11255,7 @@
           "jobUrl": "https://jobs.smartrecruiters.com/ServiceNow/744000166210849"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:58.785Z"
+      "scrapedAt": "2026-12-27T06:35:15.270Z"
     },
     {
       "recordType": "company_signal",
@@ -11146,7 +11304,7 @@
           "jobUrl": "https://job-boards.greenhouse.io/calendly/jobs/8790919002"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:52.383Z"
+      "scrapedAt": "2026-12-27T06:35:05.112Z"
     },
     {
       "recordType": "company_signal",
@@ -11190,7 +11348,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/Clerk/ed66dfef-9fd9-4f8d-9f28-1eb89788d033"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.162Z"
+      "scrapedAt": "2026-12-27T06:35:11.836Z"
     },
     {
       "recordType": "company_signal",
@@ -11234,7 +11392,7 @@
           "jobUrl": "https://jobs.ashbyhq.com/unit/04e7723a-baec-4e24-8d90-d78b9391e2f2"
         }
       ],
-      "scrapedAt": "2026-12-26T06:34:56.516Z"
+      "scrapedAt": "2026-12-27T06:35:12.049Z"
     }
   ]
 }
